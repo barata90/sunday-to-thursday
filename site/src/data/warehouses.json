@@ -1,0 +1,38 @@
+{
+ "duckdb": {
+  "engine": "DuckDB 2.0.1",
+  "dialect": "duckdb",
+  "same": 92,
+  "asked": 92,
+  "seconds": 0.2,
+  "problems": {},
+  "example": "SELECT\n  EXP(\n    MEDIAN(CASE WHEN YEAR(REGISTERED_ON) = 2026 THEN ABOVE_USUAL ELSE NULL END) - MEDIAN(CASE WHEN YEAR(REGISTERED_ON) = 2024 THEN ABOVE_USUAL ELSE NULL END)\n  ) - 1\nFROM MART.LAND_COMPARED"
+ },
+ "spark": {
+  "engine": "Apache Spark 4.3.0",
+  "dialect": "databricks",
+  "same": 92,
+  "asked": 92,
+  "seconds": 21.5,
+  "problems": {},
+  "example": "SELECT\n  EXP(\n    MEDIAN(IF(YEAR(REGISTERED_ON) = 2026, ABOVE_USUAL, NULL)) - MEDIAN(IF(YEAR(REGISTERED_ON) = 2024, ABOVE_USUAL, NULL))\n  ) - 1\nFROM MART.LAND_COMPARED"
+ },
+ "postgres": {
+  "engine": "PostgreSQL 16.16",
+  "dialect": "postgres",
+  "same": 92,
+  "asked": 92,
+  "seconds": 0.3,
+  "problems": {},
+  "example": "SELECT\n  EXP(\n    PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY\n      CASE WHEN EXTRACT(YEAR FROM REGISTERED_ON) = 2026 THEN ABOVE_USUAL ELSE NULL END) - PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY\n      CASE WHEN EXTRACT(YEAR FROM REGISTERED_ON) = 2024 THEN ABOVE_USUAL ELSE NULL END)\n  ) - 1\nFROM MART.LAND_COMPARED"
+ },
+ "bigquery": {
+  "engine": "BigQuery emulator",
+  "dialect": "bigquery",
+  "same": 92,
+  "asked": 92,
+  "seconds": 44.2,
+  "problems": {},
+  "example": "SELECT\n  EXP(\n    (\n      (\n        ARRAY_AGG(\n          IF(EXTRACT(YEAR FROM REGISTERED_ON) = 2026, ABOVE_USUAL, NULL) IGNORE NULLS ORDER BY IF(EXTRACT(YEAR FROM REGISTERED_ON) = 2026, ABOVE_USUAL, NULL)\n        )[OFFSET(DIV(COUNT(IF(EXTRACT(YEAR FROM REGISTERED_ON) = 2026, ABOVE_USUAL, NULL)) - 1, 2))] + ARRAY_AGG(\n          IF(EXTRACT(YEAR FROM REGISTERED_ON) = 2026, ABOVE_USUAL, NULL) IGNORE NULLS ORDER BY IF(EXTRACT(YEAR FROM REGISTERED_ON) = 2026, ABOVE_USUAL, NULL)\n        )[OFFSET(DIV(COUNT(IF(EXTRACT(YEAR FROM REGISTERED_ON) = 2026, ABOVE_USUAL, NULL)), 2))]\n      ) / 2\n    ) - (\n      (\n        ARRAY_AGG(\n          IF(EXTRACT(YEAR FROM REGISTERED_ON) = 2024, ABOVE_USUAL, NULL) IGNORE NULLS ORDER BY IF(EXTRACT(YEAR FROM REGISTERED_ON) = 2024, ABOVE_USUAL, NULL)\n        )[OFFSET(DIV(COUNT(IF(EXTRACT(YEAR FROM REGISTERED_ON) = 2024, ABOVE_USUAL, NULL)) - 1, 2))] + ARRAY_AGG(\n          IF(EXTRACT(YEAR FROM REGISTERED_ON) = 2024, ABOVE_USUAL, NULL) IGNORE NULLS ORDER BY IF(EXTRACT(YEAR FROM REGISTERED_ON) = 2024, ABOVE_USUAL, NULL)\n        )[OFFSET(DIV(COUNT(IF(EXTRACT(YEAR FROM REGISTERED_ON) = 2024, ABOVE_USUAL, NULL)), 2))]\n      ) / 2\n    )\n  ) - 1\nFROM mart.land_compared"
+ }
+}

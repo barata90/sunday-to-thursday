@@ -444,8 +444,8 @@
   "display": "QAR 4.5 million",
   "value": 4505250.0,
   "form": "qar_m",
-  "snowflake": "SELECT MAX_BY(PAID_QAR, WHOLE_QAR) FROM CLEAN.DEALS WHERE SHARES = 12",
-  "duckdb": "SELECT\n  ARG_MAX_NULL(PAID_QAR, WHOLE_QAR)\nFROM CLEAN.DEALS\nWHERE\n  SHARES = 12"
+  "snowflake": "SELECT PAID_QAR FROM CLEAN.DEALS WHERE SHARES = 12 ORDER BY WHOLE_QAR DESC LIMIT 1",
+  "duckdb": "SELECT\n  PAID_QAR\nFROM CLEAN.DEALS\nWHERE\n  SHARES = 12\nORDER BY\n  WHOLE_QAR DESC NULLS FIRST\nLIMIT 1"
  },
  "small_share_whole": {
   "display": "QAR 900 million",
@@ -491,7 +491,7 @@
  },
  "false_crash": {
   "display": "19%",
-  "value": -0.19171223573004648,
+  "value": -0.1917122357300468,
   "form": "pct_change",
   "snowflake": "SELECT\n    AVG(IFF(REGISTERED_ON BETWEEN '2023-10-01'::DATE AND '2023-12-31'::DATE, QAR_PER_M2, NULL))\n    / AVG(IFF(REGISTERED_ON BETWEEN '2023-07-01'::DATE AND '2023-09-30'::DATE, QAR_PER_M2, NULL)) - 1\nFROM CLEAN.DEALS\nWHERE LABEL = 'Empty Land'",
   "duckdb": "SELECT\n  AVG(\n    CASE\n      WHEN REGISTERED_ON BETWEEN CAST('2023-10-01' AS DATE) AND CAST('2023-12-31' AS DATE)\n      THEN QAR_PER_M2\n      ELSE NULL\n    END\n  ) / AVG(\n    CASE\n      WHEN REGISTERED_ON BETWEEN CAST('2023-07-01' AS DATE) AND CAST('2023-09-30' AS DATE)\n      THEN QAR_PER_M2\n      ELSE NULL\n    END\n  ) - 1\nFROM CLEAN.DEALS\nWHERE\n  LABEL = 'Empty Land'"

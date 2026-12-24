@@ -71,7 +71,9 @@ def write_tables(warehouse: Warehouse) -> dict[str, dict]:
     listing = {}
     for table in TABLES:
         name = table.lower()
-        arrow = pa.Table.from_pandas(tidy(warehouse.frame(f"SELECT * FROM {table}")), preserve_index=False).replace_schema_metadata(None)
+        frame = tidy(warehouse.frame(f"SELECT * FROM {table}"))
+        frame = frame.sort_values(list(frame.columns), ignore_index=True)  # the same rows always make the same file
+        arrow = pa.Table.from_pandas(frame, preserve_index=False).replace_schema_metadata(None)
         pq.write_table(arrow, PARQUET / f"{name}.parquet", compression="zstd")
         stream = io.BytesIO()
         with pa.ipc.new_stream(stream, arrow.schema) as writer:

@@ -12,3 +12,7 @@ cdk.out/
 *.tsbuildinfo
 .DS_Store
 .env*
+spark-warehouse/
+metastore_db/
+derby.log
+*.egg-info/
