@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   description,
   openGraph: { title: 'Sunday to Thursday', description, type: 'website', locale: 'en_GB' },
   twitter: { card: 'summary_large_image' },
+  other: { commit: process.env.VERCEL_GIT_COMMIT_SHA ?? 'local' }, // lets a visitor, and the job that tests the public site, see which version this is
 };
 
 export const viewport: Viewport = { themeColor: '#8a1538' };

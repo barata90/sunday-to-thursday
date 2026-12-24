@@ -1,8 +1,11 @@
 name: Published site
 
-# After every release another computer opens the public address and uses the site the way a visitor does.
+# After the checks of a change have passed, another computer opens the public address and uses the site the way a visitor does.
 on:
-  deployment_status:
+  workflow_run:
+    workflows: [Checks]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -14,19 +17,27 @@ concurrency:
 
 jobs:
   visit:
-    if: github.event_name == 'workflow_dispatch' || (github.event.deployment_status.state == 'success' && startsWith(github.event.deployment_status.environment, 'Production'))
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     name: Visit the published site
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     defaults: { run: { working-directory: site } }
+    env: { SITE: "https://sunday-to-thursday.vercel.app" }
     steps:
       - uses: actions/checkout@v7
+      - name: Wait until this version is public
+        run: |
+          for i in $(seq 1 30); do
+            curl -s "$SITE" | grep -q "name=\"commit\" content=\"$(git rev-parse HEAD)\"" && exit 0
+            sleep 10
+          done
+          echo "::error::The public site still shows another version"
+          exit 1
       - uses: actions/setup-node@v7
         with: { node-version: 24, cache: npm, cache-dependency-path: site/package-lock.json }
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run live
-        env: { SITE: "https://sunday-to-thursday.vercel.app" }
       - uses: actions/upload-artifact@v7
         if: failure()
         with: { name: what-the-visitor-saw, path: site/test-results }

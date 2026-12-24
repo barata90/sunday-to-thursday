@@ -50,6 +50,7 @@ I want this to be clear, so that nobody is surprised in an interview.
 | --- | --- |
 | The analysis, the site, the live report, the notebooks, the workbook | For real, on real data |
 | The weekly update | On GitHub Actions. It fetches the new data on Saturday, runs the checks, and asks a person with a pull request or an issue |
+| The published site | After every change a GitHub computer opens the public address: each page, the live report, and all 92 queries in the browser |
 | Snowflake | On an emulator, through the official connector. Not on a paid account |
 | AWS | The template was checked and the state machine ran in an emulator with the real functions. Not deployed |
 | BigQuery | On an emulator |

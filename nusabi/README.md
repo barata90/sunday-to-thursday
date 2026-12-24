@@ -23,5 +23,7 @@ python -m nusabi.report   # the report
   written as such on the axis.
 * **Key figures** with a comparison in words, and a palette named Doha that passes the usual checks for colour blindness.
 * **A layout for phones.** One column, and fewer numbers inside dense charts.
+* **Patience with a bad connection.** A report page asks for 14 files instead of 32, a file that fails is asked for again three
+  times, and the button "Try again" now fetches it anew. Before, React remembered the first failure and the button did nothing.
 
-The 890 unit tests of NusaBI pass with these additions.
+The 894 unit tests and 57 browser tests of NusaBI pass with these additions.

@@ -1,4 +1,5 @@
 import type { AsyncDuckDB, AsyncDuckDBConnection } from '@duckdb/duckdb-wasm';
+import { again, download } from './again.ts';
 import { tables } from './data.ts';
 
 /** A database inside the page. It loads on the first question and only the tables that the question names. */
@@ -15,20 +16,21 @@ interface Session {
 let session: Promise<Session> | undefined;
 
 async function start(onProgress: (share: number) => void): Promise<Session> {
-  const duckdb = await import('@duckdb/duckdb-wasm');
-  const response = await fetch('/duckdb/duckdb-eh.wasm');
-  if (!response.ok || !response.body) throw new Error(`The database did not load (HTTP ${response.status}). Reload the page to try again.`);
-  const reader = response.body.getReader();
-  const chunks: BlobPart[] = [];
-  for (let received = 0; ; ) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    chunks.push(value as BlobPart);
-    received += value.byteLength;
-    onProgress(Math.min(0.95, received / WASM_BYTES));
-  }
-  const db = new duckdb.AsyncDuckDB(new duckdb.VoidLogger(), new Worker('/duckdb/duckdb-browser-eh.worker.js'));
-  await db.instantiate(URL.createObjectURL(new Blob(chunks, { type: 'application/wasm' })));
+  const duckdb = await again(() => import('@duckdb/duckdb-wasm'));
+  const script = await download('/duckdb/duckdb-browser-eh.worker.js', (response) => response.text());
+  const engine = await download('/duckdb/duckdb-eh.wasm', async (response) => {
+    const reader = response.body!.getReader();
+    const chunks: BlobPart[] = [];
+    for (let received = 0; ; ) {
+      const { done, value } = await reader.read();
+      if (done) return new Blob(chunks, { type: 'application/wasm' });
+      chunks.push(value as BlobPart);
+      received += value.byteLength;
+      onProgress(Math.min(0.95, received / WASM_BYTES));
+    }
+  });
+  const db = new duckdb.AsyncDuckDB(new duckdb.VoidLogger(), new Worker(URL.createObjectURL(new Blob([script], { type: 'text/javascript' }))));
+  await db.instantiate(URL.createObjectURL(engine));
   const con = await db.connect();
   // The site loads nothing from another domain, so the engine may not fetch extensions either. Arrow and CSV it reads by itself.
   await con.query('SET autoinstall_known_extensions = false; SET autoload_known_extensions = false; CREATE SCHEMA clean; CREATE SCHEMA mart');
@@ -45,8 +47,7 @@ export function open(onProgress: (share: number) => void = () => {}): Promise<Se
 
 export const tablesIn = (sql: string): string[] => Object.keys(listing).filter((name) => new RegExp(`\\b${name.replace('.', '\\.')}\\b`, 'i').test(sql));
 
-async function unzip(response: Response): Promise<Uint8Array> {
-  const packed = await response.arrayBuffer();
+async function unzip(packed: ArrayBuffer): Promise<Uint8Array> {
   const [first, second] = new Uint8Array(packed, 0, 2);
   if (first !== 0x1f || second !== 0x8b) return new Uint8Array(packed); // the server has unpacked it already
   return new Uint8Array(await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
@@ -55,10 +56,9 @@ async function unzip(response: Response): Promise<Uint8Array> {
 async function load({ con, loaded }: Session, name: string): Promise<void> {
   if (loaded.has(name)) return;
   const { file } = listing[name]!;
-  const response = await fetch(`/data/${file}`);
-  if (!response.ok) throw new Error(`${file} did not load (HTTP ${response.status}).`);
+  const packed = await download(`/data/${file}`, (response) => response.arrayBuffer());
   const [schema, table] = name.split('.') as [string, string];
-  await con.insertArrowFromIPCStream(await unzip(response), { schema, name: table, create: true });
+  await con.insertArrowFromIPCStream(await unzip(packed), { schema, name: table, create: true });
   loaded.add(name);
 }
 

@@ -199,7 +199,7 @@ export const PREFERRED: Line[] = [
   [
     'Git and GitHub',
     <>
-      <a href={REPO}>The repository</a>, with its history, and <a href={`${REPO}/actions`}>checks</a> that run on every change.
+      <a href={REPO}>The repository</a>, with its history, and <a href={`${REPO}/actions`}>checks</a> that run on every change. The last of them opens this site from another computer and uses it as you would.
     </>,
   ],
   ['Jupyter notebooks', <>{repo('notebooks/', 'Five of them')}, one per day. Each ends by comparing its own numbers with this site.</>],
