@@ -57,7 +57,10 @@ test('the live report shows the published key figures', async ({ page }) => {
     const card = page.locator(`[data-visual-id="k_${id}"]`);
     await expect(card).toHaveAttribute('data-status', 'ready', { timeout: 30_000 });
     const { value, form } = claims[id]!;
-    const shown = (await card.innerText()).split('\n').find((line) => /^(QAR\s|£|\$)?-?[\d,.]+(%|B|M)?$/.test(line.trim()))!;
+    let shown = '';
+    await expect
+      .poll(async () => (shown = (await card.innerText()).split('\n').find((line) => /^(QAR\s|£|\$)?-?[\d,.]+(%|B|M)?$/.test(line.trim())) ?? ''), { message: `${id} shows a number`, timeout: 30_000 })
+      .not.toBe('');
     const scale = shown.endsWith('B') ? 1e9 : shown.endsWith('M') ? 1e6 : /^p/.test(form) ? 0.01 : 1;
     const digits = /\.(\d+)/.exec(shown)?.[1]?.length ?? 0;
     const number = Number(shown.replace(/[^\d.-]/g, '')) * scale;
