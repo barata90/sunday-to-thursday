@@ -1,6 +1,6 @@
 """Writes a packaged Tableau workbook: the data as a Hyper extract, the key figures as calculated fields, one dashboard."""
 
-import shutil
+import hashlib
 import uuid
 import zipfile
 from datetime import date
@@ -261,17 +261,29 @@ def workbook(tables: dict[str, Table], kpis: dict[str, Kpi], frames: dict[str, p
     return book
 
 
+def fingerprint(text: str, frames: dict[str, pd.DataFrame]) -> bytes:
+    """Of everything that goes into the package. An extract looks different every time it is written, even with the same rows."""
+    digest = hashlib.sha256(text.encode())
+    for name, frame in frames.items():
+        digest.update(name.encode() + pd.util.hash_pandas_object(frame, index=False).to_numpy().tobytes())
+    return digest.hexdigest().encode()
+
+
 def write(tables: dict[str, Table], kpis: dict[str, Kpi], frames: dict[str, pd.DataFrame]) -> None:
-    shutil.rmtree(HERE, ignore_errors=True)
-    HERE.mkdir()
+    HERE.mkdir(exist_ok=True)
     ET.register_namespace("user", "http://www.tableausoftware.com/xml/user")
     book = workbook(tables, kpis, frames)
     ET.indent(book)
     text = "<?xml version='1.0' encoding='utf-8' ?>\n" + ET.tostring(book, encoding="unicode").replace("xmlns_user", "xmlns:user") + "\n"
     (HERE / "week.twb").write_text(text)
+    used = {t: frames[t] for t in tables}
+    mark, packed = fingerprint(text, used), HERE / "week.twbx"
+    if packed.exists() and zipfile.ZipFile(packed).comment == mark:
+        return
     hyper = HERE / "week.hyper"
-    write_hyper(hyper, {t: frames[t] for t in tables})
-    with zipfile.ZipFile(HERE / "week.twbx", "w", zipfile.ZIP_DEFLATED, compresslevel=9) as package:
+    write_hyper(hyper, used)
+    with zipfile.ZipFile(packed, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as package:
+        package.comment = mark
         for name, content in (("week.twb", text.encode()), ("Data/week.hyper", hyper.read_bytes())):
             package.writestr(zipfile.ZipInfo(name, (2026, 12, 24, 0, 0, 0)), content, zipfile.ZIP_DEFLATED)
     hyper.unlink()

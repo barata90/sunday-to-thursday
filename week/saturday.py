@@ -13,7 +13,7 @@ from pathlib import Path
 from . import quality
 from .claims import PUBLISHED, changes
 from .paths import ROOT
-from .sources import SOURCES, download, fetch_all
+from .sources import SOURCES, fetch_all
 
 WEEKLY = ("property_deals", "licences")
 NOTE = ROOT / "data" / "build" / "saturday.md"
@@ -21,7 +21,7 @@ NOTE = ROOT / "data" / "build" / "saturday.md"
 
 def fresh_files() -> dict[str, bytes]:
     """Only the files that are different from the ones in the repository."""
-    today = {name: download(SOURCES[name].url) for name in WEEKLY}
+    today = {name: SOURCES[name].latest() for name in WEEKLY}
     return {name: body for name, body in today.items() if body != gzip.decompress(SOURCES[name].path.read_bytes())}
 
 

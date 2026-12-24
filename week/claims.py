@@ -70,7 +70,7 @@ def publish(warehouse: Warehouse) -> dict:
         value = answer(warehouse, claim)
         table[claim.name] = {
             "display": FORMATS[claim.form](value),
-            "value": value.isoformat() if isinstance(value, date) else value,
+            "value": value.isoformat() if isinstance(value, date) else float(f"{value:.10g}"),  # further digits depend on the order of adding up
             "form": claim.form,
             "label": claim.label,
             "section": claim.section,

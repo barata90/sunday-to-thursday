@@ -4,8 +4,10 @@ Files from the Qatar Open Data Portal travel with the repository (CC BY 4.0). Th
 publishers when they are needed.
 """
 
+import csv
 import gzip
 import hashlib
+import io
 import json
 import os
 import time
@@ -33,16 +35,29 @@ class Source:
     path: Path
     snapshot: bool
 
+    def latest(self) -> bytes:
+        """What the publisher holds right now."""
+        body = download(self.url)
+        return settled(body) if self.path.name.endswith(".csv.gz") else body
+
     def fetch(self) -> Path:
         """Download once. A file that is already there is left alone, so a build can be repeated."""
         if self.path.exists():
             return self.path
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        body = download(self.url)
+        body = self.latest()
         if self.snapshot:  # mtime=0 keeps the file identical when the content is
             body = gzip.compress(body, mtime=0)
         self.path.write_bytes(body)
         return self.path
+
+
+def settled(body: bytes) -> bytes:
+    """The portal sends the rows in another order each time. Sorted, the same rows always make the same file."""
+    head, *rows = csv.reader(io.StringIO(body.decode("utf-8-sig"), newline=""))
+    out = io.StringIO()
+    csv.writer(out, lineterminator="\n").writerows([head, *sorted(rows)])
+    return out.getvalue().encode()
 
 
 def download(url: str, tries: int = 4) -> bytes:

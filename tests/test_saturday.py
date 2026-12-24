@@ -21,7 +21,7 @@ def shelf(tmp_path, monkeypatch):
         copies[name] = sources.Source(**{**source.__dict__, "path": path})
         answers[source.url] = gzip.decompress(path.read_bytes())
     monkeypatch.setattr(saturday, "SOURCES", copies)
-    monkeypatch.setattr(saturday, "download", lambda url: answers[url])
+    monkeypatch.setattr(sources, "download", lambda url: answers[url])
     monkeypatch.setattr(saturday, "NOTE", tmp_path / "note.md")
     monkeypatch.setattr(saturday, "fetch_all", lambda: None)
     monkeypatch.setenv("GITHUB_OUTPUT", str(tmp_path / "output"))
@@ -40,6 +40,15 @@ def deliver(shelf, change) -> None:
 def test_nothing_new_means_nothing_to_do(shelf, capsys):
     assert saturday.run() == "same"
     assert (shelf[2] / "output").read_text() == "state=same\n"
+
+
+def test_the_same_rows_in_another_order_are_not_news(shelf):
+    """The portal shuffles the rows on every request. The first real run on GitHub took that for a new file."""
+    copies, answers, _ = shelf
+    source = copies["property_deals"]
+    head, *rows = answers[source.url].splitlines(keepends=True)
+    answers[source.url] = b"".join([head, *reversed(rows)])
+    assert saturday.run() == "same"
 
 
 def test_a_refused_file_leaves_everything_as_it_was(shelf):

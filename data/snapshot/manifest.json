@@ -5,7 +5,7 @@
     "page": "https://www.data.gov.qa/explore/dataset/weekly-real-estates-sales-bulletin/",
     "licence": "CC BY 4.0",
     "read_on": "2026-12-24",
-    "sha256": "94eba343d1eeeb33eeb5bc4fe8161d5ea656f8401f914f95a25569d9adcb2559"
+    "sha256": "8cfecb457a0a318fe1aa60516dbaea5439ad2406c58e21ab6010fed8d1d0f7c2"
   },
   "apartment_deals": {
     "title": "Weekly Residential Units Sales Bulletin",
@@ -13,7 +13,7 @@
     "page": "https://www.data.gov.qa/explore/dataset/weekly-residential-units-sales-bulletin/",
     "licence": "CC BY 4.0",
     "read_on": "2026-12-24",
-    "sha256": "b003917613780272109e35c9c837b3a690c0104f62585f1f19b6e15a60ba25a4"
+    "sha256": "0aaef32841d291738bf6a18c470a5c25c887b9148e8b8c4d5990d1e846b0f98e"
   },
   "licences": {
     "title": "License",
@@ -21,7 +21,7 @@
     "page": "https://www.data.gov.qa/explore/dataset/license0/",
     "licence": "CC BY 4.0",
     "read_on": "2026-12-24",
-    "sha256": "ae1de97bfc38375da06aef45dec461553e079f549ad69ac1f3272df8b6a863c6"
+    "sha256": "675b96f0fcee5b276e46952adc954f5eb9bc772f35aafae4379f2cade1c57737"
   },
   "municipalities": {
     "title": "Qatar ADM1 boundaries, simplified",

@@ -5,7 +5,7 @@ import hashlib
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from week.sources import SOURCES, download
+from week.sources import SOURCES
 
 from .common import bucket, get_json, put_json, s3
 
@@ -17,7 +17,7 @@ def handler(event: dict, _context=None) -> dict:
     before = get_json("landing/latest.json", {})
     files, now = {}, {}
     for name in WEEKLY:
-        body = download(SOURCES[name].url)
+        body = SOURCES[name].latest()
         now[name] = hashlib.sha256(body).hexdigest()
         key = f"landing/{run}/{name}.csv.gz"
         s3().put_object(Bucket=bucket(), Key=key, Body=gzip.compress(body, mtime=0), Metadata={"sha256": now[name]})

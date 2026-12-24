@@ -90,7 +90,8 @@ def write_tables(warehouse: Warehouse) -> dict[str, dict]:
         with pa.ipc.new_stream(stream, arrow.schema) as writer:
             writer.write_table(arrow)
         file = SITE_PUBLIC / f"{name}.arrow.gz"
-        file.write_bytes(gzip.compress(stream.getvalue(), 9, mtime=0))
+        if not file.exists() or gzip.decompress(file.read_bytes()) != stream.getvalue():  # another computer packs the same rows differently
+            file.write_bytes(gzip.compress(stream.getvalue(), 9, mtime=0))
         listing[name] = {"file": file.name, "rows": arrow.num_rows, "bytes": file.stat().st_size}
     return listing
 

@@ -100,7 +100,7 @@
  },
  "list_per_call": {
   "display": "£1,185",
-  "value": 1185.4969361269273,
+  "value": 1185.496936,
   "form": "gbp",
   "label": "Sales at stake per call, call list",
   "section": "Sunday",
@@ -109,7 +109,7 @@
  },
  "biggest_per_call": {
   "display": "£643",
-  "value": 643.1098844487227,
+  "value": 643.1098844,
   "form": "gbp",
   "label": "Sales at stake per call, the 50 biggest customers",
   "section": "Sunday",
@@ -118,7 +118,7 @@
  },
  "rfm_per_call": {
   "display": "£805",
-  "value": 805.0755862712043,
+  "value": 805.0755863,
   "form": "gbp",
   "label": "Sales at stake per call, textbook RFM table",
   "section": "Sunday",
@@ -127,7 +127,7 @@
  },
  "random_per_call": {
   "display": "£195",
-  "value": 194.53491725524415,
+  "value": 194.5349173,
   "form": "gbp",
   "label": "Sales at stake per call, customers drawn by chance",
   "section": "Sunday",
@@ -136,7 +136,7 @@
  },
  "trees_per_call": {
   "display": "£1,155",
-  "value": 1155.1254031921956,
+  "value": 1155.125403,
   "form": "gbp",
   "label": "Sales at stake per call, boosted trees",
   "section": "Sunday",
@@ -145,7 +145,7 @@
  },
  "list_share": {
   "display": "21%",
-  "value": 0.20539019962092503,
+  "value": 0.2053901996,
   "form": "pct",
   "label": "Share of all sales about to stop that fifty calls from the list reach",
   "section": "Sunday",
@@ -154,7 +154,7 @@
  },
  "perfect_share": {
   "display": "40%",
-  "value": 0.39883024539775963,
+  "value": 0.3988302454,
   "form": "pct",
   "label": "The largest share that any fifty calls could reach",
   "section": "Sunday",
@@ -172,7 +172,7 @@
  },
  "list_customer_share": {
   "display": "4%",
-  "value": 0.038068408930848736,
+  "value": 0.03806840893,
   "form": "pct",
   "label": "Share of the customers that fifty calls are",
   "section": "Sunday",
@@ -208,7 +208,7 @@
  },
  "men_effect": {
   "display": "$0.77",
-  "value": 0.7698271558945365,
+  "value": 0.7698271559,
   "form": "usd2",
   "label": "Extra sales per customer from the men's email",
   "section": "Monday",
@@ -217,7 +217,7 @@
  },
  "men_effect_low": {
   "display": "$0.49",
-  "value": 0.48513973256840737,
+  "value": 0.4851397326,
   "form": "usd2",
   "label": "Extra sales per customer from the men's email, lower end of the 95% range",
   "section": "Monday",
@@ -226,7 +226,7 @@
  },
  "men_effect_high": {
   "display": "$1.05",
-  "value": 1.0545145792206658,
+  "value": 1.054514579,
   "form": "usd2",
   "label": "Extra sales per customer from the men's email, upper end of the 95% range",
   "section": "Monday",
@@ -235,7 +235,7 @@
  },
  "men_per_1000": {
   "display": "$770",
-  "value": 769.8271558945352,
+  "value": 769.8271559,
   "form": "usd0",
   "label": "Extra sales from 1,000 men's emails",
   "section": "Monday",
@@ -244,7 +244,7 @@
  },
  "women_per_1000": {
   "display": "$424",
-  "value": 424.4122159365963,
+  "value": 424.4122159,
   "form": "usd0",
   "label": "Extra sales from 1,000 women's emails",
   "section": "Monday",
@@ -253,7 +253,7 @@
  },
  "men_visits": {
   "display": "18.3%",
-  "value": 0.18275684047496127,
+  "value": 0.1827568405,
   "form": "pct1",
   "label": "Visited the shop, with the men's email",
   "section": "Monday",
@@ -262,7 +262,7 @@
  },
  "women_visits": {
   "display": "15.1%",
-  "value": 0.151400383410483,
+  "value": 0.1514003834,
   "form": "pct1",
   "label": "Visited the shop, with the women's email",
   "section": "Monday",
@@ -271,7 +271,7 @@
  },
  "none_visits": {
   "display": "10.6%",
-  "value": 0.10616727682343002,
+  "value": 0.1061672768,
   "form": "pct1",
   "label": "Visited the shop, without an email",
   "section": "Monday",
@@ -280,7 +280,7 @@
  },
  "plan_men": {
   "display": "$1.42",
-  "value": 1.4226165110057727,
+  "value": 1.422616511,
   "form": "usd2",
   "label": "Sales per customer if everybody gets the men's email",
   "section": "Monday",
@@ -289,7 +289,7 @@
  },
  "plan_match": {
   "display": "$1.43",
-  "value": 1.4320244260865658,
+  "value": 1.432024426,
   "form": "usd2",
   "label": "Sales per customer if the email fits past purchases",
   "section": "Monday",
@@ -352,7 +352,7 @@
  },
  "range_kept": {
   "display": "80",
-  "value": 0.8034404963338974,
+  "value": 0.8034404963,
   "form": "per100",
   "label": "Of 100 sales of land and houses in the test year, how many fell inside the range",
   "section": "Tuesday",
@@ -370,7 +370,7 @@
  },
  "land_miss": {
   "display": "7%",
-  "value": 0.07091467190465528,
+  "value": 0.0709146719,
   "form": "pct",
   "label": "Typical distance between estimate and price, land",
   "section": "Tuesday",
@@ -379,7 +379,7 @@
  },
  "house_miss": {
   "display": "18%",
-  "value": 0.1781379025204216,
+  "value": 0.1781379025,
   "form": "pct",
   "label": "Typical distance between estimate and price, houses",
   "section": "Tuesday",
@@ -415,7 +415,7 @@
  },
  "ramadan_start_load": {
   "display": "82%",
-  "value": 0.8176461627698427,
+  "value": 0.8176461628,
   "form": "pct",
   "label": "Visitors in the first two weeks of Ramadan, against a normal day",
   "section": "Wednesday",
@@ -424,7 +424,7 @@
  },
  "busier_per_hour": {
   "display": "14%",
-  "value": 0.1447046278777797,
+  "value": 0.1447046279,
   "form": "pct",
   "label": "Extra visitors per open hour in the first two weeks of Ramadan",
   "section": "Wednesday",
@@ -433,7 +433,7 @@
  },
  "ramadan_peak_load": {
   "display": "109%",
-  "value": 1.0869066189425973,
+  "value": 1.086906619,
   "form": "pct",
   "label": "Visitors in the busiest week, against a normal day",
   "section": "Wednesday",
@@ -442,7 +442,7 @@
  },
  "ramadan_average": {
   "display": "84%",
-  "value": 0.8368802006983873,
+  "value": 0.8368802007,
   "form": "pct",
   "label": "Visitors over all of Ramadan, against a normal day",
   "section": "Wednesday",
@@ -460,7 +460,7 @@
  },
  "roster_miss": {
   "display": "23%",
-  "value": 0.23197154342901824,
+  "value": 0.2319715434,
   "form": "pct",
   "label": "Visitors planned for the wrong day with last year's roster",
   "section": "Wednesday",
@@ -469,7 +469,7 @@
  },
  "moon_miss": {
   "display": "15%",
-  "value": 0.1514028762460449,
+  "value": 0.1514028762,
   "form": "pct",
   "label": "Visitors planned for the wrong day when weeks are counted from Ramadan",
   "section": "Wednesday",
@@ -478,7 +478,7 @@
  },
  "flat_miss": {
   "display": "18%",
-  "value": 0.17538943299699453,
+  "value": 0.175389433,
   "form": "pct",
   "label": "Visitors planned for the wrong day with one number for every week",
   "section": "Wednesday",
@@ -514,7 +514,7 @@
  },
  "whole_value": {
   "display": "QAR 183.6 billion",
-  "value": 183646755672.0,
+  "value": 183646755700.0,
   "form": "qar_bn",
   "label": "Whole value of all properties in the register",
   "section": "Thursday",
@@ -523,7 +523,7 @@
  },
  "paid_value": {
   "display": "QAR 165.8 billion",
-  "value": 165769762921.0,
+  "value": 165769762900.0,
   "form": "qar_bn",
   "label": "What buyers paid",
   "section": "Thursday",
@@ -532,7 +532,7 @@
  },
  "never_paid": {
   "display": "QAR 17.9 billion",
-  "value": 17876992751.0,
+  "value": 17876992750.0,
   "form": "qar_bn",
   "label": "Counted in the whole value of the register but never paid",
   "section": "Thursday",
@@ -613,7 +613,7 @@
  },
  "false_crash": {
   "display": "19%",
-  "value": -0.19171223573004603,
+  "value": -0.1917122357,
   "form": "pct_change",
   "label": "Fall of the plain average price of land at the end of 2023",
   "section": "Thursday",
@@ -622,7 +622,7 @@
  },
  "true_crash": {
   "display": "1%",
-  "value": -0.014987382111954717,
+  "value": -0.01498738211,
   "form": "pct_change",
   "label": "Fall of land prices at the end of 2023, like for like",
   "section": "Thursday",
@@ -667,7 +667,7 @@
  },
  "houses_change": {
   "display": "24%",
-  "value": 0.2403697996918337,
+  "value": 0.2403697997,
   "form": "pct_change",
   "label": "Growth of houses and villas together",
   "section": "Thursday",
@@ -766,7 +766,7 @@
  },
  "land_2026_on_2024": {
   "display": "6.5%",
-  "value": 0.0647921113598875,
+  "value": 0.06479211136,
   "form": "pct_change1",
   "label": "Rise of land prices since 2024, like for like",
   "section": "Thursday",
@@ -775,7 +775,7 @@
  },
  "land_2026_on_2025": {
   "display": "4.4%",
-  "value": 0.04434366285329605,
+  "value": 0.04434366285,
   "form": "pct_change1",
   "label": "Rise of land prices since 2025, like for like",
   "section": "Thursday",
@@ -784,7 +784,7 @@
  },
  "land_2024_on_2021": {
   "display": "1.1%",
-  "value": -0.01145984751535245,
+  "value": -0.01145984752,
   "form": "pct_change1",
   "label": "Fall of land prices from 2021 to 2024, like for like",
   "section": "Thursday",
@@ -802,7 +802,7 @@
  },
  "wukair_change": {
   "display": "4.4%",
-  "value": -0.04370795560697105,
+  "value": -0.04370795561,
   "form": "pct_change1",
   "label": "Fall of land prices in Al Wukair in twelve months",
   "section": "Thursday",
@@ -820,7 +820,7 @@
  },
  "izghawa_change": {
   "display": "11.6%",
-  "value": 0.11570628674353678,
+  "value": 0.1157062867,
   "form": "pct_change1",
   "label": "Rise of land prices in Izghawa 51 in twelve months",
   "section": "Thursday",
