@@ -89,6 +89,16 @@ SELECT VISIT_RATE FROM MART.EMAIL_GROUPS WHERE EMAIL = 'No email';
 SELECT SPEND_PER_CUSTOMER FROM MART.EMAIL_PLANS WHERE PLAN = 'Men''s email to everyone';
 -- name: plan_match | usd2
 SELECT SPEND_PER_CUSTOMER FROM MART.EMAIL_PLANS WHERE PLAN = 'Match the email to past purchases';
+-- name: peeking | pct
+SELECT PEEKING FROM MART.FALSE_ALARMS;
+-- name: waiting | pct
+SELECT WAITING FROM MART.FALSE_ALARMS;
+-- name: call_test_size | int
+SELECT CEIL(POWER(1.959964 + 0.841621, 2) * (P * (1 - P) + (P - 0.1) * (1 - (P - 0.1))) / POWER(0.1, 2)) -- 5% level, 80% power, ten points fewer
+FROM (SELECT SUM(STOPPED) / SUM(CALLED) AS P FROM MART.SUNDAY_BACKTEST WHERE METHOD = 'this list') AS LIST;
+-- name: call_test_sundays | int
+SELECT CEIL(POWER(1.959964 + 0.841621, 2) * (P * (1 - P) + (P - 0.1) * (1 - (P - 0.1))) / POWER(0.1, 2) / 25) -- 25 called and 25 not called a week
+FROM (SELECT SUM(STOPPED) / SUM(CALLED) AS P FROM MART.SUNDAY_BACKTEST WHERE METHOD = 'this list') AS LIST;
 
 -- == Tuesday ==
 -- name: prices_used | int
@@ -97,6 +107,8 @@ SELECT COUNT(*) FROM CLEAN.PRICES;
 SELECT COUNT(*) FROM MART.PRICE_TEST WHERE KIND <> 'Building';
 -- name: range_kept | per100
 SELECT AVG(IFF(INSIDE, 1, 0)) FROM MART.PRICE_TEST WHERE KIND <> 'Building';
+-- name: outside_range | int
+SELECT COUNT(*) FROM MART.PRICE_TEST WHERE KIND <> 'Building' AND NOT INSIDE;
 -- name: land_miss | pct
 SELECT MEDIAN(MISS) FROM MART.PRICE_TEST WHERE KIND = 'Land';
 -- name: house_miss | pct
@@ -111,10 +123,16 @@ SELECT COUNT(*) FROM MART.PRICE_TEST WHERE KIND = 'House';
 SELECT COUNT(DISTINCT YEAR) FROM MART.RAMADAN_DAYS;
 -- name: ramadan_start_load | pct
 SELECT AVG(LOAD) FROM MART.RAMADAN_WEEKS WHERE WEEK IN ('Ramadan week 1', 'Ramadan week 2');
+-- name: busier_per_hour | pct
+SELECT AVG(LOAD) / (5.0 / 7.0) - 1 -- offices open 5 hours a day in Ramadan and 7 otherwise
+FROM MART.RAMADAN_WEEKS
+WHERE WEEK IN ('Ramadan week 1', 'Ramadan week 2');
 -- name: ramadan_peak_load | pct
 SELECT MAX(LOAD) FROM MART.RAMADAN_WEEKS;
 -- name: ramadan_average | pct
 SELECT AVG(LOAD) FROM (SELECT YEAR, AVG(LOAD) AS LOAD FROM MART.RAMADAN_DAYS WHERE WEEK LIKE 'Ramadan%' GROUP BY YEAR) AS PER_YEAR;
+-- name: dips | int
+SELECT COUNT(*) FROM (SELECT YEAR, AVG(LOAD) AS LOAD FROM MART.RAMADAN_DAYS WHERE WEEK LIKE 'Ramadan%' GROUP BY YEAR) AS PER_YEAR WHERE LOAD < 1;
 -- name: roster_miss | pct
 SELECT AVG(MISS) FROM MART.RAMADAN_CONTEST WHERE PLAN = 'last year''s roster';
 -- name: moon_miss | pct
@@ -125,6 +143,11 @@ SELECT AVG(MISS) FROM MART.RAMADAN_CONTEST WHERE PLAN = 'the same every week';
 SELECT COUNT(*)
 FROM MART.RAMADAN_CONTEST AS A
 INNER JOIN MART.RAMADAN_CONTEST AS B ON B.RAMADAN = A.RAMADAN AND B.PLAN = 'last year''s roster'
+WHERE A.PLAN = 'counted from Ramadan' AND A.MISS < B.MISS;
+-- name: moon_beat_flat | int
+SELECT COUNT(*)
+FROM MART.RAMADAN_CONTEST AS A
+INNER JOIN MART.RAMADAN_CONTEST AS B ON B.RAMADAN = A.RAMADAN AND B.PLAN = 'the same every week'
 WHERE A.PLAN = 'counted from Ramadan' AND A.MISS < B.MISS;
 -- name: moon_tests | int
 SELECT COUNT(DISTINCT RAMADAN) FROM MART.RAMADAN_CONTEST;
@@ -193,6 +216,8 @@ SELECT WHOLE_QAR FROM MART.RECONCILIATION WHERE KIND = 'week' AND FIRST_DAY = '2
 SELECT PAID_QAR FROM MART.RECONCILIATION WHERE KIND = 'week' AND FIRST_DAY = '2026-07-12'::DATE;
 -- name: land_2026_on_2024 | pct_change1
 SELECT EXP(MEDIAN(IFF(YEAR(REGISTERED_ON) = 2026, ABOVE_USUAL, NULL)) - MEDIAN(IFF(YEAR(REGISTERED_ON) = 2024, ABOVE_USUAL, NULL))) - 1 FROM MART.LAND_COMPARED;
+-- name: land_2026_on_2025 | pct_change1
+SELECT EXP(MEDIAN(IFF(YEAR(REGISTERED_ON) = 2026, ABOVE_USUAL, NULL)) - MEDIAN(IFF(YEAR(REGISTERED_ON) = 2025, ABOVE_USUAL, NULL))) - 1 FROM MART.LAND_COMPARED;
 -- name: land_2024_on_2021 | pct_change1
 SELECT EXP(MEDIAN(IFF(YEAR(REGISTERED_ON) = 2024, ABOVE_USUAL, NULL)) - MEDIAN(IFF(YEAR(REGISTERED_ON) = 2021, ABOVE_USUAL, NULL))) - 1 FROM MART.LAND_COMPARED;
 -- name: districts_watched | int

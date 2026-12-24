@@ -1,6 +1,7 @@
 """Hand the results to the site, the report and the workbook."""
 
 import gzip
+import io
 import json
 from pathlib import Path
 
@@ -10,7 +11,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from .claims import publish
-from .paths import SITE_DATA, SITE_PUBLIC, SNAPSHOT
+from .paths import PARQUET, SITE_DATA, SITE_PUBLIC, SNAPSHOT
 from .warehouse import Warehouse
 
 # Tables that travel to the browser, so a visitor can run any claim again.
@@ -28,6 +29,7 @@ TABLES = [
     "MART.EMAIL_GROUPS",
     "MART.EMAIL_EFFECTS",
     "MART.EMAIL_PLANS",
+    "MART.FALSE_ALARMS",
     "MART.PRICE_TEST",
     "MART.RAMADAN_WEEKS",
     "MART.RAMADAN_DAYS",
@@ -59,14 +61,24 @@ def tidy(frame: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
-def write_parquet(warehouse: Warehouse, folder: Path) -> dict[str, dict]:
-    folder.mkdir(parents=True, exist_ok=True)
+def write_tables(warehouse: Warehouse) -> dict[str, dict]:
+    """Each table twice: as Parquet for other warehouses and reports, and as gzipped Arrow for the browser.
+
+    DuckDB in the browser reads Arrow by itself. For Parquet it would fetch an extension from another domain, and the site allows none.
+    """
+    PARQUET.mkdir(parents=True, exist_ok=True)
+    SITE_PUBLIC.mkdir(parents=True, exist_ok=True)
     listing = {}
     for table in TABLES:
-        frame = tidy(warehouse.frame(f"SELECT * FROM {table}"))
-        file = folder / f"{table.lower()}.parquet"
-        pq.write_table(pa.Table.from_pandas(frame, preserve_index=False), file, compression="zstd", compression_level=15)
-        listing[table.lower()] = {"file": file.name, "rows": len(frame), "bytes": file.stat().st_size}
+        name = table.lower()
+        arrow = pa.Table.from_pandas(tidy(warehouse.frame(f"SELECT * FROM {table}")), preserve_index=False).replace_schema_metadata(None)
+        pq.write_table(arrow, PARQUET / f"{name}.parquet", compression="zstd")
+        stream = io.BytesIO()
+        with pa.ipc.new_stream(stream, arrow.schema) as writer:
+            writer.write_table(arrow)
+        file = SITE_PUBLIC / f"{name}.arrow.gz"
+        file.write_bytes(gzip.compress(stream.getvalue(), 9, mtime=0))
+        listing[name] = {"file": file.name, "rows": arrow.num_rows, "bytes": file.stat().st_size}
     return listing
 
 
@@ -83,8 +95,8 @@ def plain(value):
     return str(value)
 
 
-def rounded(content, digits: int = 5):
-    """Five significant digits are plenty for a chart and keep the files small."""
+def rounded(content, digits: int = 8):
+    """Eight significant digits: small files, and never a pound away from the published number."""
     if isinstance(content, dict):
         return {k: rounded(v, digits) for k, v in content.items()}
     if isinstance(content, list):
@@ -155,7 +167,7 @@ def thin(points: np.ndarray, step: float = 1.4) -> np.ndarray:
 
 def export(warehouse: Warehouse, results: dict) -> None:
     published = publish(warehouse)
-    tables = write_parquet(warehouse, SITE_PUBLIC)
+    tables = write_tables(warehouse)
     sunday = dict(results["sunday"])
     calls = pd.DataFrame(sunday.pop("calls"))
     by_sunday = {day: rounded(part.drop(columns="sunday").to_dict("records"), 4) for day, part in calls.groupby("sunday")}

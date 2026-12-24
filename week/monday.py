@@ -102,6 +102,8 @@ def run(warehouse: Warehouse) -> dict:
     plan_table, matching = plans(people, rng)
     warehouse.save("MART.EMAIL_EFFECTS", pd.concat([overall, inside], ignore_index=True))
     warehouse.save("MART.EMAIL_PLANS", plan_table)
+    alarms = false_alarms(people, rng)
+    warehouse.save("MART.FALSE_ALARMS", pd.DataFrame([alarms]))
     return {
         "customers": int(cells["customers"].sum()),
         "fair_split": fair_split(groups["customers"]),
@@ -110,6 +112,6 @@ def run(warehouse: Warehouse) -> dict:
         "effects_by_past_purchase": inside.to_dict("records"),
         "plans": plan_table.to_dict("records"),
         "matching_vs_everyone": matching,
-        "false_alarms": false_alarms(people, rng),
+        "false_alarms": alarms,
         "call_test_per_group": sample_size(0.48, -0.10),
     }

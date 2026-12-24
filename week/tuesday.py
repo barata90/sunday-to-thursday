@@ -127,6 +127,15 @@ def challenger(c: Comparables, settings: dict[str, Settings]) -> pd.DataFrame:
     return pd.concat(parts)
 
 
+def month_by_month(tested: pd.DataFrame) -> list[dict]:
+    """Did the promise hold in every month, or only on average? The band is where a true 80% falls by chance in 95 of 100 months."""
+    rows = []
+    for month, part in tested.groupby(tested["registered_on"].dt.strftime("%Y-%m-01")):
+        spread = 1.96 * np.sqrt(PROMISE * (1 - PROMISE) / len(part))
+        rows.append({"month": month, "deals": len(part), "inside": float(part["inside"].mean()), "low": PROMISE - spread, "high": min(1.0, PROMISE + spread)})
+    return rows
+
+
 def run(warehouse: Warehouse) -> dict:
     c = Comparables(warehouse.frame("SELECT * FROM CLEAN.PRICES ORDER BY REGISTERED_ON, PRICE_ID"))
     settings = tune(c)
@@ -158,4 +167,5 @@ def run(warehouse: Warehouse) -> dict:
         "kept_land_and_houses": float(main["inside"].mean()),
         "tested_land_and_houses": len(main),
         "kinds": summary,
+        "months": month_by_month(main),
     }

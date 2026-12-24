@@ -244,6 +244,34 @@
   "snowflake": "SELECT SPEND_PER_CUSTOMER FROM MART.EMAIL_PLANS WHERE PLAN = 'Match the email to past purchases'",
   "duckdb": "SELECT\n  SPEND_PER_CUSTOMER\nFROM MART.EMAIL_PLANS\nWHERE\n  PLAN = 'Match the email to past purchases'"
  },
+ "peeking": {
+  "display": "21%",
+  "value": 0.2145,
+  "form": "pct",
+  "snowflake": "SELECT PEEKING FROM MART.FALSE_ALARMS",
+  "duckdb": "SELECT\n  PEEKING\nFROM MART.FALSE_ALARMS"
+ },
+ "waiting": {
+  "display": "4%",
+  "value": 0.042,
+  "form": "pct",
+  "snowflake": "SELECT WAITING FROM MART.FALSE_ALARMS",
+  "duckdb": "SELECT\n  WAITING\nFROM MART.FALSE_ALARMS"
+ },
+ "call_test_size": {
+  "display": "381",
+  "value": 381.0,
+  "form": "int",
+  "snowflake": "SELECT CEIL(POWER(1.959964 + 0.841621, 2) * (P * (1 - P) + (P - 0.1) * (1 - (P - 0.1))) / POWER(0.1, 2)) -- 5% level, 80% power, ten points fewer\nFROM (SELECT SUM(STOPPED) / SUM(CALLED) AS P FROM MART.SUNDAY_BACKTEST WHERE METHOD = 'this list') AS LIST",
+  "duckdb": "SELECT\n  CEIL(\n    POWER(1.959964 + 0.841621, 2) * (\n      P * (\n        1 - P\n      ) + (\n        P - 0.1\n      ) * (\n        1 - (\n          P - 0.1\n        )\n      )\n    ) / POWER(0.1, 2)\n  ) /* 5% level, 80% power, ten points fewer */\nFROM (\n  SELECT\n    SUM(STOPPED) / SUM(CALLED) AS P\n  FROM MART.SUNDAY_BACKTEST\n  WHERE\n    METHOD = 'this list'\n) AS LIST"
+ },
+ "call_test_sundays": {
+  "display": "16",
+  "value": 16.0,
+  "form": "int",
+  "snowflake": "SELECT CEIL(POWER(1.959964 + 0.841621, 2) * (P * (1 - P) + (P - 0.1) * (1 - (P - 0.1))) / POWER(0.1, 2) / 25) -- 25 called and 25 not called a week\nFROM (SELECT SUM(STOPPED) / SUM(CALLED) AS P FROM MART.SUNDAY_BACKTEST WHERE METHOD = 'this list') AS LIST",
+  "duckdb": "SELECT\n  CEIL(\n    POWER(1.959964 + 0.841621, 2) * (\n      P * (\n        1 - P\n      ) + (\n        P - 0.1\n      ) * (\n        1 - (\n          P - 0.1\n        )\n      )\n    ) / POWER(0.1, 2) / 25\n  ) /* 25 called and 25 not called a week */\nFROM (\n  SELECT\n    SUM(STOPPED) / SUM(CALLED) AS P\n  FROM MART.SUNDAY_BACKTEST\n  WHERE\n    METHOD = 'this list'\n) AS LIST"
+ },
  "prices_used": {
   "display": "26,088",
   "value": 26088.0,
@@ -264,6 +292,13 @@
   "form": "per100",
   "snowflake": "SELECT AVG(IFF(INSIDE, 1, 0)) FROM MART.PRICE_TEST WHERE KIND <> 'Building'",
   "duckdb": "SELECT\n  AVG(CASE WHEN INSIDE THEN 1 ELSE 0 END)\nFROM MART.PRICE_TEST\nWHERE\n  KIND <> 'Building'"
+ },
+ "outside_range": {
+  "display": "697",
+  "value": 697.0,
+  "form": "int",
+  "snowflake": "SELECT COUNT(*) FROM MART.PRICE_TEST WHERE KIND <> 'Building' AND NOT INSIDE",
+  "duckdb": "SELECT\n  COUNT(*)\nFROM MART.PRICE_TEST\nWHERE\n  KIND <> 'Building' AND NOT INSIDE"
  },
  "land_miss": {
   "display": "7%",
@@ -307,6 +342,13 @@
   "snowflake": "SELECT AVG(LOAD) FROM MART.RAMADAN_WEEKS WHERE WEEK IN ('Ramadan week 1', 'Ramadan week 2')",
   "duckdb": "SELECT\n  AVG(LOAD)\nFROM MART.RAMADAN_WEEKS\nWHERE\n  WEEK IN ('Ramadan week 1', 'Ramadan week 2')"
  },
+ "busier_per_hour": {
+  "display": "14%",
+  "value": 0.1447046278777797,
+  "form": "pct",
+  "snowflake": "SELECT AVG(LOAD) / (5.0 / 7.0) - 1 -- offices open 5 hours a day in Ramadan and 7 otherwise\nFROM MART.RAMADAN_WEEKS\nWHERE WEEK IN ('Ramadan week 1', 'Ramadan week 2')",
+  "duckdb": "SELECT\n  AVG(LOAD) / (\n    5.0 / 7.0\n  ) - 1 /* offices open 5 hours a day in Ramadan and 7 otherwise */\nFROM MART.RAMADAN_WEEKS\nWHERE\n  WEEK IN ('Ramadan week 1', 'Ramadan week 2')"
+ },
  "ramadan_peak_load": {
   "display": "109%",
   "value": 1.0869066189425973,
@@ -320,6 +362,13 @@
   "form": "pct",
   "snowflake": "SELECT AVG(LOAD) FROM (SELECT YEAR, AVG(LOAD) AS LOAD FROM MART.RAMADAN_DAYS WHERE WEEK LIKE 'Ramadan%' GROUP BY YEAR) AS PER_YEAR",
   "duckdb": "SELECT\n  AVG(LOAD)\nFROM (\n  SELECT\n    YEAR,\n    AVG(LOAD) AS LOAD\n  FROM MART.RAMADAN_DAYS\n  WHERE\n    WEEK LIKE 'Ramadan%'\n  GROUP BY\n    YEAR\n) AS PER_YEAR"
+ },
+ "dips": {
+  "display": "17",
+  "value": 17.0,
+  "form": "int",
+  "snowflake": "SELECT COUNT(*) FROM (SELECT YEAR, AVG(LOAD) AS LOAD FROM MART.RAMADAN_DAYS WHERE WEEK LIKE 'Ramadan%' GROUP BY YEAR) AS PER_YEAR WHERE LOAD < 1",
+  "duckdb": "SELECT\n  COUNT(*)\nFROM (\n  SELECT\n    YEAR,\n    AVG(LOAD) AS LOAD\n  FROM MART.RAMADAN_DAYS\n  WHERE\n    WEEK LIKE 'Ramadan%'\n  GROUP BY\n    YEAR\n) AS PER_YEAR\nWHERE\n  LOAD < 1"
  },
  "roster_miss": {
   "display": "23%",
@@ -348,6 +397,13 @@
   "form": "int",
   "snowflake": "SELECT COUNT(*)\nFROM MART.RAMADAN_CONTEST AS A\nINNER JOIN MART.RAMADAN_CONTEST AS B ON B.RAMADAN = A.RAMADAN AND B.PLAN = 'last year''s roster'\nWHERE A.PLAN = 'counted from Ramadan' AND A.MISS < B.MISS",
   "duckdb": "SELECT\n  COUNT(*)\nFROM MART.RAMADAN_CONTEST AS A\nINNER JOIN MART.RAMADAN_CONTEST AS B\n  ON B.RAMADAN = A.RAMADAN AND B.PLAN = 'last year''s roster'\nWHERE\n  A.PLAN = 'counted from Ramadan' AND A.MISS < B.MISS"
+ },
+ "moon_beat_flat": {
+  "display": "10",
+  "value": 10.0,
+  "form": "int",
+  "snowflake": "SELECT COUNT(*)\nFROM MART.RAMADAN_CONTEST AS A\nINNER JOIN MART.RAMADAN_CONTEST AS B ON B.RAMADAN = A.RAMADAN AND B.PLAN = 'the same every week'\nWHERE A.PLAN = 'counted from Ramadan' AND A.MISS < B.MISS",
+  "duckdb": "SELECT\n  COUNT(*)\nFROM MART.RAMADAN_CONTEST AS A\nINNER JOIN MART.RAMADAN_CONTEST AS B\n  ON B.RAMADAN = A.RAMADAN AND B.PLAN = 'the same every week'\nWHERE\n  A.PLAN = 'counted from Ramadan' AND A.MISS < B.MISS"
  },
  "moon_tests": {
   "display": "12",
@@ -435,7 +491,7 @@
  },
  "false_crash": {
   "display": "19%",
-  "value": -0.19171223573004625,
+  "value": -0.19171223573004648,
   "form": "pct_change",
   "snowflake": "SELECT\n    AVG(IFF(REGISTERED_ON BETWEEN '2023-10-01'::DATE AND '2023-12-31'::DATE, QAR_PER_M2, NULL))\n    / AVG(IFF(REGISTERED_ON BETWEEN '2023-07-01'::DATE AND '2023-09-30'::DATE, QAR_PER_M2, NULL)) - 1\nFROM CLEAN.DEALS\nWHERE LABEL = 'Empty Land'",
   "duckdb": "SELECT\n  AVG(\n    CASE\n      WHEN REGISTERED_ON BETWEEN CAST('2023-10-01' AS DATE) AND CAST('2023-12-31' AS DATE)\n      THEN QAR_PER_M2\n      ELSE NULL\n    END\n  ) / AVG(\n    CASE\n      WHEN REGISTERED_ON BETWEEN CAST('2023-07-01' AS DATE) AND CAST('2023-09-30' AS DATE)\n      THEN QAR_PER_M2\n      ELSE NULL\n    END\n  ) - 1\nFROM CLEAN.DEALS\nWHERE\n  LABEL = 'Empty Land'"
@@ -544,6 +600,13 @@
   "form": "pct_change1",
   "snowflake": "SELECT EXP(MEDIAN(IFF(YEAR(REGISTERED_ON) = 2026, ABOVE_USUAL, NULL)) - MEDIAN(IFF(YEAR(REGISTERED_ON) = 2024, ABOVE_USUAL, NULL))) - 1 FROM MART.LAND_COMPARED",
   "duckdb": "SELECT\n  EXP(\n    MEDIAN(CASE WHEN YEAR(REGISTERED_ON) = 2026 THEN ABOVE_USUAL ELSE NULL END) - MEDIAN(CASE WHEN YEAR(REGISTERED_ON) = 2024 THEN ABOVE_USUAL ELSE NULL END)\n  ) - 1\nFROM MART.LAND_COMPARED"
+ },
+ "land_2026_on_2025": {
+  "display": "4.4%",
+  "value": 0.04434366285329605,
+  "form": "pct_change1",
+  "snowflake": "SELECT EXP(MEDIAN(IFF(YEAR(REGISTERED_ON) = 2026, ABOVE_USUAL, NULL)) - MEDIAN(IFF(YEAR(REGISTERED_ON) = 2025, ABOVE_USUAL, NULL))) - 1 FROM MART.LAND_COMPARED",
+  "duckdb": "SELECT\n  EXP(\n    MEDIAN(CASE WHEN YEAR(REGISTERED_ON) = 2026 THEN ABOVE_USUAL ELSE NULL END) - MEDIAN(CASE WHEN YEAR(REGISTERED_ON) = 2025 THEN ABOVE_USUAL ELSE NULL END)\n  ) - 1\nFROM MART.LAND_COMPARED"
  },
  "land_2024_on_2021": {
   "display": "1.1%",

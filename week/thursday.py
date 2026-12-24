@@ -128,4 +128,7 @@ def run(warehouse: Warehouse) -> dict:
         "municipalities": warehouse.frame("SELECT * FROM MART.MUNICIPALITIES ORDER BY PAID_12M DESC").to_dict("records"),
         "watch_list": watch.to_dict("records"),
         "national_change": national,
+        "register_weeks": iso(warehouse.frame("SELECT WEEK_START, PROPERTIES, STATUS FROM CLEAN.REGISTER_WEEKS ORDER BY WEEK_START"), "week_start").to_dict(
+            "records"
+        ),
     }

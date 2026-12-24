@@ -209,7 +209,8 @@ def run(warehouse: Warehouse) -> dict:
     groups[["customers", "usual_90", "lost"]] /= scored["sunday"].nunique()  # an average Sunday
 
     last = scored["sunday"].max()
-    weights = equation(fit(known(features, last)[0]))
+    train, today = known(features, last)
+    weights = equation(fit(train))
     text = {"sunday": lambda d: d["sunday"].dt.strftime("%Y-%m-%d")}
     calls = calls.assign(last_order=calls["last_order"].dt.strftime("%Y-%m-%d"), **text)
     warehouse.save("MART.SUNDAY_BACKTEST", results.assign(**text))
@@ -248,4 +249,6 @@ def run(warehouse: Warehouse) -> dict:
         "calls": calls.to_dict("records"),
         "segments": groups.to_dict("records"),
         "weights": weights.to_dict("records"),
+        "season_today": float(today["season"].iloc[0]),
+        "last_sunday": last.strftime("%Y-%m-%d"),
     }
