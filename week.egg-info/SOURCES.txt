@@ -1,0 +1,6 @@
+pyproject.toml
+week.egg-info/PKG-INFO
+week.egg-info/SOURCES.txt
+week.egg-info/dependency_links.txt
+week.egg-info/requires.txt
+week.egg-info/top_level.txt

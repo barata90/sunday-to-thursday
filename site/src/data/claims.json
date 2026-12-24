@@ -1,0 +1,583 @@
+{
+ "rows_property": {
+  "display": "30,564",
+  "value": 30564.0,
+  "form": "int",
+  "snowflake": "SELECT COUNT(*) FROM CLEAN.DEALS",
+  "duckdb": "SELECT\n  COUNT(*)\nFROM CLEAN.DEALS"
+ },
+ "rows_orders": {
+  "display": "1,067,371",
+  "value": 1067371.0,
+  "form": "int",
+  "snowflake": "SELECT SUM(LINES) FROM CLEAN.ROW_LEDGER WHERE SOURCE = 'orders'",
+  "duckdb": "SELECT\n  SUM(LINES)\nFROM CLEAN.ROW_LEDGER\nWHERE\n  SOURCE = 'orders'"
+ },
+ "rows_email": {
+  "display": "64,000",
+  "value": 64000.0,
+  "form": "int",
+  "snowflake": "SELECT SUM(CUSTOMERS) FROM CLEAN.EMAIL_CELLS",
+  "duckdb": "SELECT\n  SUM(CUSTOMERS)\nFROM CLEAN.EMAIL_CELLS"
+ },
+ "licences": {
+  "display": "1,095,976",
+  "value": 1095976.0,
+  "form": "int",
+  "snowflake": "SELECT SUM(LICENCES) FROM CLEAN.LICENCE_DAYS",
+  "duckdb": "SELECT\n  SUM(LICENCES)\nFROM CLEAN.LICENCE_DAYS"
+ },
+ "last_property_day": {
+  "display": "26 November 2026",
+  "value": "2026-11-26",
+  "form": "date",
+  "snowflake": "SELECT MAX(REGISTERED_ON) FROM CLEAN.DEALS",
+  "duckdb": "SELECT\n  MAX(REGISTERED_ON)\nFROM CLEAN.DEALS"
+ },
+ "sundays": {
+  "display": "40",
+  "value": 40.0,
+  "form": "int",
+  "snowflake": "SELECT COUNT(DISTINCT SUNDAY) FROM MART.SUNDAY_BACKTEST",
+  "duckdb": "SELECT\n  COUNT(DISTINCT SUNDAY)\nFROM MART.SUNDAY_BACKTEST"
+ },
+ "list_called": {
+  "display": "2,000",
+  "value": 2000.0,
+  "form": "int",
+  "snowflake": "SELECT SUM(CALLED) FROM MART.SUNDAY_BACKTEST WHERE METHOD = 'this list'",
+  "duckdb": "SELECT\n  SUM(CALLED)\nFROM MART.SUNDAY_BACKTEST\nWHERE\n  METHOD = 'this list'"
+ },
+ "list_stopped": {
+  "display": "957",
+  "value": 957.0,
+  "form": "int",
+  "snowflake": "SELECT SUM(STOPPED) FROM MART.SUNDAY_BACKTEST WHERE METHOD = 'this list'",
+  "duckdb": "SELECT\n  SUM(STOPPED)\nFROM MART.SUNDAY_BACKTEST\nWHERE\n  METHOD = 'this list'"
+ },
+ "list_hit": {
+  "display": "48",
+  "value": 0.4785,
+  "form": "per100",
+  "snowflake": "SELECT SUM(STOPPED) / SUM(CALLED) FROM MART.SUNDAY_BACKTEST WHERE METHOD = 'this list'",
+  "duckdb": "SELECT\n  SUM(STOPPED) / SUM(CALLED)\nFROM MART.SUNDAY_BACKTEST\nWHERE\n  METHOD = 'this list'"
+ },
+ "biggest_hit": {
+  "display": "8",
+  "value": 0.082,
+  "form": "per100",
+  "snowflake": "SELECT SUM(STOPPED) / SUM(CALLED) FROM MART.SUNDAY_BACKTEST WHERE METHOD = 'the 50 biggest'",
+  "duckdb": "SELECT\n  SUM(STOPPED) / SUM(CALLED)\nFROM MART.SUNDAY_BACKTEST\nWHERE\n  METHOD = 'the 50 biggest'"
+ },
+ "random_hit": {
+  "display": "31",
+  "value": 0.31,
+  "form": "per100",
+  "snowflake": "SELECT SUM(STOPPED) / SUM(CALLED) FROM MART.SUNDAY_BACKTEST WHERE METHOD = '50 at random'",
+  "duckdb": "SELECT\n  SUM(STOPPED) / SUM(CALLED)\nFROM MART.SUNDAY_BACKTEST\nWHERE\n  METHOD = '50 at random'"
+ },
+ "trees_hit": {
+  "display": "46",
+  "value": 0.46,
+  "form": "per100",
+  "snowflake": "SELECT SUM(STOPPED) / SUM(CALLED) FROM MART.SUNDAY_BACKTEST WHERE METHOD = 'boosted trees'",
+  "duckdb": "SELECT\n  SUM(STOPPED) / SUM(CALLED)\nFROM MART.SUNDAY_BACKTEST\nWHERE\n  METHOD = 'boosted trees'"
+ },
+ "list_per_call": {
+  "display": "£1,185",
+  "value": 1185.4969361269273,
+  "form": "gbp",
+  "snowflake": "SELECT SUM(LOST_REACHED) / SUM(CALLED) FROM MART.SUNDAY_BACKTEST WHERE METHOD = 'this list'",
+  "duckdb": "SELECT\n  SUM(LOST_REACHED) / SUM(CALLED)\nFROM MART.SUNDAY_BACKTEST\nWHERE\n  METHOD = 'this list'"
+ },
+ "biggest_per_call": {
+  "display": "£643",
+  "value": 643.1098844487227,
+  "form": "gbp",
+  "snowflake": "SELECT SUM(LOST_REACHED) / SUM(CALLED) FROM MART.SUNDAY_BACKTEST WHERE METHOD = 'the 50 biggest'",
+  "duckdb": "SELECT\n  SUM(LOST_REACHED) / SUM(CALLED)\nFROM MART.SUNDAY_BACKTEST\nWHERE\n  METHOD = 'the 50 biggest'"
+ },
+ "rfm_per_call": {
+  "display": "£805",
+  "value": 805.0755862712043,
+  "form": "gbp",
+  "snowflake": "SELECT SUM(LOST_REACHED) / SUM(CALLED) FROM MART.SUNDAY_BACKTEST WHERE METHOD = 'textbook RFM'",
+  "duckdb": "SELECT\n  SUM(LOST_REACHED) / SUM(CALLED)\nFROM MART.SUNDAY_BACKTEST\nWHERE\n  METHOD = 'textbook RFM'"
+ },
+ "random_per_call": {
+  "display": "£195",
+  "value": 194.53491725524415,
+  "form": "gbp",
+  "snowflake": "SELECT SUM(LOST_REACHED) / SUM(CALLED) FROM MART.SUNDAY_BACKTEST WHERE METHOD = '50 at random'",
+  "duckdb": "SELECT\n  SUM(LOST_REACHED) / SUM(CALLED)\nFROM MART.SUNDAY_BACKTEST\nWHERE\n  METHOD = '50 at random'"
+ },
+ "trees_per_call": {
+  "display": "£1,155",
+  "value": 1155.1254031921956,
+  "form": "gbp",
+  "snowflake": "SELECT SUM(LOST_REACHED) / SUM(CALLED) FROM MART.SUNDAY_BACKTEST WHERE METHOD = 'boosted trees'",
+  "duckdb": "SELECT\n  SUM(LOST_REACHED) / SUM(CALLED)\nFROM MART.SUNDAY_BACKTEST\nWHERE\n  METHOD = 'boosted trees'"
+ },
+ "list_share": {
+  "display": "21%",
+  "value": 0.20539019962092503,
+  "form": "pct",
+  "snowflake": "SELECT SUM(LOST_REACHED) / SUM(LOST_TOTAL) FROM MART.SUNDAY_BACKTEST WHERE METHOD = 'this list'",
+  "duckdb": "SELECT\n  SUM(LOST_REACHED) / SUM(LOST_TOTAL)\nFROM MART.SUNDAY_BACKTEST\nWHERE\n  METHOD = 'this list'"
+ },
+ "perfect_share": {
+  "display": "40%",
+  "value": 0.39883024539775963,
+  "form": "pct",
+  "snowflake": "SELECT SUM(LOST_REACHED) / SUM(LOST_TOTAL) FROM MART.SUNDAY_BACKTEST WHERE METHOD = 'perfect foresight'",
+  "duckdb": "SELECT\n  SUM(LOST_REACHED) / SUM(LOST_TOTAL)\nFROM MART.SUNDAY_BACKTEST\nWHERE\n  METHOD = 'perfect foresight'"
+ },
+ "customers_per_sunday": {
+  "display": "1,313",
+  "value": 1313.0,
+  "form": "int",
+  "snowflake": "SELECT ROUND(AVG(CUSTOMERS)) FROM MART.SUNDAY_BACKTEST WHERE METHOD = 'this list'",
+  "duckdb": "SELECT\n  ROUND(AVG(CUSTOMERS))\nFROM MART.SUNDAY_BACKTEST\nWHERE\n  METHOD = 'this list'"
+ },
+ "list_customer_share": {
+  "display": "4%",
+  "value": 0.038068408930848736,
+  "form": "pct",
+  "snowflake": "SELECT SUM(CALLED) / SUM(CUSTOMERS) FROM MART.SUNDAY_BACKTEST WHERE METHOD = 'this list'",
+  "duckdb": "SELECT\n  SUM(CALLED) / SUM(CUSTOMERS)\nFROM MART.SUNDAY_BACKTEST\nWHERE\n  METHOD = 'this list'"
+ },
+ "weeks_won": {
+  "display": "40",
+  "value": 40.0,
+  "form": "int",
+  "snowflake": "SELECT COUNT(*)\nFROM MART.SUNDAY_BACKTEST AS A\nINNER JOIN MART.SUNDAY_BACKTEST AS B ON B.SUNDAY = A.SUNDAY AND B.METHOD = 'the 50 biggest'\nWHERE A.METHOD = 'this list' AND A.LOST_REACHED > B.LOST_REACHED",
+  "duckdb": "SELECT\n  COUNT(*)\nFROM MART.SUNDAY_BACKTEST AS A\nINNER JOIN MART.SUNDAY_BACKTEST AS B\n  ON B.SUNDAY = A.SUNDAY AND B.METHOD = 'the 50 biggest'\nWHERE\n  A.METHOD = 'this list' AND A.LOST_REACHED > B.LOST_REACHED"
+ },
+ "call_first_customers": {
+  "display": "62",
+  "value": 62.0,
+  "form": "int",
+  "snowflake": "SELECT ROUND(CUSTOMERS) FROM MART.SUNDAY_SEGMENTS WHERE SEGMENT = 'Call first'",
+  "duckdb": "SELECT\n  ROUND(CUSTOMERS)\nFROM MART.SUNDAY_SEGMENTS\nWHERE\n  SEGMENT = 'Call first'"
+ },
+ "double_lines": {
+  "display": "22,523",
+  "value": 22523.0,
+  "form": "int",
+  "snowflake": "SELECT LINES FROM CLEAN.ROW_LEDGER WHERE REASON = 'second copy of 1 to 9 December 2010'",
+  "duckdb": "SELECT\n  LINES\nFROM CLEAN.ROW_LEDGER\nWHERE\n  REASON = 'second copy of 1 to 9 December 2010'"
+ },
+ "order_lines_used": {
+  "display": "805,848",
+  "value": 805848.0,
+  "form": "int",
+  "snowflake": "SELECT LINES FROM CLEAN.ROW_LEDGER WHERE SOURCE = 'orders' AND REASON = 'used'",
+  "duckdb": "SELECT\n  LINES\nFROM CLEAN.ROW_LEDGER\nWHERE\n  SOURCE = 'orders' AND REASON = 'used'"
+ },
+ "men_effect": {
+  "display": "$0.77",
+  "value": 0.7698271558945365,
+  "form": "usd2",
+  "snowflake": "SELECT VALUE FROM MART.EMAIL_EFFECTS WHERE WHO = 'everyone' AND EMAIL = 'Men''s email' AND MEASURE = 'spend'",
+  "duckdb": "SELECT\n  VALUE\nFROM MART.EMAIL_EFFECTS\nWHERE\n  WHO = 'everyone' AND EMAIL = 'Men''s email' AND MEASURE = 'spend'"
+ },
+ "men_effect_low": {
+  "display": "$0.49",
+  "value": 0.48513973256840737,
+  "form": "usd2",
+  "snowflake": "SELECT LOW FROM MART.EMAIL_EFFECTS WHERE WHO = 'everyone' AND EMAIL = 'Men''s email' AND MEASURE = 'spend'",
+  "duckdb": "SELECT\n  LOW\nFROM MART.EMAIL_EFFECTS\nWHERE\n  WHO = 'everyone' AND EMAIL = 'Men''s email' AND MEASURE = 'spend'"
+ },
+ "men_effect_high": {
+  "display": "$1.05",
+  "value": 1.0545145792206658,
+  "form": "usd2",
+  "snowflake": "SELECT HIGH FROM MART.EMAIL_EFFECTS WHERE WHO = 'everyone' AND EMAIL = 'Men''s email' AND MEASURE = 'spend'",
+  "duckdb": "SELECT\n  HIGH\nFROM MART.EMAIL_EFFECTS\nWHERE\n  WHO = 'everyone' AND EMAIL = 'Men''s email' AND MEASURE = 'spend'"
+ },
+ "men_per_1000": {
+  "display": "$770",
+  "value": 769.8271558945352,
+  "form": "usd0",
+  "snowflake": "SELECT\n    1000 * (\n        SUM(IFF(EMAIL = 'Men''s email', SPEND * CUSTOMERS, 0)) / SUM(IFF(EMAIL = 'Men''s email', CUSTOMERS, 0))\n        - SUM(IFF(EMAIL = 'No email', SPEND * CUSTOMERS, 0)) / SUM(IFF(EMAIL = 'No email', CUSTOMERS, 0))\n    )\nFROM CLEAN.EMAIL_CELLS",
+  "duckdb": "SELECT\n  1000 * (\n    SUM(CASE WHEN EMAIL = 'Men''s email' THEN SPEND * CUSTOMERS ELSE 0 END) / SUM(CASE WHEN EMAIL = 'Men''s email' THEN CUSTOMERS ELSE 0 END) - SUM(CASE WHEN EMAIL = 'No email' THEN SPEND * CUSTOMERS ELSE 0 END) / SUM(CASE WHEN EMAIL = 'No email' THEN CUSTOMERS ELSE 0 END)\n  )\nFROM CLEAN.EMAIL_CELLS"
+ },
+ "women_per_1000": {
+  "display": "$424",
+  "value": 424.4122159365963,
+  "form": "usd0",
+  "snowflake": "SELECT\n    1000 * (\n        SUM(IFF(EMAIL = 'Women''s email', SPEND * CUSTOMERS, 0)) / SUM(IFF(EMAIL = 'Women''s email', CUSTOMERS, 0))\n        - SUM(IFF(EMAIL = 'No email', SPEND * CUSTOMERS, 0)) / SUM(IFF(EMAIL = 'No email', CUSTOMERS, 0))\n    )\nFROM CLEAN.EMAIL_CELLS",
+  "duckdb": "SELECT\n  1000 * (\n    SUM(CASE WHEN EMAIL = 'Women''s email' THEN SPEND * CUSTOMERS ELSE 0 END) / SUM(CASE WHEN EMAIL = 'Women''s email' THEN CUSTOMERS ELSE 0 END) - SUM(CASE WHEN EMAIL = 'No email' THEN SPEND * CUSTOMERS ELSE 0 END) / SUM(CASE WHEN EMAIL = 'No email' THEN CUSTOMERS ELSE 0 END)\n  )\nFROM CLEAN.EMAIL_CELLS"
+ },
+ "men_visits": {
+  "display": "18.3%",
+  "value": 0.18275684047496127,
+  "form": "pct1",
+  "snowflake": "SELECT VISIT_RATE FROM MART.EMAIL_GROUPS WHERE EMAIL = 'Men''s email'",
+  "duckdb": "SELECT\n  VISIT_RATE\nFROM MART.EMAIL_GROUPS\nWHERE\n  EMAIL = 'Men''s email'"
+ },
+ "women_visits": {
+  "display": "15.1%",
+  "value": 0.151400383410483,
+  "form": "pct1",
+  "snowflake": "SELECT VISIT_RATE FROM MART.EMAIL_GROUPS WHERE EMAIL = 'Women''s email'",
+  "duckdb": "SELECT\n  VISIT_RATE\nFROM MART.EMAIL_GROUPS\nWHERE\n  EMAIL = 'Women''s email'"
+ },
+ "none_visits": {
+  "display": "10.6%",
+  "value": 0.10616727682343002,
+  "form": "pct1",
+  "snowflake": "SELECT VISIT_RATE FROM MART.EMAIL_GROUPS WHERE EMAIL = 'No email'",
+  "duckdb": "SELECT\n  VISIT_RATE\nFROM MART.EMAIL_GROUPS\nWHERE\n  EMAIL = 'No email'"
+ },
+ "plan_men": {
+  "display": "$1.42",
+  "value": 1.4226165110057727,
+  "form": "usd2",
+  "snowflake": "SELECT SPEND_PER_CUSTOMER FROM MART.EMAIL_PLANS WHERE PLAN = 'Men''s email to everyone'",
+  "duckdb": "SELECT\n  SPEND_PER_CUSTOMER\nFROM MART.EMAIL_PLANS\nWHERE\n  PLAN = 'Men''s email to everyone'"
+ },
+ "plan_match": {
+  "display": "$1.43",
+  "value": 1.4320244260865658,
+  "form": "usd2",
+  "snowflake": "SELECT SPEND_PER_CUSTOMER FROM MART.EMAIL_PLANS WHERE PLAN = 'Match the email to past purchases'",
+  "duckdb": "SELECT\n  SPEND_PER_CUSTOMER\nFROM MART.EMAIL_PLANS\nWHERE\n  PLAN = 'Match the email to past purchases'"
+ },
+ "prices_used": {
+  "display": "26,088",
+  "value": 26088.0,
+  "form": "int",
+  "snowflake": "SELECT COUNT(*) FROM CLEAN.PRICES",
+  "duckdb": "SELECT\n  COUNT(*)\nFROM CLEAN.PRICES"
+ },
+ "price_tests": {
+  "display": "3,546",
+  "value": 3546.0,
+  "form": "int",
+  "snowflake": "SELECT COUNT(*) FROM MART.PRICE_TEST WHERE KIND <> 'Building'",
+  "duckdb": "SELECT\n  COUNT(*)\nFROM MART.PRICE_TEST\nWHERE\n  KIND <> 'Building'"
+ },
+ "range_kept": {
+  "display": "80",
+  "value": 0.8034404963338974,
+  "form": "per100",
+  "snowflake": "SELECT AVG(IFF(INSIDE, 1, 0)) FROM MART.PRICE_TEST WHERE KIND <> 'Building'",
+  "duckdb": "SELECT\n  AVG(CASE WHEN INSIDE THEN 1 ELSE 0 END)\nFROM MART.PRICE_TEST\nWHERE\n  KIND <> 'Building'"
+ },
+ "land_miss": {
+  "display": "7%",
+  "value": 0.07091467190465528,
+  "form": "pct",
+  "snowflake": "SELECT MEDIAN(MISS) FROM MART.PRICE_TEST WHERE KIND = 'Land'",
+  "duckdb": "SELECT\n  MEDIAN(MISS)\nFROM MART.PRICE_TEST\nWHERE\n  KIND = 'Land'"
+ },
+ "house_miss": {
+  "display": "18%",
+  "value": 0.1781379025204216,
+  "form": "pct",
+  "snowflake": "SELECT MEDIAN(MISS) FROM MART.PRICE_TEST WHERE KIND = 'House'",
+  "duckdb": "SELECT\n  MEDIAN(MISS)\nFROM MART.PRICE_TEST\nWHERE\n  KIND = 'House'"
+ },
+ "land_tests": {
+  "display": "1,272",
+  "value": 1272.0,
+  "form": "int",
+  "snowflake": "SELECT COUNT(*) FROM MART.PRICE_TEST WHERE KIND = 'Land'",
+  "duckdb": "SELECT\n  COUNT(*)\nFROM MART.PRICE_TEST\nWHERE\n  KIND = 'Land'"
+ },
+ "house_tests": {
+  "display": "2,274",
+  "value": 2274.0,
+  "form": "int",
+  "snowflake": "SELECT COUNT(*) FROM MART.PRICE_TEST WHERE KIND = 'House'",
+  "duckdb": "SELECT\n  COUNT(*)\nFROM MART.PRICE_TEST\nWHERE\n  KIND = 'House'"
+ },
+ "ramadans": {
+  "display": "18",
+  "value": 18.0,
+  "form": "int",
+  "snowflake": "SELECT COUNT(DISTINCT YEAR) FROM MART.RAMADAN_DAYS",
+  "duckdb": "SELECT\n  COUNT(DISTINCT YEAR)\nFROM MART.RAMADAN_DAYS"
+ },
+ "ramadan_start_load": {
+  "display": "82%",
+  "value": 0.8176461627698427,
+  "form": "pct",
+  "snowflake": "SELECT AVG(LOAD) FROM MART.RAMADAN_WEEKS WHERE WEEK IN ('Ramadan week 1', 'Ramadan week 2')",
+  "duckdb": "SELECT\n  AVG(LOAD)\nFROM MART.RAMADAN_WEEKS\nWHERE\n  WEEK IN ('Ramadan week 1', 'Ramadan week 2')"
+ },
+ "ramadan_peak_load": {
+  "display": "109%",
+  "value": 1.0869066189425973,
+  "form": "pct",
+  "snowflake": "SELECT MAX(LOAD) FROM MART.RAMADAN_WEEKS",
+  "duckdb": "SELECT\n  MAX(LOAD)\nFROM MART.RAMADAN_WEEKS"
+ },
+ "ramadan_average": {
+  "display": "84%",
+  "value": 0.8368802006983873,
+  "form": "pct",
+  "snowflake": "SELECT AVG(LOAD) FROM (SELECT YEAR, AVG(LOAD) AS LOAD FROM MART.RAMADAN_DAYS WHERE WEEK LIKE 'Ramadan%' GROUP BY YEAR) AS PER_YEAR",
+  "duckdb": "SELECT\n  AVG(LOAD)\nFROM (\n  SELECT\n    YEAR,\n    AVG(LOAD) AS LOAD\n  FROM MART.RAMADAN_DAYS\n  WHERE\n    WEEK LIKE 'Ramadan%'\n  GROUP BY\n    YEAR\n) AS PER_YEAR"
+ },
+ "roster_miss": {
+  "display": "23%",
+  "value": 0.23197154342901824,
+  "form": "pct",
+  "snowflake": "SELECT AVG(MISS) FROM MART.RAMADAN_CONTEST WHERE PLAN = 'last year''s roster'",
+  "duckdb": "SELECT\n  AVG(MISS)\nFROM MART.RAMADAN_CONTEST\nWHERE\n  PLAN = 'last year''s roster'"
+ },
+ "moon_miss": {
+  "display": "15%",
+  "value": 0.1514028762460449,
+  "form": "pct",
+  "snowflake": "SELECT AVG(MISS) FROM MART.RAMADAN_CONTEST WHERE PLAN = 'counted from Ramadan'",
+  "duckdb": "SELECT\n  AVG(MISS)\nFROM MART.RAMADAN_CONTEST\nWHERE\n  PLAN = 'counted from Ramadan'"
+ },
+ "flat_miss": {
+  "display": "18%",
+  "value": 0.17538943299699453,
+  "form": "pct",
+  "snowflake": "SELECT AVG(MISS) FROM MART.RAMADAN_CONTEST WHERE PLAN = 'the same every week'",
+  "duckdb": "SELECT\n  AVG(MISS)\nFROM MART.RAMADAN_CONTEST\nWHERE\n  PLAN = 'the same every week'"
+ },
+ "moon_won": {
+  "display": "12",
+  "value": 12.0,
+  "form": "int",
+  "snowflake": "SELECT COUNT(*)\nFROM MART.RAMADAN_CONTEST AS A\nINNER JOIN MART.RAMADAN_CONTEST AS B ON B.RAMADAN = A.RAMADAN AND B.PLAN = 'last year''s roster'\nWHERE A.PLAN = 'counted from Ramadan' AND A.MISS < B.MISS",
+  "duckdb": "SELECT\n  COUNT(*)\nFROM MART.RAMADAN_CONTEST AS A\nINNER JOIN MART.RAMADAN_CONTEST AS B\n  ON B.RAMADAN = A.RAMADAN AND B.PLAN = 'last year''s roster'\nWHERE\n  A.PLAN = 'counted from Ramadan' AND A.MISS < B.MISS"
+ },
+ "moon_tests": {
+  "display": "12",
+  "value": 12.0,
+  "form": "int",
+  "snowflake": "SELECT COUNT(DISTINCT RAMADAN) FROM MART.RAMADAN_CONTEST",
+  "duckdb": "SELECT\n  COUNT(DISTINCT RAMADAN)\nFROM MART.RAMADAN_CONTEST"
+ },
+ "whole_value": {
+  "display": "QAR 183.6 billion",
+  "value": 183646755672.0,
+  "form": "qar_bn",
+  "snowflake": "SELECT SUM(WHOLE_QAR) FROM CLEAN.DEALS",
+  "duckdb": "SELECT\n  SUM(WHOLE_QAR)\nFROM CLEAN.DEALS"
+ },
+ "paid_value": {
+  "display": "QAR 165.6 billion",
+  "value": 165623023361.0,
+  "form": "qar_bn",
+  "snowflake": "SELECT SUM(PAID_QAR) FROM CLEAN.DEALS",
+  "duckdb": "SELECT\n  SUM(PAID_QAR)\nFROM CLEAN.DEALS"
+ },
+ "never_paid": {
+  "display": "QAR 18.0 billion",
+  "value": 18023732311.0,
+  "form": "qar_bn",
+  "snowflake": "SELECT SUM(WHOLE_QAR) - SUM(PAID_QAR) FROM CLEAN.DEALS",
+  "duckdb": "SELECT\n  SUM(WHOLE_QAR) - SUM(PAID_QAR)\nFROM CLEAN.DEALS"
+ },
+ "part_sales": {
+  "display": "3,255",
+  "value": 3255.0,
+  "form": "int",
+  "snowflake": "SELECT COUNT(*) FROM CLEAN.DEALS WHERE IS_PART_SALE",
+  "duckdb": "SELECT\n  COUNT(*)\nFROM CLEAN.DEALS\nWHERE\n  IS_PART_SALE"
+ },
+ "small_share_paid": {
+  "display": "QAR 4.5 million",
+  "value": 4505250.0,
+  "form": "qar_m",
+  "snowflake": "SELECT MAX_BY(PAID_QAR, WHOLE_QAR) FROM CLEAN.DEALS WHERE SHARES = 12",
+  "duckdb": "SELECT\n  ARG_MAX_NULL(PAID_QAR, WHOLE_QAR)\nFROM CLEAN.DEALS\nWHERE\n  SHARES = 12"
+ },
+ "small_share_whole": {
+  "display": "QAR 900 million",
+  "value": 900000000.0,
+  "form": "qar_m",
+  "snowflake": "SELECT MAX(WHOLE_QAR) FROM CLEAN.DEALS WHERE SHARES = 12",
+  "duckdb": "SELECT\n  MAX(WHOLE_QAR)\nFROM CLEAN.DEALS\nWHERE\n  SHARES = 12"
+ },
+ "silent_weeks": {
+  "display": "32",
+  "value": 32.0,
+  "form": "int",
+  "snowflake": "SELECT COUNT(*) FROM CLEAN.REGISTER_WEEKS WHERE PROPERTIES = 0",
+  "duckdb": "SELECT\n  COUNT(*)\nFROM CLEAN.REGISTER_WEEKS\nWHERE\n  PROPERTIES = 0"
+ },
+ "eid_weeks": {
+  "display": "10",
+  "value": 10.0,
+  "form": "int",
+  "snowflake": "SELECT COUNT(*) FROM CLEAN.REGISTER_WEEKS WHERE STATUS = 'closed for Eid'",
+  "duckdb": "SELECT\n  COUNT(*)\nFROM CLEAN.REGISTER_WEEKS\nWHERE\n  STATUS = 'closed for Eid'"
+ },
+ "missing_weeks": {
+  "display": "22",
+  "value": 22.0,
+  "form": "int",
+  "snowflake": "SELECT COUNT(*) FROM CLEAN.REGISTER_WEEKS WHERE STATUS = 'missing from the file'",
+  "duckdb": "SELECT\n  COUNT(*)\nFROM CLEAN.REGISTER_WEEKS\nWHERE\n  STATUS = 'missing from the file'"
+ },
+ "october_file": {
+  "display": "43",
+  "value": 43.0,
+  "form": "int",
+  "snowflake": "SELECT FILE_DEALS FROM MART.RECONCILIATION WHERE KIND = 'month' AND FIRST_DAY = '2025-10-01'::DATE",
+  "duckdb": "SELECT\n  FILE_DEALS\nFROM MART.RECONCILIATION\nWHERE\n  KIND = 'month' AND FIRST_DAY = CAST('2025-10-01' AS DATE)"
+ },
+ "october_official": {
+  "display": "571",
+  "value": 571.0,
+  "form": "int",
+  "snowflake": "SELECT OFFICIAL_DEALS FROM MART.RECONCILIATION WHERE KIND = 'month' AND FIRST_DAY = '2025-10-01'::DATE",
+  "duckdb": "SELECT\n  OFFICIAL_DEALS\nFROM MART.RECONCILIATION\nWHERE\n  KIND = 'month' AND FIRST_DAY = CAST('2025-10-01' AS DATE)"
+ },
+ "false_crash": {
+  "display": "19%",
+  "value": -0.19171223573004625,
+  "form": "pct_change",
+  "snowflake": "SELECT\n    AVG(IFF(REGISTERED_ON BETWEEN '2023-10-01'::DATE AND '2023-12-31'::DATE, QAR_PER_M2, NULL))\n    / AVG(IFF(REGISTERED_ON BETWEEN '2023-07-01'::DATE AND '2023-09-30'::DATE, QAR_PER_M2, NULL)) - 1\nFROM CLEAN.DEALS\nWHERE LABEL = 'Empty Land'",
+  "duckdb": "SELECT\n  AVG(\n    CASE\n      WHEN REGISTERED_ON BETWEEN CAST('2023-10-01' AS DATE) AND CAST('2023-12-31' AS DATE)\n      THEN QAR_PER_M2\n      ELSE NULL\n    END\n  ) / AVG(\n    CASE\n      WHEN REGISTERED_ON BETWEEN CAST('2023-07-01' AS DATE) AND CAST('2023-09-30' AS DATE)\n      THEN QAR_PER_M2\n      ELSE NULL\n    END\n  ) - 1\nFROM CLEAN.DEALS\nWHERE\n  LABEL = 'Empty Land'"
+ },
+ "true_crash": {
+  "display": "1%",
+  "value": -0.014987382111954717,
+  "form": "pct_change",
+  "snowflake": "SELECT\n    MAX(IFF(QUARTER = '2023-10-01'::DATE, LIKE_FOR_LIKE, NULL)) / MAX(IFF(QUARTER = '2023-07-01'::DATE, LIKE_FOR_LIKE, NULL)) - 1\nFROM MART.LAND_QUARTERS",
+  "duckdb": "SELECT\n  MAX(CASE WHEN QUARTER = CAST('2023-10-01' AS DATE) THEN LIKE_FOR_LIKE ELSE NULL END) / MAX(CASE WHEN QUARTER = CAST('2023-07-01' AS DATE) THEN LIKE_FOR_LIKE ELSE NULL END) - 1\nFROM MART.LAND_QUARTERS"
+ },
+ "label_house_before": {
+  "display": "206",
+  "value": 206.0,
+  "form": "int",
+  "snowflake": "SELECT COUNT(*) FROM CLEAN.DEALS WHERE LABEL = 'House' AND REGISTERED_ON BETWEEN '2025-04-01'::DATE AND '2025-06-30'::DATE",
+  "duckdb": "SELECT\n  COUNT(*)\nFROM CLEAN.DEALS\nWHERE\n  LABEL = 'House'\n  AND REGISTERED_ON BETWEEN CAST('2025-04-01' AS DATE) AND CAST('2025-06-30' AS DATE)"
+ },
+ "label_house_after": {
+  "display": "738",
+  "value": 738.0,
+  "form": "int",
+  "snowflake": "SELECT COUNT(*) FROM CLEAN.DEALS WHERE LABEL = 'House' AND REGISTERED_ON BETWEEN '2026-04-01'::DATE AND '2026-06-30'::DATE",
+  "duckdb": "SELECT\n  COUNT(*)\nFROM CLEAN.DEALS\nWHERE\n  LABEL = 'House'\n  AND REGISTERED_ON BETWEEN CAST('2026-04-01' AS DATE) AND CAST('2026-06-30' AS DATE)"
+ },
+ "villas_before": {
+  "display": "432",
+  "value": 432.0,
+  "form": "int",
+  "snowflake": "SELECT COUNT(*) FROM CLEAN.DEALS WHERE LOWER(LABEL) LIKE '%villa%' AND REGISTERED_ON BETWEEN '2025-04-01'::DATE AND '2025-06-30'::DATE",
+  "duckdb": "SELECT\n  COUNT(*)\nFROM CLEAN.DEALS\nWHERE\n  LOWER(LABEL) LIKE '%villa%'\n  AND REGISTERED_ON BETWEEN CAST('2025-04-01' AS DATE) AND CAST('2025-06-30' AS DATE)"
+ },
+ "villas_after": {
+  "display": "63",
+  "value": 63.0,
+  "form": "int",
+  "snowflake": "SELECT COUNT(*) FROM CLEAN.DEALS WHERE LOWER(LABEL) LIKE '%villa%' AND REGISTERED_ON BETWEEN '2026-04-01'::DATE AND '2026-06-30'::DATE",
+  "duckdb": "SELECT\n  COUNT(*)\nFROM CLEAN.DEALS\nWHERE\n  LOWER(LABEL) LIKE '%villa%'\n  AND REGISTERED_ON BETWEEN CAST('2026-04-01' AS DATE) AND CAST('2026-06-30' AS DATE)"
+ },
+ "houses_change": {
+  "display": "24%",
+  "value": 0.2403697996918337,
+  "form": "pct_change",
+  "snowflake": "SELECT\n    COUNT_IF(REGISTERED_ON BETWEEN '2026-04-01'::DATE AND '2026-06-30'::DATE) / COUNT_IF(REGISTERED_ON BETWEEN '2025-04-01'::DATE AND '2025-06-30'::DATE) - 1\nFROM CLEAN.DEALS\nWHERE KIND = 'House'",
+  "duckdb": "SELECT\n  COUNT_IF(\n    (\n      REGISTERED_ON BETWEEN CAST('2026-04-01' AS DATE) AND CAST('2026-06-30' AS DATE)\n    ) IS TRUE\n  ) / COUNT_IF(\n    (\n      REGISTERED_ON BETWEEN CAST('2025-04-01' AS DATE) AND CAST('2025-06-30' AS DATE)\n    ) IS TRUE\n  ) - 1\nFROM CLEAN.DEALS\nWHERE\n  KIND = 'House'"
+ },
+ "july_ours": {
+  "display": "QAR 1,859,383,090",
+  "value": 1859383090.0,
+  "form": "qar",
+  "snowflake": "SELECT PAID_QAR FROM MART.RECONCILIATION WHERE KIND = 'month' AND FIRST_DAY = '2026-07-01'::DATE",
+  "duckdb": "SELECT\n  PAID_QAR\nFROM MART.RECONCILIATION\nWHERE\n  KIND = 'month' AND FIRST_DAY = CAST('2026-07-01' AS DATE)"
+ },
+ "july_official": {
+  "display": "QAR 1,859,383,090",
+  "value": 1859383090.0,
+  "form": "qar",
+  "snowflake": "SELECT OFFICIAL_QAR FROM MART.RECONCILIATION WHERE KIND = 'month' AND FIRST_DAY = '2026-07-01'::DATE",
+  "duckdb": "SELECT\n  OFFICIAL_QAR\nFROM MART.RECONCILIATION\nWHERE\n  KIND = 'month' AND FIRST_DAY = CAST('2026-07-01' AS DATE)"
+ },
+ "august_ours": {
+  "display": "QAR 1,290,916,518",
+  "value": 1290916518.0,
+  "form": "qar",
+  "snowflake": "SELECT PAID_QAR FROM MART.RECONCILIATION WHERE KIND = 'month' AND FIRST_DAY = '2026-08-01'::DATE",
+  "duckdb": "SELECT\n  PAID_QAR\nFROM MART.RECONCILIATION\nWHERE\n  KIND = 'month' AND FIRST_DAY = CAST('2026-08-01' AS DATE)"
+ },
+ "august_official": {
+  "display": "QAR 1,290,916,518",
+  "value": 1290916518.0,
+  "form": "qar",
+  "snowflake": "SELECT OFFICIAL_QAR FROM MART.RECONCILIATION WHERE KIND = 'month' AND FIRST_DAY = '2026-08-01'::DATE",
+  "duckdb": "SELECT\n  OFFICIAL_QAR\nFROM MART.RECONCILIATION\nWHERE\n  KIND = 'month' AND FIRST_DAY = CAST('2026-08-01' AS DATE)"
+ },
+ "weekly_checked": {
+  "display": "11",
+  "value": 11.0,
+  "form": "int",
+  "snowflake": "SELECT COUNT(*) FROM MART.RECONCILIATION WHERE KIND = 'week'",
+  "duckdb": "SELECT\n  COUNT(*)\nFROM MART.RECONCILIATION\nWHERE\n  KIND = 'week'"
+ },
+ "weekly_equal": {
+  "display": "10",
+  "value": 10.0,
+  "form": "int",
+  "snowflake": "SELECT COUNT(*) FROM MART.RECONCILIATION WHERE KIND = 'week' AND ABS(OFFICIAL_QAR - WHOLE_QAR) < 1",
+  "duckdb": "SELECT\n  COUNT(*)\nFROM MART.RECONCILIATION\nWHERE\n  KIND = 'week' AND ABS(OFFICIAL_QAR - WHOLE_QAR) < 1"
+ },
+ "fortnight_whole": {
+  "display": "QAR 748.5 million",
+  "value": 748483214.0,
+  "form": "qar_m",
+  "snowflake": "SELECT WHOLE_QAR FROM MART.RECONCILIATION WHERE KIND = 'week' AND FIRST_DAY = '2026-07-12'::DATE",
+  "duckdb": "SELECT\n  WHOLE_QAR\nFROM MART.RECONCILIATION\nWHERE\n  KIND = 'week' AND FIRST_DAY = CAST('2026-07-12' AS DATE)"
+ },
+ "fortnight_paid": {
+  "display": "QAR 628.2 million",
+  "value": 628155937.0,
+  "form": "qar_m",
+  "snowflake": "SELECT PAID_QAR FROM MART.RECONCILIATION WHERE KIND = 'week' AND FIRST_DAY = '2026-07-12'::DATE",
+  "duckdb": "SELECT\n  PAID_QAR\nFROM MART.RECONCILIATION\nWHERE\n  KIND = 'week' AND FIRST_DAY = CAST('2026-07-12' AS DATE)"
+ },
+ "land_2026_on_2024": {
+  "display": "6.5%",
+  "value": 0.0647921113598875,
+  "form": "pct_change1",
+  "snowflake": "SELECT EXP(MEDIAN(IFF(YEAR(REGISTERED_ON) = 2026, ABOVE_USUAL, NULL)) - MEDIAN(IFF(YEAR(REGISTERED_ON) = 2024, ABOVE_USUAL, NULL))) - 1 FROM MART.LAND_COMPARED",
+  "duckdb": "SELECT\n  EXP(\n    MEDIAN(CASE WHEN YEAR(REGISTERED_ON) = 2026 THEN ABOVE_USUAL ELSE NULL END) - MEDIAN(CASE WHEN YEAR(REGISTERED_ON) = 2024 THEN ABOVE_USUAL ELSE NULL END)\n  ) - 1\nFROM MART.LAND_COMPARED"
+ },
+ "land_2024_on_2021": {
+  "display": "1.1%",
+  "value": -0.01145984751535245,
+  "form": "pct_change1",
+  "snowflake": "SELECT EXP(MEDIAN(IFF(YEAR(REGISTERED_ON) = 2024, ABOVE_USUAL, NULL)) - MEDIAN(IFF(YEAR(REGISTERED_ON) = 2021, ABOVE_USUAL, NULL))) - 1 FROM MART.LAND_COMPARED",
+  "duckdb": "SELECT\n  EXP(\n    MEDIAN(CASE WHEN YEAR(REGISTERED_ON) = 2024 THEN ABOVE_USUAL ELSE NULL END) - MEDIAN(CASE WHEN YEAR(REGISTERED_ON) = 2021 THEN ABOVE_USUAL ELSE NULL END)\n  ) - 1\nFROM MART.LAND_COMPARED"
+ },
+ "districts_watched": {
+  "display": "19",
+  "value": 19.0,
+  "form": "int",
+  "snowflake": "SELECT COUNT(*) FROM MART.WATCH_LIST",
+  "duckdb": "SELECT\n  COUNT(*)\nFROM MART.WATCH_LIST"
+ },
+ "wukair_change": {
+  "display": "4.4%",
+  "value": -0.04370795560697105,
+  "form": "pct_change1",
+  "snowflake": "SELECT CHANGE / 100 FROM MART.WATCH_LIST WHERE DISTRICT = 'Al Wukair'",
+  "duckdb": "SELECT\n  CHANGE / 100\nFROM MART.WATCH_LIST\nWHERE\n  DISTRICT = 'Al Wukair'"
+ },
+ "wukair_plots": {
+  "display": "238",
+  "value": 238.0,
+  "form": "int",
+  "snowflake": "SELECT AFTER FROM MART.WATCH_LIST WHERE DISTRICT = 'Al Wukair'",
+  "duckdb": "SELECT\n  AFTER\nFROM MART.WATCH_LIST\nWHERE\n  DISTRICT = 'Al Wukair'"
+ },
+ "izghawa_change": {
+  "display": "11.6%",
+  "value": 0.11570628674353678,
+  "form": "pct_change1",
+  "snowflake": "SELECT CHANGE / 100 FROM MART.WATCH_LIST WHERE DISTRICT = 'Izghawa 51'",
+  "duckdb": "SELECT\n  CHANGE / 100\nFROM MART.WATCH_LIST\nWHERE\n  DISTRICT = 'Izghawa 51'"
+ }
+}

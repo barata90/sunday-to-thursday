@@ -1,0 +1,34 @@
+{
+  "property_deals": {
+    "title": "Weekly Real Estates Sales Bulletin",
+    "publisher": "Ministry of Justice, Qatar",
+    "page": "https://www.data.gov.qa/explore/dataset/weekly-real-estates-sales-bulletin/",
+    "licence": "CC BY 4.0",
+    "read_on": "2026-12-24",
+    "sha256": "94eba343d1eeeb33eeb5bc4fe8161d5ea656f8401f914f95a25569d9adcb2559"
+  },
+  "apartment_deals": {
+    "title": "Weekly Residential Units Sales Bulletin",
+    "publisher": "Ministry of Justice, Qatar",
+    "page": "https://www.data.gov.qa/explore/dataset/weekly-residential-units-sales-bulletin/",
+    "licence": "CC BY 4.0",
+    "read_on": "2026-12-24",
+    "sha256": "b003917613780272109e35c9c837b3a690c0104f62585f1f19b6e15a60ba25a4"
+  },
+  "licences": {
+    "title": "License",
+    "publisher": "Ministry of Interior, Qatar",
+    "page": "https://www.data.gov.qa/explore/dataset/license0/",
+    "licence": "CC BY 4.0",
+    "read_on": "2026-12-24",
+    "sha256": "ae1de97bfc38375da06aef45dec461553e079f549ad69ac1f3272df8b6a863c6"
+  },
+  "municipalities": {
+    "title": "Qatar ADM1 boundaries, simplified",
+    "publisher": "geoBoundaries, from the Qatar Open Data Portal",
+    "page": "https://www.geoboundaries.org",
+    "licence": "CC BY 4.0",
+    "read_on": "2026-12-24",
+    "sha256": "2fb349c1d07b0e52535f3e2d7d88720660498ade0a868ccace5b6b51f2078d05"
+  }
+}

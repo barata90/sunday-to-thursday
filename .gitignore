@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+data/raw/
+data/build/
+node_modules/
+.next/
+cdk.out/
+.vercel/
+*.tsbuildinfo
+.DS_Store
+.env*
