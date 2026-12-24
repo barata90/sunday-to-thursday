@@ -5,6 +5,7 @@ Summary: Sunday to Thursday: one working week of a data science analyst in Doha,
 Author: Barata Amrin
 License: MIT
 Requires-Python: <3.14,>=3.12
+License-File: LICENSE
 Requires-Dist: pandas<3,>=2.3
 Requires-Dist: numpy>=2.1
 Requires-Dist: scipy>=1.15
@@ -19,6 +20,7 @@ Requires-Dist: sqlglot>=30
 Requires-Dist: hijridate>=2.5
 Requires-Dist: python-calamine>=0.4
 Requires-Dist: openpyxl>=3.1
+Requires-Dist: pyyaml>=6
 Provides-Extra: dev
 Requires-Dist: pytest>=8; extra == "dev"
 Requires-Dist: ruff>=0.12; extra == "dev"
@@ -27,11 +29,22 @@ Requires-Dist: nbformat>=5.10; extra == "dev"
 Requires-Dist: ipykernel>=6; extra == "dev"
 Requires-Dist: matplotlib>=3.10; extra == "dev"
 Requires-Dist: cfn-lint>=1.40; extra == "dev"
-Requires-Dist: lkml>=1.3; extra == "dev"
+Requires-Dist: sqlfluff>=3.4; extra == "dev"
 Provides-Extra: aws
 Requires-Dist: aws-cdk-lib>=2.200; extra == "aws"
 Requires-Dist: constructs>=10; extra == "aws"
 Requires-Dist: boto3>=1.40; extra == "aws"
-Requires-Dist: moto[awslambda,events,s3,secretsmanager,sns,stepfunctions]>=5.1; extra == "aws"
+Requires-Dist: moto[awslambda,s3,secretsmanager,server,sns,stepfunctions]>=5.1; extra == "aws"
 Provides-Extra: snowpark
 Requires-Dist: snowflake-snowpark-python>=1.40; extra == "snowpark"
+Provides-Extra: engines
+Requires-Dist: pyspark>=4; extra == "engines"
+Requires-Dist: psycopg[binary]>=3.2; extra == "engines"
+Requires-Dist: google-cloud-bigquery>=3.30; extra == "engines"
+Provides-Extra: bi
+Requires-Dist: tableauhyperapi>=0.0.23000; extra == "bi"
+Requires-Dist: lkml>=1.3; extra == "bi"
+Requires-Dist: lxml>=5; extra == "bi"
+Requires-Dist: jsonschema>=4.23; extra == "bi"
+Requires-Dist: referencing>=0.35; extra == "bi"
+Dynamic: license-file
