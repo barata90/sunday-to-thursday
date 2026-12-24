@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 import { Bars, Hundred, LandIndex, Season } from '@/components/charts';
 import { Bottom, Top } from '@/components/chrome';
 import { Leaf } from '@/components/leaf';

@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-/** Opens the finished site in a browser. SITE=https://... tests a published one instead of a local build. */
+/** Opens the finished site in a browser. SITE=https://... tests a published one instead of a local build, one page at a time. */
 const address = process.env.SITE ?? 'http://localhost:3100';
 
 export default defineConfig({
@@ -8,7 +8,7 @@ export default defineConfig({
   testMatch: '*.spec.ts',
   timeout: 120_000,
   retries: process.env.CI ? 1 : 0,
-  workers: 2,
+  workers: process.env.SITE ? 1 : 2,
   reporter: process.env.CI ? [['github'], ['list']] : 'list',
   use: { baseURL: address, trace: 'retain-on-failure' },
   projects: [

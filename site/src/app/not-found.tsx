@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 import { Bottom, Top } from '@/components/chrome';
 import { DAYS, SATURDAY } from '@/lib/week';
 

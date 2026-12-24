@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 import { DAYS, GITHUB, LINKEDIN, REPO, SATURDAY } from '@/lib/week';
 
 const PAGES = [...[...DAYS, SATURDAY].map((d) => ({ href: `/${d.slug}`, label: d.name })), { href: '/report', label: 'Live report' }, { href: '/job-ad', label: 'The job ad' }];

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/link';
 import { Bottom, Top } from '@/components/chrome';
 import { DUTIES, type Line, PREFERRED, REQUIRED, SKILLS } from '@/lib/job-ad';
 import { LINKEDIN } from '@/lib/week';
