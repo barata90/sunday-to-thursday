@@ -1,0 +1,53 @@
+table 'Watch list'
+	lineageTag: 7ce77cf8-72cb-5d32-9bc3-f382b1baf9b8
+
+	/// Like for like change of the last twelve months against the twelve before.
+	measure 'Change in a year, %' = AVERAGE('Watch list'[Change in percent])
+		formatString: "#,0.0"
+		lineageTag: 0a5d28bd-3ef9-51d2-b4ee-8393ec214759
+
+	column Municipality
+		dataType: string
+		lineageTag: e8a24684-c917-5bb8-b6be-155d1fa4be65
+		summarizeBy: none
+		sourceColumn: Municipality
+
+	column District
+		dataType: string
+		lineageTag: 09ef2ce6-5800-565b-b68d-62819b99afbd
+		summarizeBy: none
+		sourceColumn: District
+
+	column 'Plots before'
+		dataType: int64
+		formatString: 0
+		lineageTag: a2055f73-2c6b-55ab-9efa-4f433ef3ced8
+		summarizeBy: none
+		sourceColumn: Plots before
+
+	column 'Plots since'
+		dataType: int64
+		formatString: 0
+		lineageTag: c79e4ff3-0807-585c-845b-3833bb55f907
+		summarizeBy: none
+		sourceColumn: Plots since
+
+	column 'Change in percent'
+		dataType: double
+		lineageTag: 1876b40f-c984-5c39-b7eb-c3c53d1046d4
+		summarizeBy: none
+		sourceColumn: Change in percent
+
+	column 'Stands out'
+		dataType: boolean
+		lineageTag: 642ab118-0c8d-5587-acc8-999eb69d994f
+		summarizeBy: none
+		sourceColumn: Stands out
+
+	partition 'Watch list' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Web.Contents(DataFolder, [RelativePath = "watch_list.parquet"]))
+				in
+				    Source

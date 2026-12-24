@@ -1,0 +1,136 @@
+table 'Price test'
+	lineageTag: feecada6-eb68-5b49-b3e7-1ce3e472b40a
+
+	/// Share of land and houses sold at a price inside the range that was given before the sale. The range promises 80%. Well below that, stop using it. Well above, it is wider than it has to be.
+	measure 'Sold inside the range' = CALCULATE(AVERAGE('Price test'[Inside]), 'Price test'[Kind] <> "Building")
+		formatString: "0.0%"
+		lineageTag: 7e0ac887-5ad8-56ac-9b3e-4cfdcb2711ae
+
+	/// Half of the plots sold closer to the estimate than this. Good enough to check an offer for land.
+	measure 'Typical miss, land' = CALCULATE(MEDIAN('Price test'[Miss]), 'Price test'[Kind] = "Land")
+		formatString: "0.0%"
+		lineageTag: d228a238-8ef0-57cc-a402-da5d85886341
+
+	/// Half of the houses sold closer to the estimate than this. The register knows neither age nor condition. Use the range to choose what a valuer sees first, not instead of the valuer.
+	measure 'Typical miss, houses' = CALCULATE(MEDIAN('Price test'[Miss]), 'Price test'[Kind] = "House")
+		formatString: "0.0%"
+		lineageTag: 0bd23c8d-7aaa-5d91-8dc0-e0e4caad5d4b
+
+	/// The range promises 80 of 100.
+	measure 'Inside the range' = DIVIDE(SUM('Price test'[Inside]), COUNTROWS('Price test'))
+		formatString: "0.0%"
+		lineageTag: 909c7d51-3e0e-5066-961f-056881401794
+
+	/// Half of the prices are closer than this.
+	measure 'Typical miss' = MEDIAN('Price test'[Miss])
+		formatString: "0.0%"
+		lineageTag: 31da7d98-e602-5027-bffe-f9b6358ae7e4
+
+	measure 'Real price per m2' = AVERAGE('Price test'[Real price per m2])
+		formatString: """QAR ""#,0"
+		lineageTag: de2b8011-782a-5a36-9207-5a0d8b8e0158
+
+	measure 'Estimated price per m2' = AVERAGE('Price test'[Estimated price per m2])
+		formatString: """QAR ""#,0"
+		lineageTag: cdc5f572-da83-5cff-a909-43345c7f9455
+
+	measure 'Plot, m2' = AVERAGE('Price test'[Plot m2])
+		formatString: "#,0"
+		lineageTag: fe05a244-2c5c-541e-8518-3c6148da4e94
+
+	measure 'Low end of the range' = AVERAGE('Price test'[Low end])
+		formatString: """QAR ""#,0"
+		lineageTag: ccc209b3-7d40-5a34-a7b1-7488e5c49ae7
+
+	measure 'High end of the range' = AVERAGE('Price test'[High end])
+		formatString: """QAR ""#,0"
+		lineageTag: bd450070-0eb3-56d9-95ce-28e27f0ec10b
+
+	column Sale
+		dataType: string
+		lineageTag: b0fb09af-38a1-5f5d-b93c-aa99a015c1da
+		summarizeBy: none
+		sourceColumn: Sale
+
+	column Month
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: dbe0b64c-cfad-51e2-992b-742740a1bef4
+		summarizeBy: none
+		sourceColumn: Month
+
+	column 'Sold in'
+		dataType: string
+		lineageTag: 488c78e4-1096-56a2-9308-b0f961c19407
+		summarizeBy: none
+		sourceColumn: Sold in
+		sortByColumn: Month
+
+	column Municipality
+		dataType: string
+		lineageTag: d83fdb22-6868-5ba8-a742-f17329533e14
+		summarizeBy: none
+		sourceColumn: Municipality
+
+	column District
+		dataType: string
+		lineageTag: 1a378445-17dc-5ce5-9181-61429cdd133b
+		summarizeBy: none
+		sourceColumn: District
+
+	column Kind
+		dataType: string
+		lineageTag: 8dfe4029-d0cb-5064-99d3-09e6108aac4e
+		summarizeBy: none
+		sourceColumn: Kind
+
+	column 'Plot m2'
+		dataType: double
+		lineageTag: 08af330f-9479-513c-bab5-915c7c2a3a2d
+		summarizeBy: none
+		sourceColumn: Plot m2
+
+	column 'Real price per m2'
+		dataType: double
+		lineageTag: 1792a376-298f-51d2-af3a-ed649cd75680
+		summarizeBy: none
+		sourceColumn: Real price per m2
+
+	column 'Estimated price per m2'
+		dataType: double
+		lineageTag: 83ac3dd5-e2c8-5543-a993-c363fcfd3952
+		summarizeBy: none
+		sourceColumn: Estimated price per m2
+
+	column 'Low end'
+		dataType: double
+		lineageTag: eca5d81a-334b-5512-804d-6e5c653a2968
+		summarizeBy: none
+		sourceColumn: Low end
+
+	column 'High end'
+		dataType: double
+		lineageTag: d32eb4e6-d90e-5091-8da8-a85067fbebd4
+		summarizeBy: none
+		sourceColumn: High end
+
+	column Miss
+		dataType: double
+		lineageTag: 25e8d2c3-ebc2-5d25-b9d5-7483d393df82
+		summarizeBy: none
+		sourceColumn: Miss
+
+	column Inside
+		dataType: int64
+		formatString: 0
+		lineageTag: df41108a-c3ea-5482-84bb-81c42a014178
+		summarizeBy: none
+		sourceColumn: Inside
+
+	partition 'Price test' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Web.Contents(DataFolder, [RelativePath = "price_test.parquet"]))
+				in
+				    Source

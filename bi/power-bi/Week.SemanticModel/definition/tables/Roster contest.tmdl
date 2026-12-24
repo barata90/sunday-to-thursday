@@ -1,0 +1,39 @@
+table 'Roster contest'
+	lineageTag: fb1a5aea-f583-5424-9805-ec9c9a3631c5
+
+	/// Average distance between planned and real visitors per day when weeks are counted from Ramadan. Copying last year's roster misses by more. Plan from the moon, not from the date.
+	measure 'Wrong day, counted from Ramadan' = CALCULATE(AVERAGE('Roster contest'[Miss]), 'Roster contest'[Plan] = "Counted from Ramadan")
+		formatString: "0%"
+		lineageTag: 8064c5d2-1b3c-52b0-bfd0-0fe44511b35a
+
+	/// Average miss of the plan.
+	measure 'Planned for the wrong day' = AVERAGE('Roster contest'[Miss])
+		formatString: "0%"
+		lineageTag: a000a5a4-d40d-58f4-97b5-51c3614f148a
+
+	column Ramadan
+		dataType: int64
+		formatString: 0
+		lineageTag: d9173452-a858-5d21-93fb-183f6bca64c4
+		summarizeBy: none
+		sourceColumn: Ramadan
+
+	column Plan
+		dataType: string
+		lineageTag: 85bd783e-cb1a-56f9-ae4d-caa785f18605
+		summarizeBy: none
+		sourceColumn: Plan
+
+	column Miss
+		dataType: double
+		lineageTag: b7934fa0-f25b-5421-ab80-973270774b20
+		summarizeBy: none
+		sourceColumn: Miss
+
+	partition 'Roster contest' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Web.Contents(DataFolder, [RelativePath = "roster_contest.parquet"]))
+				in
+				    Source

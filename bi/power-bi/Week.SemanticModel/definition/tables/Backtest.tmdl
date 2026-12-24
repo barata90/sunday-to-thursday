@@ -1,0 +1,72 @@
+table Backtest
+	lineageTag: ff96f277-0aec-515e-b19a-25fdae066a08
+
+	/// Of 100 customers on the call list, how many ordered nothing in the 90 days after the Sunday. Keep calling from the list as long as it finds more of them than calling the biggest customers.
+	measure 'Stopped, of 100 on this list' = DIVIDE(100 * CALCULATE(SUM(Backtest[Stopped]), Backtest[Method] = "This list"), CALCULATE(SUM(Backtest[Called]), Backtest[Method] = "This list"))
+		formatString: "#,0"
+		lineageTag: d087bee3-5769-5866-9ba8-c1179499d141
+
+	/// The same count for the 50 customers with the highest sales, which is who gets called today. The yardstick for the list.
+	measure 'Stopped, of 100 biggest' = DIVIDE(100 * CALCULATE(SUM(Backtest[Stopped]), Backtest[Method] = "The 50 biggest"), CALCULATE(SUM(Backtest[Called]), Backtest[Method] = "The 50 biggest"))
+		formatString: "#,0"
+		lineageTag: dcfe2c7b-f79f-55ab-8ccd-1bc2906bf7da
+
+	/// Usual 90-day sales of the customers who then stopped, divided by all calls on the list. The most that a call can be worth. If a call costs more than the part of it that calls can save, stop calling.
+	measure 'At stake per call, this list' = DIVIDE(CALCULATE(SUM(Backtest[Sales at stake]), Backtest[Method] = "This list"), CALCULATE(SUM(Backtest[Called]), Backtest[Method] = "This list"))
+		formatString: """£""#,0"
+		lineageTag: 6860bca2-2606-5994-adbc-ada8f2f600c7
+
+	/// Customers who ordered nothing in the 90 days after the call.
+	measure 'Stopped, of 100 called' = 100 * DIVIDE(SUM(Backtest[Stopped]), SUM(Backtest[Called]))
+		formatString: "#,0"
+		lineageTag: 03fab207-fa76-53d1-8ebf-f968aa7eed01
+
+	/// Usual 90-day sales of the customers who then stopped, per call.
+	measure 'Sales at stake per call' = DIVIDE(SUM(Backtest[Sales at stake]), SUM(Backtest[Called]))
+		formatString: """£""#,0"
+		lineageTag: 89fdf8f5-22e9-577e-8d09-f767edd88cb1
+
+	measure 'At stake per call, 50 biggest' = CALCULATE([Sales at stake per call], Backtest[Method] = "The 50 biggest")
+		formatString: """£""#,0"
+		lineageTag: e60c37cd-9d74-5147-86e2-12e61f2cc6e3
+
+	column Sunday
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 52001b4f-1d48-5b88-8eec-4232cc29edd6
+		summarizeBy: none
+		sourceColumn: Sunday
+
+	column Method
+		dataType: string
+		lineageTag: 44ec8bec-b96c-57db-9879-72f140cbc8be
+		summarizeBy: none
+		sourceColumn: Method
+
+	column Called
+		dataType: int64
+		formatString: 0
+		lineageTag: 39fd78d2-d947-5069-8b75-7562d3be0903
+		summarizeBy: none
+		sourceColumn: Called
+
+	column Stopped
+		dataType: int64
+		formatString: 0
+		lineageTag: 69ed7977-4b7e-5b17-83c6-3ef19bb6a02d
+		summarizeBy: none
+		sourceColumn: Stopped
+
+	column 'Sales at stake'
+		dataType: double
+		lineageTag: 8755106c-bcfb-5c41-8e94-a9e2ed8ad396
+		summarizeBy: none
+		sourceColumn: Sales at stake
+
+	partition Backtest = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Web.Contents(DataFolder, [RelativePath = "backtest.parquet"]))
+				in
+				    Source

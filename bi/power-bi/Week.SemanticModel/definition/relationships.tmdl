@@ -1,0 +1,27 @@
+relationship 9a1ad2a0-b6a1-56e4-97a5-af556045b769
+	fromColumn: 'Property sales'.'Registered on'
+	toColumn: Calendar.Date
+
+relationship d33c1aa8-982e-525a-96cf-596d04fac09e
+	fromColumn: 'Land compared'.'Registered on'
+	toColumn: Calendar.Date
+
+relationship 37de16aa-9b29-56cd-9f9b-ff3ee962d07a
+	fromColumn: 'Land index range'.'Quarter start'
+	toColumn: Calendar.Date
+
+relationship f5e3e7ad-e371-5dcc-a8cc-329cde270c6f
+	fromColumn: 'Property sales'.Municipality
+	toColumn: Municipality.Municipality
+
+relationship ca93d16d-7ef4-5bd4-b1ec-9465eb180ee2
+	fromColumn: 'Land compared'.Municipality
+	toColumn: Municipality.Municipality
+
+relationship 8959b639-0efc-51d8-86a8-01d955fd377f
+	fromColumn: 'Watch list'.Municipality
+	toColumn: Municipality.Municipality
+
+relationship 0097e9fa-07a3-5a69-97e9-382216580286
+	fromColumn: 'Price test'.Municipality
+	toColumn: Municipality.Municipality

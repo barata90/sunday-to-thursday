@@ -1,0 +1,40 @@
+table 'Register weeks'
+	lineageTag: 7b1e1f13-6e8b-5aff-a131-70aee8ed0877
+
+	/// Weeks since 2020 without a single sale in the open file and without a holiday to explain it. Do not add up a quarter that has one of these weeks in it.
+	measure 'Weeks missing' = CALCULATE(COUNTA('Register weeks'[Status]), 'Register weeks'[Status] = "missing from the file")
+		formatString: "#,0"
+		lineageTag: c2c9cde5-c3bd-5e85-9a0f-45d1018a5296
+
+	/// Properties registered in the week.
+	measure 'Properties registered' = SUM('Register weeks'[Properties])
+		formatString: "#,0"
+		lineageTag: 50f7bcc2-1702-523f-b532-0c8b338ccc5f
+
+	column 'Week of'
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: bdb13422-fbec-5786-8dfc-031d4fec65a1
+		summarizeBy: none
+		sourceColumn: Week of
+
+	column Properties
+		dataType: int64
+		formatString: 0
+		lineageTag: 59b16bcd-8809-53a2-80fd-4744997d4587
+		summarizeBy: none
+		sourceColumn: Properties
+
+	column Status
+		dataType: string
+		lineageTag: d811c1b9-844f-544d-b88a-ea8681197677
+		summarizeBy: none
+		sourceColumn: Status
+
+	partition 'Register weeks' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Web.Contents(DataFolder, [RelativePath = "register_weeks.parquet"]))
+				in
+				    Source

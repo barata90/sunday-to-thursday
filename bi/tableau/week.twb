@@ -1,0 +1,1701 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook original-version="18.1" source-build="2026.1.0 (20261.26.0305.1010)" source-platform="win" version="18.1" xmlns:user="http://www.tableausoftware.com/xml/user">
+  <document-format-change-manifest>
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <preferences />
+  <datasources>
+    <datasource caption="Backtest" inline="true" name="federated.backtest" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="week" name="hyper.backtest">
+            <connection authentication="auth-none" class="hyper" dbname="Data/week.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Backtest" username="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="hyper.backtest" name="Backtest" table="[Extract].[Backtest]" type="table" />
+      </connection>
+      <column datatype="date" name="[Sunday]" role="dimension" type="ordinal" />
+      <column datatype="string" name="[Method]" role="dimension" type="nominal" />
+      <column datatype="integer" name="[Called]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[Stopped]" role="measure" type="quantitative" />
+      <column datatype="real" name="[Sales at stake]" role="measure" type="quantitative" />
+      <column caption="Stopped, of 100 on this list" datatype="real" default-format="n#,##0;-#,##0" name="[Calculation_list_hit]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="100 * SUM(IF [Method] = &quot;This list&quot; THEN [Stopped] END) / SUM(IF [Method] = &quot;This list&quot; THEN [Called] END)" />
+      </column>
+      <column caption="Stopped, of 100 biggest" datatype="real" default-format="n#,##0;-#,##0" name="[Calculation_biggest_hit]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="100 * SUM(IF [Method] = &quot;The 50 biggest&quot; THEN [Stopped] END) / SUM(IF [Method] = &quot;The 50 biggest&quot; THEN [Called] END)" />
+      </column>
+      <column caption="At stake per call, this list" datatype="real" default-format="c&quot;£&quot;#,##0;(&quot;£&quot;#,##0)" name="[Calculation_list_per_call]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Method] = &quot;This list&quot; THEN [Sales at stake] END) / SUM(IF [Method] = &quot;This list&quot; THEN [Called] END)" />
+      </column>
+      <column caption="Sales at stake per call" datatype="real" default-format="c&quot;£&quot;#,##0;(&quot;£&quot;#,##0)" name="[Calculation_per_call]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([Sales at stake]) / SUM([Called])" />
+      </column>
+      <layout dim-ordering="alphabetic" measure-ordering="alphabetic" show-structure="true" />
+    </datasource>
+    <datasource caption="Email test" inline="true" name="federated.email_test" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="week" name="hyper.email_test">
+            <connection authentication="auth-none" class="hyper" dbname="Data/week.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Email test" username="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="hyper.email_test" name="Email test" table="[Extract].[Email test]" type="table" />
+      </connection>
+      <column datatype="string" name="[Email]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Bought before]" role="dimension" type="nominal" />
+      <column datatype="integer" name="[Visited]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[Bought]" role="measure" type="quantitative" />
+      <column datatype="real" name="[Spend]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[Customers]" role="measure" type="quantitative" />
+      <column caption="The men's email, per 1,000 shoppers" datatype="real" default-format="c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)" name="[Calculation_men_per_1000]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="1000 * (SUM(IF [Email] = &quot;Men's email&quot; THEN [Spend] * [Customers] END) / SUM(IF [Email] = &quot;Men's email&quot; THEN [Customers] END) - SUM(IF [Email] = &quot;No email&quot; THEN [Spend] * [Customers] END) / SUM(IF [Email] = &quot;No email&quot; THEN [Customers] END))" />
+      </column>
+      <column caption="The women's email, per 1,000 shoppers" datatype="real" default-format="c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)" name="[Calculation_women_per_1000]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="1000 * (SUM(IF [Email] = &quot;Women's email&quot; THEN [Spend] * [Customers] END) / SUM(IF [Email] = &quot;Women's email&quot; THEN [Customers] END) - SUM(IF [Email] = &quot;No email&quot; THEN [Spend] * [Customers] END) / SUM(IF [Email] = &quot;No email&quot; THEN [Customers] END))" />
+      </column>
+      <column caption="Shoppers in the test" datatype="real" default-format="n#,##0;-#,##0" name="[Calculation_rows_email]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([Customers])" />
+      </column>
+      <layout dim-ordering="alphabetic" measure-ordering="alphabetic" show-structure="true" />
+    </datasource>
+    <datasource caption="Price test" inline="true" name="federated.price_test" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="week" name="hyper.price_test">
+            <connection authentication="auth-none" class="hyper" dbname="Data/week.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Price test" username="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="hyper.price_test" name="Price test" table="[Extract].[Price test]" type="table" />
+      </connection>
+      <column datatype="string" name="[Sale]" role="dimension" type="nominal" />
+      <column datatype="date" name="[Month]" role="dimension" type="ordinal" />
+      <column datatype="string" name="[Sold in]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Municipality]" role="dimension" type="nominal" />
+      <column datatype="string" name="[District]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Kind]" role="dimension" type="nominal" />
+      <column datatype="real" name="[Plot m2]" role="measure" type="quantitative" />
+      <column datatype="real" name="[Real price per m2]" role="measure" type="quantitative" />
+      <column datatype="real" name="[Estimated price per m2]" role="measure" type="quantitative" />
+      <column datatype="real" name="[Low end]" role="measure" type="quantitative" />
+      <column datatype="real" name="[High end]" role="measure" type="quantitative" />
+      <column datatype="real" name="[Miss]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[Inside]" role="measure" type="quantitative" />
+      <column caption="Sold inside the range" datatype="real" default-format="p0.0%" name="[Calculation_range_kept]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="AVG(IF [Kind] &lt;&gt; &quot;Building&quot; THEN [Inside] END)" />
+      </column>
+      <column caption="Typical miss, land" datatype="real" default-format="p0.0%" name="[Calculation_land_miss]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="MEDIAN(IF [Kind] = &quot;Land&quot; THEN [Miss] END)" />
+      </column>
+      <column caption="Typical miss, houses" datatype="real" default-format="p0.0%" name="[Calculation_house_miss]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="MEDIAN(IF [Kind] = &quot;House&quot; THEN [Miss] END)" />
+      </column>
+      <layout dim-ordering="alphabetic" measure-ordering="alphabetic" show-structure="true" />
+    </datasource>
+    <datasource caption="Ramadan season" inline="true" name="federated.ramadan_season" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="week" name="hyper.ramadan_season">
+            <connection authentication="auth-none" class="hyper" dbname="Data/week.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Ramadan season" username="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="hyper.ramadan_season" name="Ramadan season" table="[Extract].[Ramadan season]" type="table" />
+      </connection>
+      <column datatype="string" name="[Week]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Week in words]" role="dimension" type="nominal" />
+      <column datatype="integer" name="[Order]" role="measure" type="quantitative" />
+      <column datatype="string" name="[Part]" role="dimension" type="nominal" />
+      <column datatype="real" name="[Share of a normal day]" role="measure" type="quantitative" />
+      <column datatype="real" name="[Lowest year]" role="measure" type="quantitative" />
+      <column datatype="real" name="[Highest year]" role="measure" type="quantitative" />
+      <column datatype="date" name="[From in 2027]" role="dimension" type="ordinal" />
+      <column caption="Early Ramadan" datatype="real" default-format="p0%" name="[Calculation_ramadan_start_load]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="AVG(IF ([Week in words] = &quot;Ramadan week 1&quot; OR [Week in words] = &quot;Ramadan week 2&quot;) THEN [Share of a normal day] END)" />
+      </column>
+      <column caption="Busier per open hour" datatype="real" default-format="p0%" name="[Calculation_busier_per_hour]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="AVG(IF ([Week in words] = &quot;Ramadan week 1&quot; OR [Week in words] = &quot;Ramadan week 2&quot;) THEN [Share of a normal day] END) / (5 / 7) - 1" />
+      </column>
+      <column caption="The busiest week" datatype="real" default-format="p0%" name="[Calculation_ramadan_peak_load]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="MAX([Share of a normal day])" />
+      </column>
+      <column caption="Share of a normal day" datatype="real" default-format="p0%" name="[Calculation_load]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="AVG([Share of a normal day])" />
+      </column>
+      <layout dim-ordering="alphabetic" measure-ordering="alphabetic" show-structure="true" />
+    </datasource>
+    <datasource caption="Roster contest" inline="true" name="federated.roster_contest" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="week" name="hyper.roster_contest">
+            <connection authentication="auth-none" class="hyper" dbname="Data/week.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Roster contest" username="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="hyper.roster_contest" name="Roster contest" table="[Extract].[Roster contest]" type="table" />
+      </connection>
+      <column datatype="integer" name="[Ramadan]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Plan]" role="dimension" type="nominal" />
+      <column datatype="real" name="[Miss]" role="measure" type="quantitative" />
+      <column caption="Wrong day, counted from Ramadan" datatype="real" default-format="p0%" name="[Calculation_moon_miss]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="AVG(IF [Plan] = &quot;Counted from Ramadan&quot; THEN [Miss] END)" />
+      </column>
+      <layout dim-ordering="alphabetic" measure-ordering="alphabetic" show-structure="true" />
+    </datasource>
+    <datasource caption="Property sales" inline="true" name="federated.property_sales" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="week" name="hyper.property_sales">
+            <connection authentication="auth-none" class="hyper" dbname="Data/week.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Property sales" username="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="hyper.property_sales" name="Property sales" table="[Extract].[Property sales]" type="table" />
+      </connection>
+      <column datatype="date" name="[Registered on]" role="dimension" type="ordinal" />
+      <column datatype="string" name="[Municipality]" role="dimension" type="nominal" />
+      <column datatype="string" name="[District]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Kind]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Label]" role="dimension" type="nominal" />
+      <column datatype="integer" name="[Plot m2]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[Paid QAR]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[Whole value QAR]" role="measure" type="quantitative" />
+      <column caption="Counted but never paid" datatype="real" default-format="n&quot;QAR &quot;#,##0.0,,,&quot; billion&quot;" name="[Calculation_never_paid]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([Whole value QAR]) - SUM([Paid QAR])" />
+      </column>
+      <layout dim-ordering="alphabetic" measure-ordering="alphabetic" show-structure="true" />
+    </datasource>
+    <datasource caption="Land compared" inline="true" name="federated.land_compared" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="week" name="hyper.land_compared">
+            <connection authentication="auth-none" class="hyper" dbname="Data/week.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Land compared" username="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="hyper.land_compared" name="Land compared" table="[Extract].[Land compared]" type="table" />
+      </connection>
+      <column datatype="date" name="[Registered on]" role="dimension" type="ordinal" />
+      <column datatype="string" name="[Municipality]" role="dimension" type="nominal" />
+      <column datatype="string" name="[District]" role="dimension" type="nominal" />
+      <column datatype="real" name="[QAR per m2]" role="measure" type="quantitative" />
+      <column datatype="real" name="[Above usual]" role="measure" type="quantitative" />
+      <column caption="Land price on 2024" datatype="real" default-format="p0.0%" name="[Calculation_land_2026_on_2024]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="EXP(MEDIAN(IF YEAR([Registered on]) = 2026 THEN [Above usual] END) - MEDIAN(IF YEAR([Registered on]) = 2024 THEN [Above usual] END)) - 1" />
+      </column>
+      <column caption="Land price on 2025" datatype="real" default-format="p0.0%" name="[Calculation_land_2026_on_2025]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="EXP(MEDIAN(IF YEAR([Registered on]) = 2026 THEN [Above usual] END) - MEDIAN(IF YEAR([Registered on]) = 2025 THEN [Above usual] END)) - 1" />
+      </column>
+      <column caption="Land index, 2024 is 100" datatype="real" default-format="n#,##0.0;-#,##0.0" name="[Calculation_index]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="100 * EXP(MEDIAN([Above usual]) - MIN({FIXED : MEDIAN(IF YEAR([Registered on]) = 2024 THEN [Above usual] END)}))" />
+      </column>
+      <layout dim-ordering="alphabetic" measure-ordering="alphabetic" show-structure="true" />
+    </datasource>
+    <datasource caption="Register weeks" inline="true" name="federated.register_weeks" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="week" name="hyper.register_weeks">
+            <connection authentication="auth-none" class="hyper" dbname="Data/week.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Register weeks" username="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="hyper.register_weeks" name="Register weeks" table="[Extract].[Register weeks]" type="table" />
+      </connection>
+      <column datatype="date" name="[Week of]" role="dimension" type="ordinal" />
+      <column datatype="integer" name="[Properties]" role="measure" type="quantitative" />
+      <column datatype="string" name="[Status]" role="dimension" type="nominal" />
+      <column caption="Weeks missing" datatype="real" default-format="n#,##0;-#,##0" name="[Calculation_missing_weeks]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="COUNT(IF [Status] = &quot;missing from the file&quot; THEN [Status] END)" />
+      </column>
+      <layout dim-ordering="alphabetic" measure-ordering="alphabetic" show-structure="true" />
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="Stopped, of 100 on this list">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontsize="12">Stopped, of 100 on this list</run>
+            <run>Æ
+</run>
+            <run fontcolor="#5a5a5a" fontsize="9">Keep calling from the list as long as it finds more of them than calling the biggest customers.</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Backtest" name="federated.backtest" />
+          </datasources>
+          <datasource-dependencies datasource="federated.backtest">
+            <column datatype="string" name="[Method]" role="dimension" type="nominal" />
+            <column datatype="integer" name="[Called]" role="measure" type="quantitative" />
+            <column datatype="integer" name="[Stopped]" role="measure" type="quantitative" />
+            <column caption="Stopped, of 100 on this list" datatype="real" default-format="n#,##0;-#,##0" name="[Calculation_list_hit]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="100 * SUM(IF [Method] = &quot;This list&quot; THEN [Stopped] END) / SUM(IF [Method] = &quot;This list&quot; THEN [Called] END)" />
+            </column>
+            <column-instance column="[Calculation_list_hit]" derivation="User" name="[usr:Calculation_list_hit:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.backtest].[usr:Calculation_list_hit:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="cell">
+                <format attr="font-size" value="24" />
+                <format attr="text-align" value="left" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{E71C1219-1389-5B4C-BB8E-D9B92D1A0D6E}" />
+    </worksheet>
+    <worksheet name="Stopped, of 100 biggest">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontsize="12">Stopped, of 100 biggest</run>
+            <run>Æ
+</run>
+            <run fontcolor="#5a5a5a" fontsize="9">The yardstick for the list.</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Backtest" name="federated.backtest" />
+          </datasources>
+          <datasource-dependencies datasource="federated.backtest">
+            <column datatype="string" name="[Method]" role="dimension" type="nominal" />
+            <column datatype="integer" name="[Called]" role="measure" type="quantitative" />
+            <column datatype="integer" name="[Stopped]" role="measure" type="quantitative" />
+            <column caption="Stopped, of 100 biggest" datatype="real" default-format="n#,##0;-#,##0" name="[Calculation_biggest_hit]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="100 * SUM(IF [Method] = &quot;The 50 biggest&quot; THEN [Stopped] END) / SUM(IF [Method] = &quot;The 50 biggest&quot; THEN [Called] END)" />
+            </column>
+            <column-instance column="[Calculation_biggest_hit]" derivation="User" name="[usr:Calculation_biggest_hit:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.backtest].[usr:Calculation_biggest_hit:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="cell">
+                <format attr="font-size" value="24" />
+                <format attr="text-align" value="left" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{02A4240F-384D-5549-979A-3653B63913B8}" />
+    </worksheet>
+    <worksheet name="At stake per call, this list">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontsize="12">At stake per call, this list</run>
+            <run>Æ
+</run>
+            <run fontcolor="#5a5a5a" fontsize="9">The most that a call can be worth. If a call costs more than the part of it that calls can save, stop calling.</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Backtest" name="federated.backtest" />
+          </datasources>
+          <datasource-dependencies datasource="federated.backtest">
+            <column datatype="string" name="[Method]" role="dimension" type="nominal" />
+            <column datatype="integer" name="[Called]" role="measure" type="quantitative" />
+            <column datatype="real" name="[Sales at stake]" role="measure" type="quantitative" />
+            <column caption="At stake per call, this list" datatype="real" default-format="c&quot;£&quot;#,##0;(&quot;£&quot;#,##0)" name="[Calculation_list_per_call]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="SUM(IF [Method] = &quot;This list&quot; THEN [Sales at stake] END) / SUM(IF [Method] = &quot;This list&quot; THEN [Called] END)" />
+            </column>
+            <column-instance column="[Calculation_list_per_call]" derivation="User" name="[usr:Calculation_list_per_call:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.backtest].[usr:Calculation_list_per_call:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="cell">
+                <format attr="font-size" value="24" />
+                <format attr="text-align" value="left" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{AA7F96B9-3B8E-5C40-9971-4175DE828E4C}" />
+    </worksheet>
+    <worksheet name="The men's email, per 1,000 shoppers">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontsize="12">The men's email, per 1,000 shoppers</run>
+            <run>Æ
+</run>
+            <run fontcolor="#5a5a5a" fontsize="9">Send it if this is higher than the cost of 1,000 emails.</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Email test" name="federated.email_test" />
+          </datasources>
+          <datasource-dependencies datasource="federated.email_test">
+            <column datatype="string" name="[Email]" role="dimension" type="nominal" />
+            <column datatype="real" name="[Spend]" role="measure" type="quantitative" />
+            <column datatype="integer" name="[Customers]" role="measure" type="quantitative" />
+            <column caption="The men's email, per 1,000 shoppers" datatype="real" default-format="c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)" name="[Calculation_men_per_1000]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="1000 * (SUM(IF [Email] = &quot;Men's email&quot; THEN [Spend] * [Customers] END) / SUM(IF [Email] = &quot;Men's email&quot; THEN [Customers] END) - SUM(IF [Email] = &quot;No email&quot; THEN [Spend] * [Customers] END) / SUM(IF [Email] = &quot;No email&quot; THEN [Customers] END))" />
+            </column>
+            <column-instance column="[Calculation_men_per_1000]" derivation="User" name="[usr:Calculation_men_per_1000:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.email_test].[usr:Calculation_men_per_1000:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="cell">
+                <format attr="font-size" value="24" />
+                <format attr="text-align" value="left" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{7738846F-60DB-5816-9514-B46C05F0E731}" />
+    </worksheet>
+    <worksheet name="The women's email, per 1,000 shoppers">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontsize="12">The women's email, per 1,000 shoppers</run>
+            <run>Æ
+</run>
+            <run fontcolor="#5a5a5a" fontsize="9">Send the other one while this is lower.</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Email test" name="federated.email_test" />
+          </datasources>
+          <datasource-dependencies datasource="federated.email_test">
+            <column datatype="string" name="[Email]" role="dimension" type="nominal" />
+            <column datatype="real" name="[Spend]" role="measure" type="quantitative" />
+            <column datatype="integer" name="[Customers]" role="measure" type="quantitative" />
+            <column caption="The women's email, per 1,000 shoppers" datatype="real" default-format="c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)" name="[Calculation_women_per_1000]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="1000 * (SUM(IF [Email] = &quot;Women's email&quot; THEN [Spend] * [Customers] END) / SUM(IF [Email] = &quot;Women's email&quot; THEN [Customers] END) - SUM(IF [Email] = &quot;No email&quot; THEN [Spend] * [Customers] END) / SUM(IF [Email] = &quot;No email&quot; THEN [Customers] END))" />
+            </column>
+            <column-instance column="[Calculation_women_per_1000]" derivation="User" name="[usr:Calculation_women_per_1000:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.email_test].[usr:Calculation_women_per_1000:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="cell">
+                <format attr="font-size" value="24" />
+                <format attr="text-align" value="left" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{5E10EA11-D7EF-5F0F-B58A-E68DD6FF0920}" />
+    </worksheet>
+    <worksheet name="Shoppers in the test">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontsize="12">Shoppers in the test</run>
+            <run>Æ
+</run>
+            <run fontcolor="#5a5a5a" fontsize="9">Tells how small an effect the test could still see.</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Email test" name="federated.email_test" />
+          </datasources>
+          <datasource-dependencies datasource="federated.email_test">
+            <column datatype="integer" name="[Customers]" role="measure" type="quantitative" />
+            <column caption="Shoppers in the test" datatype="real" default-format="n#,##0;-#,##0" name="[Calculation_rows_email]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="SUM([Customers])" />
+            </column>
+            <column-instance column="[Calculation_rows_email]" derivation="User" name="[usr:Calculation_rows_email:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.email_test].[usr:Calculation_rows_email:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="cell">
+                <format attr="font-size" value="24" />
+                <format attr="text-align" value="left" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{4D0E4A40-14F9-56F2-8739-99C79A0DC61A}" />
+    </worksheet>
+    <worksheet name="Sold inside the range">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontsize="12">Sold inside the range</run>
+            <run>Æ
+</run>
+            <run fontcolor="#5a5a5a" fontsize="9">The range promises 80%. Well below that, stop using it. Well above, it is wider than it has to be.</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Price test" name="federated.price_test" />
+          </datasources>
+          <datasource-dependencies datasource="federated.price_test">
+            <column datatype="string" name="[Kind]" role="dimension" type="nominal" />
+            <column datatype="integer" name="[Inside]" role="measure" type="quantitative" />
+            <column caption="Sold inside the range" datatype="real" default-format="p0.0%" name="[Calculation_range_kept]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="AVG(IF [Kind] &lt;&gt; &quot;Building&quot; THEN [Inside] END)" />
+            </column>
+            <column-instance column="[Calculation_range_kept]" derivation="User" name="[usr:Calculation_range_kept:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.price_test].[usr:Calculation_range_kept:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="cell">
+                <format attr="font-size" value="24" />
+                <format attr="text-align" value="left" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{87CBC813-E256-5152-80D7-E40B6FB26999}" />
+    </worksheet>
+    <worksheet name="Typical miss, land">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontsize="12">Typical miss, land</run>
+            <run>Æ
+</run>
+            <run fontcolor="#5a5a5a" fontsize="9">Good enough to check an offer for land.</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Price test" name="federated.price_test" />
+          </datasources>
+          <datasource-dependencies datasource="federated.price_test">
+            <column datatype="string" name="[Kind]" role="dimension" type="nominal" />
+            <column datatype="real" name="[Miss]" role="measure" type="quantitative" />
+            <column caption="Typical miss, land" datatype="real" default-format="p0.0%" name="[Calculation_land_miss]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="MEDIAN(IF [Kind] = &quot;Land&quot; THEN [Miss] END)" />
+            </column>
+            <column-instance column="[Calculation_land_miss]" derivation="User" name="[usr:Calculation_land_miss:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.price_test].[usr:Calculation_land_miss:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="cell">
+                <format attr="font-size" value="24" />
+                <format attr="text-align" value="left" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{18E1FDDD-41B9-5B0C-A9D4-7BC3A075A7B1}" />
+    </worksheet>
+    <worksheet name="Typical miss, houses">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontsize="12">Typical miss, houses</run>
+            <run>Æ
+</run>
+            <run fontcolor="#5a5a5a" fontsize="9">Use the range to choose what a valuer sees first, not instead of the valuer.</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Price test" name="federated.price_test" />
+          </datasources>
+          <datasource-dependencies datasource="federated.price_test">
+            <column datatype="string" name="[Kind]" role="dimension" type="nominal" />
+            <column datatype="real" name="[Miss]" role="measure" type="quantitative" />
+            <column caption="Typical miss, houses" datatype="real" default-format="p0.0%" name="[Calculation_house_miss]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="MEDIAN(IF [Kind] = &quot;House&quot; THEN [Miss] END)" />
+            </column>
+            <column-instance column="[Calculation_house_miss]" derivation="User" name="[usr:Calculation_house_miss:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.price_test].[usr:Calculation_house_miss:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="cell">
+                <format attr="font-size" value="24" />
+                <format attr="text-align" value="left" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{AE40AEF4-7BB8-5F64-A5B2-0ADBAB492C34}" />
+    </worksheet>
+    <worksheet name="Early Ramadan">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontsize="12">Early Ramadan</run>
+            <run>Æ
+</run>
+            <run fontcolor="#5a5a5a" fontsize="9">Fewer visitors, but see the next line before cutting counters.</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Ramadan season" name="federated.ramadan_season" />
+          </datasources>
+          <datasource-dependencies datasource="federated.ramadan_season">
+            <column datatype="string" name="[Week in words]" role="dimension" type="nominal" />
+            <column datatype="real" name="[Share of a normal day]" role="measure" type="quantitative" />
+            <column caption="Early Ramadan" datatype="real" default-format="p0%" name="[Calculation_ramadan_start_load]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="AVG(IF ([Week in words] = &quot;Ramadan week 1&quot; OR [Week in words] = &quot;Ramadan week 2&quot;) THEN [Share of a normal day] END)" />
+            </column>
+            <column-instance column="[Calculation_ramadan_start_load]" derivation="User" name="[usr:Calculation_ramadan_start_load:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.ramadan_season].[usr:Calculation_ramadan_start_load:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="cell">
+                <format attr="font-size" value="24" />
+                <format attr="text-align" value="left" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{13538587-E2F3-5680-8B41-28CE476ACC16}" />
+    </worksheet>
+    <worksheet name="Busier per open hour">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontsize="12">Busier per open hour</run>
+            <run>Æ
+</run>
+            <run fontcolor="#5a5a5a" fontsize="9">Do not cut the counters in Ramadan.</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Ramadan season" name="federated.ramadan_season" />
+          </datasources>
+          <datasource-dependencies datasource="federated.ramadan_season">
+            <column datatype="string" name="[Week in words]" role="dimension" type="nominal" />
+            <column datatype="real" name="[Share of a normal day]" role="measure" type="quantitative" />
+            <column caption="Busier per open hour" datatype="real" default-format="p0%" name="[Calculation_busier_per_hour]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="AVG(IF ([Week in words] = &quot;Ramadan week 1&quot; OR [Week in words] = &quot;Ramadan week 2&quot;) THEN [Share of a normal day] END) / (5 / 7) - 1" />
+            </column>
+            <column-instance column="[Calculation_busier_per_hour]" derivation="User" name="[usr:Calculation_busier_per_hour:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.ramadan_season].[usr:Calculation_busier_per_hour:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="cell">
+                <format attr="font-size" value="24" />
+                <format attr="text-align" value="left" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{C07A9579-71C4-555A-A1FF-019F0817CEA3}" />
+    </worksheet>
+    <worksheet name="The busiest week">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontsize="12">The busiest week</run>
+            <run>Æ
+</run>
+            <run fontcolor="#5a5a5a" fontsize="9">Allow no leave before this week is over.</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Ramadan season" name="federated.ramadan_season" />
+          </datasources>
+          <datasource-dependencies datasource="federated.ramadan_season">
+            <column datatype="real" name="[Share of a normal day]" role="measure" type="quantitative" />
+            <column caption="The busiest week" datatype="real" default-format="p0%" name="[Calculation_ramadan_peak_load]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="MAX([Share of a normal day])" />
+            </column>
+            <column-instance column="[Calculation_ramadan_peak_load]" derivation="User" name="[usr:Calculation_ramadan_peak_load:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.ramadan_season].[usr:Calculation_ramadan_peak_load:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="cell">
+                <format attr="font-size" value="24" />
+                <format attr="text-align" value="left" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{874180FE-9BF5-506A-AE96-7B8CD7CCCDF6}" />
+    </worksheet>
+    <worksheet name="Wrong day, counted from Ramadan">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontsize="12">Wrong day, counted from Ramadan</run>
+            <run>Æ
+</run>
+            <run fontcolor="#5a5a5a" fontsize="9">Copying last year's roster misses by more. Plan from the moon, not from the date.</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Roster contest" name="federated.roster_contest" />
+          </datasources>
+          <datasource-dependencies datasource="federated.roster_contest">
+            <column datatype="string" name="[Plan]" role="dimension" type="nominal" />
+            <column datatype="real" name="[Miss]" role="measure" type="quantitative" />
+            <column caption="Wrong day, counted from Ramadan" datatype="real" default-format="p0%" name="[Calculation_moon_miss]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="AVG(IF [Plan] = &quot;Counted from Ramadan&quot; THEN [Miss] END)" />
+            </column>
+            <column-instance column="[Calculation_moon_miss]" derivation="User" name="[usr:Calculation_moon_miss:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.roster_contest].[usr:Calculation_moon_miss:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="cell">
+                <format attr="font-size" value="24" />
+                <format attr="text-align" value="left" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{B9A0DA02-CB0A-5EF6-BA8C-E4B93A77BA49}" />
+    </worksheet>
+    <worksheet name="Land price on 2024">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontsize="12">Land price on 2024</run>
+            <run>Æ
+</run>
+            <run fontcolor="#5a5a5a" fontsize="9">The market is up by a moderate amount. Plan with this, not with the plain average.</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Land compared" name="federated.land_compared" />
+          </datasources>
+          <datasource-dependencies datasource="federated.land_compared">
+            <column datatype="date" name="[Registered on]" role="dimension" type="ordinal" />
+            <column datatype="real" name="[Above usual]" role="measure" type="quantitative" />
+            <column caption="Land price on 2024" datatype="real" default-format="p0.0%" name="[Calculation_land_2026_on_2024]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="EXP(MEDIAN(IF YEAR([Registered on]) = 2026 THEN [Above usual] END) - MEDIAN(IF YEAR([Registered on]) = 2024 THEN [Above usual] END)) - 1" />
+            </column>
+            <column-instance column="[Calculation_land_2026_on_2024]" derivation="User" name="[usr:Calculation_land_2026_on_2024:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.land_compared].[usr:Calculation_land_2026_on_2024:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="cell">
+                <format attr="font-size" value="24" />
+                <format attr="text-align" value="left" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{1C6800FA-F228-5941-8E0E-E7601B73CA81}" />
+    </worksheet>
+    <worksheet name="Land price on 2025">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontsize="12">Land price on 2025</run>
+            <run>Æ
+</run>
+            <run fontcolor="#5a5a5a" fontsize="9">Shows whether the rise goes on.</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Land compared" name="federated.land_compared" />
+          </datasources>
+          <datasource-dependencies datasource="federated.land_compared">
+            <column datatype="date" name="[Registered on]" role="dimension" type="ordinal" />
+            <column datatype="real" name="[Above usual]" role="measure" type="quantitative" />
+            <column caption="Land price on 2025" datatype="real" default-format="p0.0%" name="[Calculation_land_2026_on_2025]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="EXP(MEDIAN(IF YEAR([Registered on]) = 2026 THEN [Above usual] END) - MEDIAN(IF YEAR([Registered on]) = 2025 THEN [Above usual] END)) - 1" />
+            </column>
+            <column-instance column="[Calculation_land_2026_on_2025]" derivation="User" name="[usr:Calculation_land_2026_on_2025:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.land_compared].[usr:Calculation_land_2026_on_2025:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="cell">
+                <format attr="font-size" value="24" />
+                <format attr="text-align" value="left" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{F3459FD9-00E5-520A-921D-ED3728CD874E}" />
+    </worksheet>
+    <worksheet name="Counted but never paid">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontsize="12">Counted but never paid</run>
+            <run>Æ
+</run>
+            <run fontcolor="#5a5a5a" fontsize="9">Compare a total only with a total that was counted the same way.</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Property sales" name="federated.property_sales" />
+          </datasources>
+          <datasource-dependencies datasource="federated.property_sales">
+            <column datatype="integer" name="[Paid QAR]" role="measure" type="quantitative" />
+            <column datatype="integer" name="[Whole value QAR]" role="measure" type="quantitative" />
+            <column caption="Counted but never paid" datatype="real" default-format="n&quot;QAR &quot;#,##0.0,,,&quot; billion&quot;" name="[Calculation_never_paid]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="SUM([Whole value QAR]) - SUM([Paid QAR])" />
+            </column>
+            <column-instance column="[Calculation_never_paid]" derivation="User" name="[usr:Calculation_never_paid:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.property_sales].[usr:Calculation_never_paid:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="cell">
+                <format attr="font-size" value="24" />
+                <format attr="text-align" value="left" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{8E736279-0C61-5D52-9D3E-B28A50FB9A63}" />
+    </worksheet>
+    <worksheet name="Weeks missing">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontsize="12">Weeks missing</run>
+            <run>Æ
+</run>
+            <run fontcolor="#5a5a5a" fontsize="9">Do not add up a quarter that has one of these weeks in it.</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Register weeks" name="federated.register_weeks" />
+          </datasources>
+          <datasource-dependencies datasource="federated.register_weeks">
+            <column datatype="string" name="[Status]" role="dimension" type="nominal" />
+            <column caption="Weeks missing" datatype="real" default-format="n#,##0;-#,##0" name="[Calculation_missing_weeks]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="COUNT(IF [Status] = &quot;missing from the file&quot; THEN [Status] END)" />
+            </column>
+            <column-instance column="[Calculation_missing_weeks]" derivation="User" name="[usr:Calculation_missing_weeks:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.register_weeks].[usr:Calculation_missing_weeks:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="cell">
+                <format attr="font-size" value="24" />
+                <format attr="text-align" value="left" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{47FDA4FF-A58E-5DFF-ABFC-D771025EB207}" />
+    </worksheet>
+    <worksheet name="Sales at stake per call, by way of choosing">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontsize="12">Sales at stake per call, by way of choosing</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Backtest" name="federated.backtest" />
+          </datasources>
+          <datasource-dependencies datasource="federated.backtest">
+            <column datatype="string" name="[Method]" role="dimension" type="nominal" />
+            <column datatype="integer" name="[Called]" role="measure" type="quantitative" />
+            <column datatype="real" name="[Sales at stake]" role="measure" type="quantitative" />
+            <column caption="Sales at stake per call" datatype="real" default-format="c&quot;£&quot;#,##0;(&quot;£&quot;#,##0)" name="[Calculation_per_call]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="SUM([Sales at stake]) / SUM([Called])" />
+            </column>
+            <column-instance column="[Method]" derivation="None" name="[none:Method:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_per_call]" derivation="User" name="[usr:Calculation_per_call:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <computed-sort column="[federated.backtest].[none:Method:nk]" direction="DESC" using="[federated.backtest].[usr:Calculation_per_call:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-color" value="#a31f4b" />
+                <format attr="mark-labels-show" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.backtest].[none:Method:nk]</rows>
+        <cols>[federated.backtest].[usr:Calculation_per_call:qk]</cols>
+      </table>
+      <simple-id uuid="{4F9A03C5-E23D-5A0F-BDA5-277B34157BD5}" />
+    </worksheet>
+    <worksheet name="Visitors around Ramadan, by week">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontsize="12">Visitors around Ramadan, by week</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Ramadan season" name="federated.ramadan_season" />
+          </datasources>
+          <datasource-dependencies datasource="federated.ramadan_season">
+            <column datatype="string" name="[Week]" role="dimension" type="nominal" />
+            <column datatype="real" name="[Share of a normal day]" role="measure" type="quantitative" />
+            <column caption="Share of a normal day" datatype="real" default-format="p0%" name="[Calculation_load]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="AVG([Share of a normal day])" />
+            </column>
+            <column-instance column="[Week]" derivation="None" name="[none:Week:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_load]" derivation="User" name="[usr:Calculation_load:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-color" value="#a31f4b" />
+                <format attr="mark-labels-show" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.ramadan_season].[usr:Calculation_load:qk]</rows>
+        <cols>[federated.ramadan_season].[none:Week:nk]</cols>
+      </table>
+      <simple-id uuid="{89EAB1E0-13EE-5104-8A04-6996E1F0CFC1}" />
+    </worksheet>
+    <worksheet name="Land price like for like, 2024 is 100">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontsize="12">Land price like for like, 2024 is 100</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Land compared" name="federated.land_compared" />
+          </datasources>
+          <datasource-dependencies datasource="federated.land_compared">
+            <column datatype="date" name="[Registered on]" role="dimension" type="ordinal" />
+            <column datatype="real" name="[Above usual]" role="measure" type="quantitative" />
+            <column caption="Land index, 2024 is 100" datatype="real" default-format="n#,##0.0;-#,##0.0" name="[Calculation_index]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="100 * EXP(MEDIAN([Above usual]) - MIN({FIXED : MEDIAN(IF YEAR([Registered on]) = 2024 THEN [Above usual] END)}))" />
+            </column>
+            <column-instance column="[Registered on]" derivation="Quarter-Trunc" name="[tqr:Registered on:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_index]" derivation="User" name="[usr:Calculation_index:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Line" />
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-color" value="#a31f4b" />
+                <format attr="mark-labels-show" value="false" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.land_compared].[usr:Calculation_index:qk]</rows>
+        <cols>[federated.land_compared].[tqr:Registered on:qk]</cols>
+      </table>
+      <simple-id uuid="{0E805FAA-D8B6-5932-86E7-949BAB1010B2}" />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="The week">
+      <style />
+      <size maxheight="1500" maxwidth="1400" minheight="1500" minwidth="1400" sizing-mode="fixed" />
+      <datasources />
+      <zones>
+        <zone h="100000" id="1" type-v2="layout-basic" w="100000" x="0" y="0">
+          <zone h="12000" id="2" name="Stopped, of 100 on this list" w="25000" x="0" y="0" />
+          <zone h="12000" id="3" name="Stopped, of 100 biggest" w="25000" x="25000" y="0" />
+          <zone h="12000" id="4" name="At stake per call, this list" w="25000" x="50000" y="0" />
+          <zone h="12000" id="5" name="The men's email, per 1,000 shoppers" w="25000" x="75000" y="0" />
+          <zone h="12000" id="6" name="The women's email, per 1,000 shoppers" w="25000" x="0" y="12000" />
+          <zone h="12000" id="7" name="Shoppers in the test" w="25000" x="25000" y="12000" />
+          <zone h="12000" id="8" name="Sold inside the range" w="25000" x="50000" y="12000" />
+          <zone h="12000" id="9" name="Typical miss, land" w="25000" x="75000" y="12000" />
+          <zone h="12000" id="10" name="Typical miss, houses" w="25000" x="0" y="24000" />
+          <zone h="12000" id="11" name="Early Ramadan" w="25000" x="25000" y="24000" />
+          <zone h="12000" id="12" name="Busier per open hour" w="25000" x="50000" y="24000" />
+          <zone h="12000" id="13" name="The busiest week" w="25000" x="75000" y="24000" />
+          <zone h="12000" id="14" name="Wrong day, counted from Ramadan" w="25000" x="0" y="36000" />
+          <zone h="12000" id="15" name="Land price on 2024" w="25000" x="25000" y="36000" />
+          <zone h="12000" id="16" name="Land price on 2025" w="25000" x="50000" y="36000" />
+          <zone h="12000" id="17" name="Counted but never paid" w="25000" x="75000" y="36000" />
+          <zone h="12000" id="18" name="Weeks missing" w="25000" x="0" y="48000" />
+          <zone h="40000" id="19" name="Sales at stake per call, by way of choosing" w="33333" x="0" y="60000" />
+          <zone h="40000" id="20" name="Visitors around Ramadan, by week" w="33333" x="33333" y="60000" />
+          <zone h="40000" id="21" name="Land price like for like, 2024 is 100" w="33334" x="66666" y="60000" />
+        </zone>
+      </zones>
+      <simple-id uuid="{153C2E84-4606-52B5-BE51-E465AD5B8BC2}" />
+    </dashboard>
+  </dashboards>
+  <windows>
+    <window class="dashboard" maximized="true" name="The week">
+      <viewpoints>
+        <viewpoint name="Stopped, of 100 on this list" />
+        <viewpoint name="Stopped, of 100 biggest" />
+        <viewpoint name="At stake per call, this list" />
+        <viewpoint name="The men's email, per 1,000 shoppers" />
+        <viewpoint name="The women's email, per 1,000 shoppers" />
+        <viewpoint name="Shoppers in the test" />
+        <viewpoint name="Sold inside the range" />
+        <viewpoint name="Typical miss, land" />
+        <viewpoint name="Typical miss, houses" />
+        <viewpoint name="Early Ramadan" />
+        <viewpoint name="Busier per open hour" />
+        <viewpoint name="The busiest week" />
+        <viewpoint name="Wrong day, counted from Ramadan" />
+        <viewpoint name="Land price on 2024" />
+        <viewpoint name="Land price on 2025" />
+        <viewpoint name="Counted but never paid" />
+        <viewpoint name="Weeks missing" />
+        <viewpoint name="Sales at stake per call, by way of choosing" />
+        <viewpoint name="Visitors around Ramadan, by week" />
+        <viewpoint name="Land price like for like, 2024 is 100" />
+      </viewpoints>
+      <active id="-1" />
+      <simple-id uuid="{4C7DDFEE-BA39-5B1E-81FB-8A2C61C799C8}" />
+    </window>
+    <window class="worksheet" hidden="true" name="Stopped, of 100 on this list">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid="{AC9A3716-BEC1-5140-A581-F779CF80BEB8}" />
+    </window>
+    <window class="worksheet" hidden="true" name="Stopped, of 100 biggest">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid="{652A3961-F1CB-50F9-9C37-DE0FE9DDD052}" />
+    </window>
+    <window class="worksheet" hidden="true" name="At stake per call, this list">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid="{3C9AC8E3-1F8F-5ED3-B6E3-F8D852883444}" />
+    </window>
+    <window class="worksheet" hidden="true" name="The men's email, per 1,000 shoppers">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid="{3368F5D8-2423-5571-B5E5-26104470D78C}" />
+    </window>
+    <window class="worksheet" hidden="true" name="The women's email, per 1,000 shoppers">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid="{C0478B63-43E8-5589-9019-ED36161C3212}" />
+    </window>
+    <window class="worksheet" hidden="true" name="Shoppers in the test">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid="{E6B316C8-5EC7-5B00-AE20-F3C7A1EF880B}" />
+    </window>
+    <window class="worksheet" hidden="true" name="Sold inside the range">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid="{2BE70DAE-FAE0-5418-8FB0-22D3DC6FC1BF}" />
+    </window>
+    <window class="worksheet" hidden="true" name="Typical miss, land">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid="{86E9E236-A6F1-5D37-A2BF-D912986E8817}" />
+    </window>
+    <window class="worksheet" hidden="true" name="Typical miss, houses">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid="{5D0C7259-13D5-5AA3-BDD3-850EEAA8FD51}" />
+    </window>
+    <window class="worksheet" hidden="true" name="Early Ramadan">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid="{08BD4585-F632-52AE-9DDD-E552538F6FA4}" />
+    </window>
+    <window class="worksheet" hidden="true" name="Busier per open hour">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid="{23CB7FAB-1AC0-58AB-BA65-90B6876D4FD1}" />
+    </window>
+    <window class="worksheet" hidden="true" name="The busiest week">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid="{ED7D281D-4723-51F7-90E8-D6AC93484C17}" />
+    </window>
+    <window class="worksheet" hidden="true" name="Wrong day, counted from Ramadan">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid="{71B65D48-B2F0-55ED-9A60-0870FEF57282}" />
+    </window>
+    <window class="worksheet" hidden="true" name="Land price on 2024">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid="{4D49F142-672D-537B-B251-29AA937B0B0E}" />
+    </window>
+    <window class="worksheet" hidden="true" name="Land price on 2025">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid="{0AD10140-FAEC-5357-A4EB-C79DF85515CE}" />
+    </window>
+    <window class="worksheet" hidden="true" name="Counted but never paid">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid="{BE2D2570-056B-5C0F-8679-072346634D2E}" />
+    </window>
+    <window class="worksheet" hidden="true" name="Weeks missing">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid="{0D4E2E58-7056-5133-8853-F46F1E0FABB8}" />
+    </window>
+    <window class="worksheet" hidden="true" name="Sales at stake per call, by way of choosing">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid="{0672F06C-734D-5DDF-8BAB-F2A1F67BFED9}" />
+    </window>
+    <window class="worksheet" hidden="true" name="Visitors around Ramadan, by week">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid="{1D0216FE-6EEE-52D7-8C66-C70ADBF9C52E}" />
+    </window>
+    <window class="worksheet" hidden="true" name="Land price like for like, 2024 is 100">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid="{59202220-E9EF-571E-8F75-F66E28C27A94}" />
+    </window>
+  </windows>
+</workbook>

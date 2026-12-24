@@ -1,0 +1,34 @@
+{
+  "name": "Doha",
+  "dataColors": [
+    "#A31F4B",
+    "#0081A7",
+    "#B9780C",
+    "#5E6D6B",
+    "#6E8B3D",
+    "#7A5195"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#000000",
+  "tableAccent": "#A31F4B",
+  "good": "#0081A7",
+  "neutral": "#B9BFBE",
+  "bad": "#B3261E",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI",
+      "color": "#000000",
+      "fontSize": 12
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#000000",
+      "fontSize": 10
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#000000",
+      "fontSize": 26
+    }
+  }
+}

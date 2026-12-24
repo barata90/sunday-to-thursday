@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Sunday to Thursday",
+    "description": "Five teams, five questions, one working week in Doha"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "41737580-1e21-5a7a-85dd-295708759708"
+  }
+}

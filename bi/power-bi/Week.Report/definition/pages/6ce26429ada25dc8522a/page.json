@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "6ce26429ada25dc8522a",
+  "displayName": "All key figures",
+  "displayOption": "FitToWidth",
+  "height": 1072,
+  "width": 1440
+}

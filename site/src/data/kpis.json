@@ -1,0 +1,189 @@
+[
+ {
+  "id": "list_hit",
+  "name": "Stopped, of 100 on this list",
+  "team": "Commercial",
+  "about": "Of 100 customers on the call list, how many ordered nothing in the 90 days after the Sunday.",
+  "decision": "Keep calling from the list as long as it finds more of them than calling the biggest customers.",
+  "sql": "SELECT 100 * SUM(CASE WHEN METHOD = 'this list' THEN STOPPED END) / NULLIF(SUM(CASE WHEN METHOD = 'this list' THEN CALLED END), 0) FROM MART.SUNDAY_BACKTEST",
+  "dax": "DIVIDE(100 * CALCULATE(SUM(Backtest[Stopped]), Backtest[Method] = \"This list\"), CALCULATE(SUM(Backtest[Called]), Backtest[Method] = \"This list\"))",
+  "tableau": "100 * SUM(IF [Method] = \"This list\" THEN [Stopped] END) / SUM(IF [Method] = \"This list\" THEN [Called] END)",
+  "lookml": "100 * SUM(CASE WHEN ${method} = 'this list' THEN ${stopped} END) / NULLIF(SUM(CASE WHEN ${method} = 'this list' THEN ${called} END), 0)"
+ },
+ {
+  "id": "biggest_hit",
+  "name": "Stopped, of 100 biggest",
+  "team": "Commercial",
+  "about": "The same count for the 50 customers with the highest sales, which is who gets called today.",
+  "decision": "The yardstick for the list.",
+  "sql": "SELECT 100 * SUM(CASE WHEN METHOD = 'the 50 biggest' THEN STOPPED END) / NULLIF(SUM(CASE WHEN METHOD = 'the 50 biggest' THEN CALLED END), 0) FROM MART.SUNDAY_BACKTEST",
+  "dax": "DIVIDE(100 * CALCULATE(SUM(Backtest[Stopped]), Backtest[Method] = \"The 50 biggest\"), CALCULATE(SUM(Backtest[Called]), Backtest[Method] = \"The 50 biggest\"))",
+  "tableau": "100 * SUM(IF [Method] = \"The 50 biggest\" THEN [Stopped] END) / SUM(IF [Method] = \"The 50 biggest\" THEN [Called] END)",
+  "lookml": "100 * SUM(CASE WHEN ${method} = 'the 50 biggest' THEN ${stopped} END) / NULLIF(SUM(CASE WHEN ${method} = 'the 50 biggest' THEN ${called} END), 0)"
+ },
+ {
+  "id": "list_per_call",
+  "name": "At stake per call, this list",
+  "team": "Commercial",
+  "about": "Usual 90-day sales of the customers who then stopped, divided by all calls on the list.",
+  "decision": "The most that a call can be worth. If a call costs more than the part of it that calls can save, stop calling.",
+  "sql": "SELECT SUM(CASE WHEN METHOD = 'this list' THEN LOST_REACHED END) / NULLIF(SUM(CASE WHEN METHOD = 'this list' THEN CALLED END), 0) FROM MART.SUNDAY_BACKTEST",
+  "dax": "DIVIDE(CALCULATE(SUM(Backtest[Sales at stake]), Backtest[Method] = \"This list\"), CALCULATE(SUM(Backtest[Called]), Backtest[Method] = \"This list\"))",
+  "tableau": "SUM(IF [Method] = \"This list\" THEN [Sales at stake] END) / SUM(IF [Method] = \"This list\" THEN [Called] END)",
+  "lookml": "SUM(CASE WHEN ${method} = 'this list' THEN ${sales_at_stake} END) / NULLIF(SUM(CASE WHEN ${method} = 'this list' THEN ${called} END), 0)"
+ },
+ {
+  "id": "men_per_1000",
+  "name": "The men's email, per 1,000 shoppers",
+  "team": "Product and marketing",
+  "about": "Extra sales in two weeks from 1,000 shoppers who got the men's email, against 1,000 who got none.",
+  "decision": "Send it if this is higher than the cost of 1,000 emails.",
+  "sql": "SELECT 1000 * (SUM(CASE WHEN EMAIL = 'Men''s email' THEN SPEND * CUSTOMERS END) / NULLIF(SUM(CASE WHEN EMAIL = 'Men''s email' THEN CUSTOMERS END), 0) - SUM(CASE WHEN EMAIL = 'No email' THEN SPEND * CUSTOMERS END) / NULLIF(SUM(CASE WHEN EMAIL = 'No email' THEN CUSTOMERS END), 0)) FROM CLEAN.EMAIL_CELLS",
+  "dax": "1000 * (DIVIDE(CALCULATE(SUMX('Email test', 'Email test'[Spend] * 'Email test'[Customers]), 'Email test'[Email] = \"Men's email\"), CALCULATE(SUM('Email test'[Customers]), 'Email test'[Email] = \"Men's email\")) - DIVIDE(CALCULATE(SUMX('Email test', 'Email test'[Spend] * 'Email test'[Customers]), 'Email test'[Email] = \"No email\"), CALCULATE(SUM('Email test'[Customers]), 'Email test'[Email] = \"No email\")))",
+  "tableau": "1000 * (SUM(IF [Email] = \"Men's email\" THEN [Spend] * [Customers] END) / SUM(IF [Email] = \"Men's email\" THEN [Customers] END) - SUM(IF [Email] = \"No email\" THEN [Spend] * [Customers] END) / SUM(IF [Email] = \"No email\" THEN [Customers] END))",
+  "lookml": "1000 * (SUM(CASE WHEN ${email} = 'Men''s email' THEN ${spend} * ${customers} END) / NULLIF(SUM(CASE WHEN ${email} = 'Men''s email' THEN ${customers} END), 0) - SUM(CASE WHEN ${email} = 'No email' THEN ${spend} * ${customers} END) / NULLIF(SUM(CASE WHEN ${email} = 'No email' THEN ${customers} END), 0))"
+ },
+ {
+  "id": "women_per_1000",
+  "name": "The women's email, per 1,000 shoppers",
+  "team": "Product and marketing",
+  "about": "Extra sales in two weeks from 1,000 shoppers who got the women's email, against 1,000 who got none.",
+  "decision": "Send the other one while this is lower.",
+  "sql": "SELECT 1000 * (SUM(CASE WHEN EMAIL = 'Women''s email' THEN SPEND * CUSTOMERS END) / NULLIF(SUM(CASE WHEN EMAIL = 'Women''s email' THEN CUSTOMERS END), 0) - SUM(CASE WHEN EMAIL = 'No email' THEN SPEND * CUSTOMERS END) / NULLIF(SUM(CASE WHEN EMAIL = 'No email' THEN CUSTOMERS END), 0)) FROM CLEAN.EMAIL_CELLS",
+  "dax": "1000 * (DIVIDE(CALCULATE(SUMX('Email test', 'Email test'[Spend] * 'Email test'[Customers]), 'Email test'[Email] = \"Women's email\"), CALCULATE(SUM('Email test'[Customers]), 'Email test'[Email] = \"Women's email\")) - DIVIDE(CALCULATE(SUMX('Email test', 'Email test'[Spend] * 'Email test'[Customers]), 'Email test'[Email] = \"No email\"), CALCULATE(SUM('Email test'[Customers]), 'Email test'[Email] = \"No email\")))",
+  "tableau": "1000 * (SUM(IF [Email] = \"Women's email\" THEN [Spend] * [Customers] END) / SUM(IF [Email] = \"Women's email\" THEN [Customers] END) - SUM(IF [Email] = \"No email\" THEN [Spend] * [Customers] END) / SUM(IF [Email] = \"No email\" THEN [Customers] END))",
+  "lookml": "1000 * (SUM(CASE WHEN ${email} = 'Women''s email' THEN ${spend} * ${customers} END) / NULLIF(SUM(CASE WHEN ${email} = 'Women''s email' THEN ${customers} END), 0) - SUM(CASE WHEN ${email} = 'No email' THEN ${spend} * ${customers} END) / NULLIF(SUM(CASE WHEN ${email} = 'No email' THEN ${customers} END), 0))"
+ },
+ {
+  "id": "rows_email",
+  "name": "Shoppers in the test",
+  "team": "Product and marketing",
+  "about": "Customers who bought in the year before and were put in one of three groups by chance.",
+  "decision": "Tells how small an effect the test could still see.",
+  "sql": "SELECT SUM(CUSTOMERS) FROM CLEAN.EMAIL_CELLS",
+  "dax": "SUM('Email test'[Customers])",
+  "tableau": "SUM([Customers])",
+  "lookml": "SUM(${customers})"
+ },
+ {
+  "id": "range_kept",
+  "name": "Sold inside the range",
+  "team": "Finance",
+  "about": "Share of land and houses sold at a price inside the range that was given before the sale.",
+  "decision": "The range promises 80%. Well below that, stop using it. Well above, it is wider than it has to be.",
+  "sql": "SELECT AVG(CASE WHEN KIND <> 'Building' THEN IFF(INSIDE, 1, 0) END) FROM MART.PRICE_TEST",
+  "dax": "CALCULATE(AVERAGE('Price test'[Inside]), 'Price test'[Kind] <> \"Building\")",
+  "tableau": "AVG(IF [Kind] <> \"Building\" THEN [Inside] END)",
+  "lookml": "AVG(CASE WHEN ${kind} <> 'Building' THEN ${inside} END)"
+ },
+ {
+  "id": "land_miss",
+  "name": "Typical miss, land",
+  "team": "Finance",
+  "about": "Half of the plots sold closer to the estimate than this.",
+  "decision": "Good enough to check an offer for land.",
+  "sql": "SELECT MEDIAN(CASE WHEN KIND = 'Land' THEN MISS END) FROM MART.PRICE_TEST",
+  "dax": "CALCULATE(MEDIAN('Price test'[Miss]), 'Price test'[Kind] = \"Land\")",
+  "tableau": "MEDIAN(IF [Kind] = \"Land\" THEN [Miss] END)",
+  "lookml": "MEDIAN(CASE WHEN ${kind} = 'Land' THEN ${miss} END)"
+ },
+ {
+  "id": "house_miss",
+  "name": "Typical miss, houses",
+  "team": "Finance",
+  "about": "Half of the houses sold closer to the estimate than this. The register knows neither age nor condition.",
+  "decision": "Use the range to choose what a valuer sees first, not instead of the valuer.",
+  "sql": "SELECT MEDIAN(CASE WHEN KIND = 'House' THEN MISS END) FROM MART.PRICE_TEST",
+  "dax": "CALCULATE(MEDIAN('Price test'[Miss]), 'Price test'[Kind] = \"House\")",
+  "tableau": "MEDIAN(IF [Kind] = \"House\" THEN [Miss] END)",
+  "lookml": "MEDIAN(CASE WHEN ${kind} = 'House' THEN ${miss} END)"
+ },
+ {
+  "id": "ramadan_start_load",
+  "name": "Early Ramadan",
+  "team": "Operations",
+  "about": "Visitors per open day in the first two weeks of Ramadan, against a normal day of the same season.",
+  "decision": "Fewer visitors, but see the next line before cutting counters.",
+  "sql": "SELECT AVG(CASE WHEN WEEK IN ('Ramadan week 1', 'Ramadan week 2') THEN LOAD END) FROM MART.RAMADAN_WEEKS",
+  "dax": "CALCULATE(AVERAGE('Ramadan season'[Share of a normal day]), FILTER('Ramadan season', 'Ramadan season'[Week in words] = \"Ramadan week 1\" || 'Ramadan season'[Week in words] = \"Ramadan week 2\"))",
+  "tableau": "AVG(IF ([Week in words] = \"Ramadan week 1\" OR [Week in words] = \"Ramadan week 2\") THEN [Share of a normal day] END)",
+  "lookml": "AVG(CASE WHEN ${week_in_words} IN ('Ramadan week 1', 'Ramadan week 2') THEN ${share_of_a_normal_day} END)"
+ },
+ {
+  "id": "busier_per_hour",
+  "name": "Busier per open hour",
+  "team": "Operations",
+  "about": "The same visitors come in five open hours instead of seven.",
+  "decision": "Do not cut the counters in Ramadan.",
+  "sql": "SELECT AVG(CASE WHEN WEEK IN ('Ramadan week 1', 'Ramadan week 2') THEN LOAD END) / (5 / 7) - 1 FROM MART.RAMADAN_WEEKS",
+  "dax": "DIVIDE(CALCULATE(AVERAGE('Ramadan season'[Share of a normal day]), FILTER('Ramadan season', 'Ramadan season'[Week in words] = \"Ramadan week 1\" || 'Ramadan season'[Week in words] = \"Ramadan week 2\")), DIVIDE(5, 7)) - 1",
+  "tableau": "AVG(IF ([Week in words] = \"Ramadan week 1\" OR [Week in words] = \"Ramadan week 2\") THEN [Share of a normal day] END) / (5 / 7) - 1",
+  "lookml": "AVG(CASE WHEN ${week_in_words} IN ('Ramadan week 1', 'Ramadan week 2') THEN ${share_of_a_normal_day} END) / (5 / 7) - 1"
+ },
+ {
+  "id": "ramadan_peak_load",
+  "name": "The busiest week",
+  "team": "Operations",
+  "about": "Visitors per open day in the fourth week after Eid, against a normal day.",
+  "decision": "Allow no leave before this week is over.",
+  "sql": "SELECT MAX(LOAD) FROM MART.RAMADAN_WEEKS",
+  "dax": "MAX('Ramadan season'[Share of a normal day])",
+  "tableau": "MAX([Share of a normal day])",
+  "lookml": "MAX(${share_of_a_normal_day})"
+ },
+ {
+  "id": "moon_miss",
+  "name": "Wrong day, counted from Ramadan",
+  "team": "Operations",
+  "about": "Average distance between planned and real visitors per day when weeks are counted from Ramadan.",
+  "decision": "Copying last year's roster misses by more. Plan from the moon, not from the date.",
+  "sql": "SELECT AVG(CASE WHEN PLAN = 'counted from Ramadan' THEN MISS END) FROM MART.RAMADAN_CONTEST",
+  "dax": "CALCULATE(AVERAGE('Roster contest'[Miss]), 'Roster contest'[Plan] = \"Counted from Ramadan\")",
+  "tableau": "AVG(IF [Plan] = \"Counted from Ramadan\" THEN [Miss] END)",
+  "lookml": "AVG(CASE WHEN ${plan} = 'counted from Ramadan' THEN ${miss} END)"
+ },
+ {
+  "id": "land_2026_on_2024",
+  "name": "Land price on 2024",
+  "team": "Leadership",
+  "about": "Change in the price of empty land since 2024 when every plot is compared with the usual price of its own district.",
+  "decision": "The market is up by a moderate amount. Plan with this, not with the plain average.",
+  "sql": "SELECT EXP(MEDIAN(CASE WHEN YEAR(REGISTERED_ON) = 2026 THEN ABOVE_USUAL END) - MEDIAN(CASE WHEN YEAR(REGISTERED_ON) = 2024 THEN ABOVE_USUAL END)) - 1 FROM MART.LAND_COMPARED",
+  "dax": "POWER(2.718281828459045, CALCULATE(MEDIAN('Land compared'[Above usual]), Calendar[Year] = 2026) - CALCULATE(MEDIAN('Land compared'[Above usual]), Calendar[Year] = 2024)) - 1",
+  "tableau": "EXP(MEDIAN(IF YEAR([Registered on]) = 2026 THEN [Above usual] END) - MEDIAN(IF YEAR([Registered on]) = 2024 THEN [Above usual] END)) - 1",
+  "lookml": "EXP(MEDIAN(CASE WHEN YEAR(${registered_on}) = 2026 THEN ${above_usual} END) - MEDIAN(CASE WHEN YEAR(${registered_on}) = 2024 THEN ${above_usual} END)) - 1"
+ },
+ {
+  "id": "land_2026_on_2025",
+  "name": "Land price on 2025",
+  "team": "Leadership",
+  "about": "The same comparison with the year before.",
+  "decision": "Shows whether the rise goes on.",
+  "sql": "SELECT EXP(MEDIAN(CASE WHEN YEAR(REGISTERED_ON) = 2026 THEN ABOVE_USUAL END) - MEDIAN(CASE WHEN YEAR(REGISTERED_ON) = 2025 THEN ABOVE_USUAL END)) - 1 FROM MART.LAND_COMPARED",
+  "dax": "POWER(2.718281828459045, CALCULATE(MEDIAN('Land compared'[Above usual]), Calendar[Year] = 2026) - CALCULATE(MEDIAN('Land compared'[Above usual]), Calendar[Year] = 2025)) - 1",
+  "tableau": "EXP(MEDIAN(IF YEAR([Registered on]) = 2026 THEN [Above usual] END) - MEDIAN(IF YEAR([Registered on]) = 2025 THEN [Above usual] END)) - 1",
+  "lookml": "EXP(MEDIAN(CASE WHEN YEAR(${registered_on}) = 2026 THEN ${above_usual} END) - MEDIAN(CASE WHEN YEAR(${registered_on}) = 2025 THEN ${above_usual} END)) - 1"
+ },
+ {
+  "id": "never_paid",
+  "name": "Counted but never paid",
+  "team": "Leadership",
+  "about": "The weekly release counts the whole property even when only a share of it was sold.",
+  "decision": "Compare a total only with a total that was counted the same way.",
+  "sql": "SELECT SUM(WHOLE_QAR) - SUM(PAID_QAR) FROM CLEAN.DEALS",
+  "dax": "SUM('Property sales'[Whole value QAR]) - SUM('Property sales'[Paid QAR])",
+  "tableau": "SUM([Whole value QAR]) - SUM([Paid QAR])",
+  "lookml": "SUM(${whole_value_qar}) - SUM(${paid_qar})"
+ },
+ {
+  "id": "missing_weeks",
+  "name": "Weeks missing",
+  "team": "Leadership",
+  "about": "Weeks since 2020 without a single sale in the open file and without a holiday to explain it.",
+  "decision": "Do not add up a quarter that has one of these weeks in it.",
+  "sql": "SELECT COUNT(CASE WHEN STATUS = 'missing from the file' THEN STATUS END) FROM CLEAN.REGISTER_WEEKS",
+  "dax": "CALCULATE(COUNTA('Register weeks'[Status]), 'Register weeks'[Status] = \"missing from the file\")",
+  "tableau": "COUNT(IF [Status] = \"missing from the file\" THEN [Status] END)",
+  "lookml": "COUNT(CASE WHEN ${status} = 'missing from the file' THEN ${status} END)"
+ }
+]

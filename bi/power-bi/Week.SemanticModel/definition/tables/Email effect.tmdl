@@ -1,0 +1,34 @@
+table 'Email effect'
+	lineageTag: 4bca5bff-2bde-5ebe-809f-421b52f8568a
+
+	column Email
+		dataType: string
+		lineageTag: e2f9b8b9-243d-53d8-a334-510385a8eaa7
+		summarizeBy: none
+		sourceColumn: Email
+
+	column 'Extra sales'
+		dataType: double
+		lineageTag: 357f984b-2ee9-5ac6-a523-caa897d995f7
+		summarizeBy: none
+		sourceColumn: Extra sales
+
+	column Lowest
+		dataType: double
+		lineageTag: 82039caf-eb63-5f6b-8a4f-5ad150a1822e
+		summarizeBy: none
+		sourceColumn: Lowest
+
+	column Highest
+		dataType: double
+		lineageTag: 0470980c-e722-5334-a7e2-455dc98d24d7
+		summarizeBy: none
+		sourceColumn: Highest
+
+	partition 'Email effect' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Web.Contents(DataFolder, [RelativePath = "email_effect.parquet"]))
+				in
+				    Source

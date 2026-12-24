@@ -1,0 +1,49 @@
+table 'Licences by day'
+	lineageTag: a9c0f6b8-ca09-5d1e-ae85-2bd44544f06e
+
+	measure 'Share of a normal day, by year' = AVERAGE('Licences by day'[Share of a normal day])
+		formatString: "0%"
+		lineageTag: 9fa0986a-0d81-5d42-b2ca-e8b7be602f07
+
+	column 'Ramadan of'
+		dataType: int64
+		formatString: 0
+		lineageTag: 798af9b1-79cf-50d8-a995-c4c8c702f5c0
+		summarizeBy: none
+		sourceColumn: Ramadan of
+
+	column Week
+		dataType: string
+		lineageTag: 882ae4bb-13c2-5352-83cd-3d7cf9399670
+		summarizeBy: none
+		sourceColumn: Week
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1a1f9feb-cd97-538d-8144-42ffef64225d
+		summarizeBy: none
+		sourceColumn: Order
+
+	column 'Share of a normal day'
+		dataType: double
+		lineageTag: d763037d-93eb-5b30-8df0-30880e68d216
+		summarizeBy: none
+		sourceColumn: Share of a normal day
+
+	column Licences
+		dataType: int64
+		formatString: 0
+		lineageTag: 2a1aa6de-4582-5c2f-bb25-85c238784d8b
+		summarizeBy: none
+		sourceColumn: Licences
+
+	partition 'Licences by day' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Web.Contents(DataFolder, [RelativePath = "licences_by_day.parquet"]))
+				in
+				    Source

@@ -1,0 +1,88 @@
+table 'Property sales'
+	lineageTag: 7a2e8457-68d9-51fc-b762-ad1a3e866f49
+
+	/// The weekly release counts the whole property even when only a share of it was sold. Compare a total only with a total that was counted the same way.
+	measure 'Counted but never paid' = SUM('Property sales'[Whole value QAR]) - SUM('Property sales'[Paid QAR])
+		formatString: """QAR ""#,0.0,,,"" billion"""
+		lineageTag: dc94a1f0-1542-5a8b-a0b6-16c801733537
+
+	/// What buyers paid. The monthly bulletin of the ministry counts the same way.
+	measure 'Money paid' = SUM('Property sales'[Paid QAR])
+		formatString: """QAR ""#,0.0,,,"" billion"""
+		lineageTag: e2b0f473-1990-5b44-b15a-18d2faec2b9b
+
+	/// Counts the whole property even when only a share was sold. The weekly release counts this way.
+	measure 'Whole value' = SUM('Property sales'[Whole value QAR])
+		formatString: """QAR ""#,0.0,,,"" billion"""
+		lineageTag: 6f8b9f70-67ec-56b9-b7a6-bb0cfebde260
+
+	/// Registered properties.
+	measure Properties = COUNTROWS('Property sales')
+		formatString: "#,0"
+		lineageTag: f651034d-1872-5057-a81d-0cafb175c134
+
+	/// December 2025 to November 2026. Too low where weeks are missing.
+	measure 'Paid in twelve months' = CALCULATE([Money paid], Calendar[Last twelve months] = TRUE())
+		formatString: """QAR ""#,0.0,,,"" billion"""
+		lineageTag: eaf842a8-01b6-500c-8749-b61a7d23af53
+
+	column 'Registered on'
+		dataType: dateTime
+		isHidden
+		formatString: d mmm yyyy
+		lineageTag: 76d5caf3-e67e-54be-bfec-3cc3b2db3b2e
+		summarizeBy: none
+		sourceColumn: Registered on
+
+	column Municipality
+		dataType: string
+		lineageTag: e084c881-14e1-5be8-ab0c-4d47895c5092
+		summarizeBy: none
+		sourceColumn: Municipality
+
+	column District
+		dataType: string
+		lineageTag: 6de9c6d7-8c2d-5dfb-bb58-e4b51c260109
+		summarizeBy: none
+		sourceColumn: District
+
+	column Kind
+		dataType: string
+		lineageTag: a471452b-9ca3-5426-a699-1dc542658493
+		summarizeBy: none
+		sourceColumn: Kind
+
+	column Label
+		dataType: string
+		lineageTag: 6ae7913b-a09e-562f-bb0d-a7f3aac2812a
+		summarizeBy: none
+		sourceColumn: Label
+
+	column 'Plot m2'
+		dataType: int64
+		formatString: 0
+		lineageTag: 934044e1-4e14-5025-9218-b7f6607aa5e5
+		summarizeBy: none
+		sourceColumn: Plot m2
+
+	column 'Paid QAR'
+		dataType: int64
+		formatString: 0
+		lineageTag: 12390c56-33aa-5371-89af-3a1d98a1a46a
+		summarizeBy: none
+		sourceColumn: Paid QAR
+
+	column 'Whole value QAR'
+		dataType: int64
+		formatString: 0
+		lineageTag: 64b681be-7ffc-5664-90e6-548fb86e1346
+		summarizeBy: none
+		sourceColumn: Whole value QAR
+
+	partition 'Property sales' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Web.Contents(DataFolder, [RelativePath = "property_sales.parquet"]))
+				in
+				    Source

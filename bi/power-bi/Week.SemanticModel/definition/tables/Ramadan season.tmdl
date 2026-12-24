@@ -1,0 +1,82 @@
+table 'Ramadan season'
+	lineageTag: 879e2484-0f44-5912-b415-4501628b0be5
+
+	/// Visitors per open day in the first two weeks of Ramadan, against a normal day of the same season. Fewer visitors, but see the next line before cutting counters.
+	measure 'Early Ramadan' = CALCULATE(AVERAGE('Ramadan season'[Share of a normal day]), FILTER('Ramadan season', 'Ramadan season'[Week in words] = "Ramadan week 1" || 'Ramadan season'[Week in words] = "Ramadan week 2"))
+		formatString: "0%"
+		lineageTag: f2e8ba8c-5277-52b9-9a80-30eb3bc2b299
+
+	/// The same visitors come in five open hours instead of seven. Do not cut the counters in Ramadan.
+	measure 'Busier per open hour' = DIVIDE(CALCULATE(AVERAGE('Ramadan season'[Share of a normal day]), FILTER('Ramadan season', 'Ramadan season'[Week in words] = "Ramadan week 1" || 'Ramadan season'[Week in words] = "Ramadan week 2")), DIVIDE(5, 7)) - 1
+		formatString: "0%"
+		lineageTag: f753f474-1589-5d3d-b676-0d4727ad1146
+
+	/// Visitors per open day in the fourth week after Eid, against a normal day. Allow no leave before this week is over.
+	measure 'The busiest week' = MAX('Ramadan season'[Share of a normal day])
+		formatString: "0%"
+		lineageTag: 7365d81f-8ab1-5da1-9269-0c5be4dbb124
+
+	/// Licences per open day against a normal day of the same season.
+	measure 'Share of a normal day' = AVERAGE('Ramadan season'[Share of a normal day])
+		formatString: "0%"
+		lineageTag: a6ee6f18-8058-54cd-86b6-292fa5fd5af0
+
+	column Week
+		dataType: string
+		lineageTag: 9dd5d360-5c49-5865-b3fa-310dacb78198
+		summarizeBy: none
+		sourceColumn: Week
+		sortByColumn: Order
+
+	column 'Week in words'
+		dataType: string
+		lineageTag: b343be55-9a07-5554-ae83-10597affd0aa
+		summarizeBy: none
+		sourceColumn: Week in words
+
+	column Order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4196b558-6683-5c92-99ec-d280d7248e18
+		summarizeBy: none
+		sourceColumn: Order
+
+	column Part
+		dataType: string
+		lineageTag: 1e2136bb-14a0-524e-8bf2-e27314d58877
+		summarizeBy: none
+		sourceColumn: Part
+
+	column 'Share of a normal day'
+		dataType: double
+		lineageTag: a25571b6-dbb4-5e86-ad7c-61a3139e0789
+		summarizeBy: none
+		sourceColumn: Share of a normal day
+
+	column 'Lowest year'
+		dataType: double
+		lineageTag: fb75c3b4-4004-5b65-bf6e-53d113185717
+		summarizeBy: none
+		sourceColumn: Lowest year
+
+	column 'Highest year'
+		dataType: double
+		lineageTag: b8ad4c52-078e-5b89-9c10-02b17fce5ffa
+		summarizeBy: none
+		sourceColumn: Highest year
+
+	column 'From in 2027'
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 0470447f-1041-5cc9-92d1-12cd80adcbeb
+		summarizeBy: none
+		sourceColumn: From in 2027
+
+	partition 'Ramadan season' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Web.Contents(DataFolder, [RelativePath = "ramadan_season.parquet"]))
+				in
+				    Source

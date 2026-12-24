@@ -1,0 +1,46 @@
+table Calendar
+	lineageTag: 5c684d9e-965a-530d-be5f-c8ab229aa71c
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: d mmm yyyy
+		lineageTag: b717c563-9b39-54ad-8f36-41fbd838ed70
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: afa9a1ed-d6b0-5778-9cda-48db607f943e
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Quarter
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: a26abc47-e036-5c22-a85a-ec0b49109eb7
+		summarizeBy: none
+		sourceColumn: Quarter
+
+	column Month
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: e6758e69-bcde-5f79-9d14-1ddb1072f010
+		summarizeBy: none
+		sourceColumn: Month
+
+	column 'Last twelve months'
+		dataType: boolean
+		lineageTag: bd771879-6633-5e9e-9447-f7526e7b5390
+		summarizeBy: none
+		sourceColumn: Last twelve months
+
+	partition Calendar = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Web.Contents(DataFolder, [RelativePath = "calendar.parquet"]))
+				in
+				    Source

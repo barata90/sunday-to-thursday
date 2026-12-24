@@ -1,0 +1,268 @@
+# The key figures of the week, each defined once.
+#
+# `python -m bi.build` turns this file into measures for four business intelligence tools: NusaBI, Power BI, Tableau and Looker.
+# The id of a key figure is also the name of the published number it has to agree with (sql/claims.sql), so a definition that
+# drifts away from the site fails the tests.
+#
+#   parts   what is added up, with the rows that count
+#   value   arithmetic on the parts
+#   per     100 means that the published number is a share and this one is written per 100
+
+tables:
+  Backtest:
+    warehouse: MART.SUNDAY_BACKTEST
+    about: What each way of choosing 50 customers would have found, on 40 past Sundays.
+    columns: {Sunday: SUNDAY, Method: METHOD, Called: CALLED, Stopped: STOPPED, Sales at stake: LOST_REACHED}
+    labels:
+      Method: {This list: this list, The 50 biggest: the 50 biggest, The 50 quietest: the 50 quietest, 50 at random: 50 at random, Boosted trees: boosted trees, Textbook RFM: textbook RFM, A crystal ball: perfect foresight}
+  Email test:
+    warehouse: CLEAN.EMAIL_CELLS
+    about: 64,000 shoppers, counted in groups with the same email, history, visit and spending.
+    columns: {Email: EMAIL, Bought before: BOUGHT_BEFORE, Visited: VISITED, Bought: BOUGHT, Spend: SPEND, Customers: CUSTOMERS}
+    labels:
+      Bought before: {Men's clothes: men's range, Women's clothes: women's range, Both: both ranges}
+  Price test:
+    warehouse: MART.PRICE_TEST
+    about: Every sale of the last twelve months with the range the method gave before it saw the price.
+    columns: {Month: "DATE_TRUNC('MONTH', REGISTERED_ON)::DATE", Municipality: MUNICIPALITY, District: DISTRICT, Kind: KIND, Plot m2: AREA_M2, Real price per m2: QAR_PER_M2, Estimated price per m2: ESTIMATE, Miss: MISS, Inside: "IFF(INSIDE, 1, 0)"}
+  Ramadan season:
+    warehouse: MART.RAMADAN_WEEKS
+    about: Driving licences per open day in the weeks around Ramadan, against a normal day, average of 18 Ramadans.
+    columns: {Week in words: WEEK, Share of a normal day: LOAD}
+  Roster contest:
+    warehouse: MART.RAMADAN_CONTEST
+    about: Three ways to plan the counters for Ramadan, tried on 12 past years.
+    columns: {Ramadan: RAMADAN, Plan: PLAN, Miss: MISS}
+    labels:
+      Plan: {Counted from Ramadan: counted from Ramadan, Last year's roster: last year's roster, The same every week: the same every week}
+  Property sales:
+    warehouse: CLEAN.DEALS
+    about: Every property sale in the register since 2020.
+    columns: {Registered on: REGISTERED_ON, Municipality: MUNICIPALITY, District: DISTRICT, Kind: KIND, Plot m2: AREA_M2, Paid QAR: PAID_QAR, Whole value QAR: WHOLE_QAR}
+  Land compared:
+    warehouse: MART.LAND_COMPARED
+    about: Every sale of empty land, compared with the usual price of its own district.
+    columns: {Registered on: REGISTERED_ON, Municipality: MUNICIPALITY, District: DISTRICT, QAR per m2: QAR_PER_M2, Above usual: ABOVE_USUAL}
+  Register weeks:
+    warehouse: CLEAN.REGISTER_WEEKS
+    about: One row per week, and whether the register has any sale in it.
+    columns: {Week of: WEEK_START, Properties: PROPERTIES, Status: STATUS}
+
+kpis:
+  - id: list_hit
+    name: Stopped, of 100 on this list
+    team: Commercial
+    table: Backtest
+    parts:
+      stopped: {sum: Stopped, when: {Method: This list}}
+      called: {sum: Called, when: {Method: This list}}
+    value: 100 * stopped / called
+    per: 100
+    format: whole
+    better: higher
+    about: Of 100 customers on the call list, how many ordered nothing in the 90 days after the Sunday.
+    decision: Keep calling from the list as long as it finds more of them than calling the biggest customers.
+
+  - id: biggest_hit
+    name: Stopped, of 100 biggest
+    team: Commercial
+    table: Backtest
+    parts:
+      stopped: {sum: Stopped, when: {Method: The 50 biggest}}
+      called: {sum: Called, when: {Method: The 50 biggest}}
+    value: 100 * stopped / called
+    per: 100
+    format: whole
+    better: neither
+    about: The same count for the 50 customers with the highest sales, which is who gets called today.
+    decision: The yardstick for the list.
+
+  - id: list_per_call
+    name: At stake per call, this list
+    team: Commercial
+    table: Backtest
+    parts:
+      stake: {sum: Sales at stake, when: {Method: This list}}
+      called: {sum: Called, when: {Method: This list}}
+    value: stake / called
+    format: gbp
+    better: higher
+    about: Usual 90-day sales of the customers who then stopped, divided by all calls on the list.
+    decision: The most that a call can be worth. If a call costs more than the part of it that calls can save, stop calling.
+
+  - id: men_per_1000
+    name: The men's email, per 1,000 shoppers
+    team: Product and marketing
+    table: Email test
+    parts:
+      sales: {sum: [Spend, Customers], when: {Email: Men's email}}
+      shoppers: {sum: Customers, when: {Email: Men's email}}
+      sales_none: {sum: [Spend, Customers], when: {Email: No email}}
+      shoppers_none: {sum: Customers, when: {Email: No email}}
+    value: 1000 * (sales / shoppers - sales_none / shoppers_none)
+    format: usd
+    better: higher
+    about: Extra sales in two weeks from 1,000 shoppers who got the men's email, against 1,000 who got none.
+    decision: Send it if this is higher than the cost of 1,000 emails.
+
+  - id: women_per_1000
+    name: The women's email, per 1,000 shoppers
+    team: Product and marketing
+    table: Email test
+    parts:
+      sales: {sum: [Spend, Customers], when: {Email: Women's email}}
+      shoppers: {sum: Customers, when: {Email: Women's email}}
+      sales_none: {sum: [Spend, Customers], when: {Email: No email}}
+      shoppers_none: {sum: Customers, when: {Email: No email}}
+    value: 1000 * (sales / shoppers - sales_none / shoppers_none)
+    format: usd
+    better: higher
+    about: Extra sales in two weeks from 1,000 shoppers who got the women's email, against 1,000 who got none.
+    decision: Send the other one while this is lower.
+
+  - id: rows_email
+    name: Shoppers in the test
+    team: Product and marketing
+    table: Email test
+    parts:
+      shoppers: {sum: Customers}
+    value: shoppers
+    format: whole
+    better: neither
+    about: Customers who bought in the year before and were put in one of three groups by chance.
+    decision: Tells how small an effect the test could still see.
+
+  - id: range_kept
+    name: Sold inside the range
+    team: Finance
+    table: Price test
+    parts:
+      inside: {average: Inside, unless: {Kind: Building}}
+    value: inside
+    format: percent1
+    better: near 80%
+    about: Share of land and houses sold at a price inside the range that was given before the sale.
+    decision: The range promises 80%. Well below that, stop using it. Well above, it is wider than it has to be.
+
+  - id: land_miss
+    name: Typical miss, land
+    team: Finance
+    table: Price test
+    parts:
+      miss: {median: Miss, when: {Kind: Land}}
+    value: miss
+    format: percent1
+    better: lower
+    about: Half of the plots sold closer to the estimate than this.
+    decision: Good enough to check an offer for land.
+
+  - id: house_miss
+    name: Typical miss, houses
+    team: Finance
+    table: Price test
+    parts:
+      miss: {median: Miss, when: {Kind: House}}
+    value: miss
+    format: percent1
+    better: lower
+    about: Half of the houses sold closer to the estimate than this. The register knows neither age nor condition.
+    decision: Use the range to choose what a valuer sees first, not instead of the valuer.
+
+  - id: ramadan_start_load
+    name: Early Ramadan
+    team: Operations
+    table: Ramadan season
+    parts:
+      load: {average: Share of a normal day, when: {Week in words: [Ramadan week 1, Ramadan week 2]}}
+    value: load
+    format: percent
+    better: neither
+    about: Visitors per open day in the first two weeks of Ramadan, against a normal day of the same season.
+    decision: Fewer visitors, but see the next line before cutting counters.
+
+  - id: busier_per_hour
+    name: Busier per open hour
+    team: Operations
+    table: Ramadan season
+    parts:
+      load: {average: Share of a normal day, when: {Week in words: [Ramadan week 1, Ramadan week 2]}}
+    value: load / (5 / 7) - 1
+    format: percent
+    better: neither
+    about: The same visitors come in five open hours instead of seven.
+    decision: Do not cut the counters in Ramadan.
+
+  - id: ramadan_peak_load
+    name: The busiest week
+    team: Operations
+    table: Ramadan season
+    parts:
+      load: {maximum: Share of a normal day}
+    value: load
+    format: percent
+    better: neither
+    about: Visitors per open day in the fourth week after Eid, against a normal day.
+    decision: Allow no leave before this week is over.
+
+  - id: moon_miss
+    name: Wrong day, counted from Ramadan
+    team: Operations
+    table: Roster contest
+    parts:
+      miss: {average: Miss, when: {Plan: Counted from Ramadan}}
+    value: miss
+    format: percent
+    better: lower
+    about: Average distance between planned and real visitors per day when weeks are counted from Ramadan.
+    decision: Copying last year's roster misses by more. Plan from the moon, not from the date.
+
+  - id: land_2026_on_2024
+    name: Land price on 2024
+    team: Leadership
+    table: Land compared
+    parts:
+      now: {median: Above usual, when: {Registered on: {year: 2026}}}
+      then: {median: Above usual, when: {Registered on: {year: 2024}}}
+    value: exp(now - then) - 1
+    format: percent1
+    better: neither
+    about: Change in the price of empty land since 2024 when every plot is compared with the usual price of its own district.
+    decision: The market is up by a moderate amount. Plan with this, not with the plain average.
+
+  - id: land_2026_on_2025
+    name: Land price on 2025
+    team: Leadership
+    table: Land compared
+    parts:
+      now: {median: Above usual, when: {Registered on: {year: 2026}}}
+      then: {median: Above usual, when: {Registered on: {year: 2025}}}
+    value: exp(now - then) - 1
+    format: percent1
+    better: neither
+    about: The same comparison with the year before.
+    decision: Shows whether the rise goes on.
+
+  - id: never_paid
+    name: Counted but never paid
+    team: Leadership
+    table: Property sales
+    parts:
+      whole: {sum: Whole value QAR}
+      paid: {sum: Paid QAR}
+    value: whole - paid
+    format: qar_billion
+    better: neither
+    about: The weekly release counts the whole property even when only a share of it was sold.
+    decision: Compare a total only with a total that was counted the same way.
+
+  - id: missing_weeks
+    name: Weeks missing
+    team: Leadership
+    table: Register weeks
+    parts:
+      weeks: {count: Status, when: {Status: missing from the file}}
+    value: weeks
+    format: whole
+    better: lower
+    about: Weeks since 2020 without a single sale in the open file and without a holiday to explain it.
+    decision: Do not add up a quarter that has one of these weeks in it.

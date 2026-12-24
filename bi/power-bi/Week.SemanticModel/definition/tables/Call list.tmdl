@@ -1,0 +1,100 @@
+table 'Call list'
+	lineageTag: b98cb69a-4fc1-5b6c-9e8c-9ed5e6a967b9
+
+	measure 'Usual 90-day sales' = SUM('Call list'[Usual 90-day sales])
+		formatString: """£""#,0"
+		lineageTag: 4cbbf4d4-ca06-5c88-8552-972061e52f52
+
+	measure 'Chance to stop' = AVERAGE('Call list'[Chance to stop])
+		formatString: "0%"
+		lineageTag: b0579774-b83e-5773-b2bf-ae907b0e711f
+
+	measure 'Silent for, days' = AVERAGE('Call list'[Silent days])
+		formatString: "#,0"
+		lineageTag: d3c6a3d2-797a-5136-9bed-3950e2092a20
+
+	measure 'Orders every, days' = AVERAGE('Call list'[Orders every days])
+		formatString: "#,0"
+		lineageTag: d57e3ee2-f9f6-55ea-95db-0d293eb0fa0b
+
+	measure 'Customers on the list' = COUNTROWS('Call list')
+		formatString: "#,0"
+		lineageTag: 1e6c93cd-00f1-5456-8a45-1be39ea965f7
+
+	column Sunday
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: c7eeac35-a0c1-5993-98fb-3c20fe1c697b
+		summarizeBy: none
+		sourceColumn: Sunday
+
+	column 'Call no'
+		dataType: int64
+		formatString: 0
+		lineageTag: b27d4a43-a836-5479-bc6b-6842924ea046
+		summarizeBy: none
+		sourceColumn: Call no
+
+	column Customer
+		dataType: string
+		lineageTag: f48477cb-a90a-58fa-a096-7c59645132a8
+		summarizeBy: none
+		sourceColumn: Customer
+
+	column Country
+		dataType: string
+		lineageTag: 15a6d400-4729-5aec-915d-b7c6dc9c552e
+		summarizeBy: none
+		sourceColumn: Country
+
+	column 'Orders every days'
+		dataType: double
+		lineageTag: 9c4301b5-adb8-516c-95c7-6c9ae6449036
+		summarizeBy: none
+		sourceColumn: Orders every days
+
+	column 'Silent days'
+		dataType: int64
+		formatString: 0
+		lineageTag: 782281f8-7d3e-514e-b2f4-9c697a9b2ab6
+		summarizeBy: none
+		sourceColumn: Silent days
+
+	column 'Usual 90-day sales'
+		dataType: double
+		lineageTag: 8cf3e0a0-4501-53fe-8046-f70f32dc47d3
+		summarizeBy: none
+		sourceColumn: Usual 90-day sales
+
+	column 'Chance to stop'
+		dataType: double
+		lineageTag: 1fa37a3c-0165-57c9-8e30-4cefc54897eb
+		summarizeBy: none
+		sourceColumn: Chance to stop
+
+	column 'Start with'
+		dataType: string
+		lineageTag: 1e797ab5-aea9-5d93-8c8c-4c6d92daf31c
+		summarizeBy: none
+		sourceColumn: Start with
+
+	column Stopped
+		dataType: int64
+		formatString: 0
+		lineageTag: 734307b4-0c21-5137-b703-5e86e080e504
+		summarizeBy: none
+		sourceColumn: Stopped
+
+	column 'Next 90 days'
+		dataType: string
+		lineageTag: bce01b59-5617-5abb-a73d-205b19b10455
+		summarizeBy: none
+		sourceColumn: Next 90 days
+
+	partition 'Call list' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Web.Contents(DataFolder, [RelativePath = "call_list.parquet"]))
+				in
+				    Source

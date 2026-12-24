@@ -1,0 +1,83 @@
+table 'Email test'
+	lineageTag: bb0a4a48-d5df-5c41-80f1-30ff4ea5219e
+
+	/// Extra sales in two weeks from 1,000 shoppers who got the men's email, against 1,000 who got none. Send it if this is higher than the cost of 1,000 emails.
+	measure 'The men''s email, per 1,000 shoppers' = 1000 * (DIVIDE(CALCULATE(SUMX('Email test', 'Email test'[Spend] * 'Email test'[Customers]), 'Email test'[Email] = "Men's email"), CALCULATE(SUM('Email test'[Customers]), 'Email test'[Email] = "Men's email")) - DIVIDE(CALCULATE(SUMX('Email test', 'Email test'[Spend] * 'Email test'[Customers]), 'Email test'[Email] = "No email"), CALCULATE(SUM('Email test'[Customers]), 'Email test'[Email] = "No email")))
+		formatString: """$""#,0"
+		lineageTag: d4e0b55a-ea54-521c-b38a-13a3089941a5
+
+	/// Extra sales in two weeks from 1,000 shoppers who got the women's email, against 1,000 who got none. Send the other one while this is lower.
+	measure 'The women''s email, per 1,000 shoppers' = 1000 * (DIVIDE(CALCULATE(SUMX('Email test', 'Email test'[Spend] * 'Email test'[Customers]), 'Email test'[Email] = "Women's email"), CALCULATE(SUM('Email test'[Customers]), 'Email test'[Email] = "Women's email")) - DIVIDE(CALCULATE(SUMX('Email test', 'Email test'[Spend] * 'Email test'[Customers]), 'Email test'[Email] = "No email"), CALCULATE(SUM('Email test'[Customers]), 'Email test'[Email] = "No email")))
+		formatString: """$""#,0"
+		lineageTag: c7f3cb6a-e47a-5d6b-bd69-f07b65847e96
+
+	/// Customers who bought in the year before and were put in one of three groups by chance. Tells how small an effect the test could still see.
+	measure 'Shoppers in the test' = SUM('Email test'[Customers])
+		formatString: "#,0"
+		lineageTag: ab1932b1-e8a2-5bad-86bc-27c848a61c45
+
+	measure Shoppers = SUM('Email test'[Customers])
+		formatString: "#,0"
+		lineageTag: 7ec20286-0581-5f75-84b3-3681c750b937
+
+	/// Sales in the two weeks after the email.
+	measure 'Sales per 1,000 shoppers' = 1000 * DIVIDE(SUMX('Email test', 'Email test'[Spend] * 'Email test'[Customers]), [Shoppers])
+		formatString: """$""#,0"
+		lineageTag: bd56435e-f63e-5d7b-b94a-23b1faa13866
+
+	/// Share of shoppers who came to the site within two weeks.
+	measure Visited = DIVIDE(SUMX('Email test', 'Email test'[Visited] * 'Email test'[Customers]), [Shoppers])
+		formatString: "0.0%"
+		lineageTag: 3feb2748-7e51-56e9-b7e1-fd4147f7ecf4
+
+	/// Share of shoppers who bought within two weeks.
+	measure Bought = DIVIDE(SUMX('Email test', 'Email test'[Bought] * 'Email test'[Customers]), [Shoppers])
+		formatString: "0.00%"
+		lineageTag: 2ab32fd1-4eff-5664-a2d5-f0742de7582f
+
+	column Email
+		dataType: string
+		lineageTag: ae344ac8-72eb-50de-bbe4-742edd72b584
+		summarizeBy: none
+		sourceColumn: Email
+
+	column 'Bought before'
+		dataType: string
+		lineageTag: 42d0f941-762d-5abb-8846-18ea0bf1d30e
+		summarizeBy: none
+		sourceColumn: Bought before
+
+	column Visited
+		dataType: int64
+		formatString: 0
+		lineageTag: d259d612-453f-5e01-9fd2-220a14479609
+		summarizeBy: none
+		sourceColumn: Visited
+
+	column Bought
+		dataType: int64
+		formatString: 0
+		lineageTag: 6fc5f472-8133-5aef-9910-10ffff7de75b
+		summarizeBy: none
+		sourceColumn: Bought
+
+	column Spend
+		dataType: double
+		lineageTag: 23b6cde3-9d4d-5d76-8d56-9ee029c3df1c
+		summarizeBy: none
+		sourceColumn: Spend
+
+	column Customers
+		dataType: int64
+		formatString: 0
+		lineageTag: 07d9af9d-0c01-5bbb-a872-31e2fd18d144
+		summarizeBy: none
+		sourceColumn: Customers
+
+	partition 'Email test' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Web.Contents(DataFolder, [RelativePath = "email_test.parquet"]))
+				in
+				    Source

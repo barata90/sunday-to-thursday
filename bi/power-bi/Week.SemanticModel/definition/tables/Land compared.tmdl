@@ -1,0 +1,68 @@
+table 'Land compared'
+	lineageTag: f67de570-83e6-5325-81c0-7fc216da370c
+
+	/// Change in the price of empty land since 2024 when every plot is compared with the usual price of its own district. The market is up by a moderate amount. Plan with this, not with the plain average.
+	measure 'Land price on 2024' = POWER(2.718281828459045, CALCULATE(MEDIAN('Land compared'[Above usual]), Calendar[Year] = 2026) - CALCULATE(MEDIAN('Land compared'[Above usual]), Calendar[Year] = 2024)) - 1
+		formatString: "0.0%"
+		lineageTag: 276d7c5e-ebf3-56c5-acb4-9b3e5b3c8375
+
+	/// The same comparison with the year before. Shows whether the rise goes on.
+	measure 'Land price on 2025' = POWER(2.718281828459045, CALCULATE(MEDIAN('Land compared'[Above usual]), Calendar[Year] = 2026) - CALCULATE(MEDIAN('Land compared'[Above usual]), Calendar[Year] = 2025)) - 1
+		formatString: "0.0%"
+		lineageTag: eb0fd7f8-1d24-5e76-854b-5038bbb4c048
+
+	/// Like for like price of land. Every plot is compared with the usual price of its own district. 2024 is 100.
+	measure 'Land index' = VAR now = MEDIAN('Land compared'[Above usual]) VAR base = CALCULATE(MEDIAN('Land compared'[Above usual]), ALL(Calendar), Calendar[Year] = 2024) RETURN 100 * POWER(2.718281828459045, now - base)
+		formatString: "#,0.0"
+		lineageTag: a0cc043c-18ab-5086-bf8f-81e4a60e6b91
+
+	/// What a report shows when nobody asks which plots were sold.
+	measure 'Plain average' = VAR now = AVERAGE('Land compared'[QAR per m2]) VAR base = CALCULATE(AVERAGE('Land compared'[QAR per m2]), ALL(Calendar), Calendar[Year] = 2024) RETURN 100 * DIVIDE(now, base)
+		formatString: "#,0.0"
+		lineageTag: c6fe221c-2254-5af0-a08d-8421a012f0f6
+
+	/// Middle price per square metre of empty land in the last twelve months.
+	measure 'Middle price of land' = CALCULATE(MEDIAN('Land compared'[QAR per m2]), Calendar[Last twelve months] = TRUE())
+		formatString: """QAR ""#,0"
+		lineageTag: dce718d8-d0a6-51f1-bbaa-10a68c67bde4
+
+	column 'Registered on'
+		dataType: dateTime
+		isHidden
+		formatString: d mmm yyyy
+		lineageTag: 7f948e2f-b39b-5f0b-8db6-34ee66fdeaac
+		summarizeBy: none
+		sourceColumn: Registered on
+
+	column Municipality
+		dataType: string
+		lineageTag: 5e107344-b86e-5af6-952b-bc7173620d1e
+		summarizeBy: none
+		sourceColumn: Municipality
+
+	column District
+		dataType: string
+		lineageTag: d414aade-5026-52cb-a9ff-672b6094972e
+		summarizeBy: none
+		sourceColumn: District
+
+	column 'QAR per m2'
+		dataType: double
+		lineageTag: 1214adac-5784-5130-a7e5-73707bb99fc4
+		summarizeBy: none
+		sourceColumn: QAR per m2
+
+	column 'Above usual'
+		dataType: double
+		isHidden
+		lineageTag: 3a653817-b3b8-5b91-8f5b-3d22e9c6f4a8
+		summarizeBy: none
+		sourceColumn: Above usual
+
+	partition 'Land compared' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Web.Contents(DataFolder, [RelativePath = "land_compared.parquet"]))
+				in
+				    Source

@@ -1,0 +1,200 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "2cf7ba2e7a7fbbab3a73",
+  "position": {
+    "x": 12,
+    "y": 536,
+    "z": 6000,
+    "width": 1404,
+    "height": 420,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Email test"
+                    }
+                  },
+                  "Property": "Bought before"
+                }
+              },
+              "queryRef": "Email test.Bought before",
+              "nativeQueryRef": "Bought before",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Email test"
+                    }
+                  },
+                  "Property": "Email"
+                }
+              },
+              "queryRef": "Email test.Email",
+              "nativeQueryRef": "Email"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Email test"
+                    }
+                  },
+                  "Property": "Shoppers"
+                }
+              },
+              "queryRef": "Email test.Shoppers",
+              "nativeQueryRef": "Shoppers"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Email test"
+                    }
+                  },
+                  "Property": "Visited"
+                }
+              },
+              "queryRef": "Email test.Visited",
+              "nativeQueryRef": "Visited"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Email test"
+                    }
+                  },
+                  "Property": "Bought"
+                }
+              },
+              "queryRef": "Email test.Bought",
+              "nativeQueryRef": "Bought"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Email test"
+                    }
+                  },
+                  "Property": "Sales per 1,000 shoppers"
+                }
+              },
+              "queryRef": "Email test.Sales per 1,000 shoppers",
+              "nativeQueryRef": "Sales per 1,000 shoppers"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {},
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'All of it in numbers'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#000000'"
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'All of it in numbers'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

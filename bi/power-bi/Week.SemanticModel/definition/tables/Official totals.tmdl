@@ -1,0 +1,67 @@
+table 'Official totals'
+	lineageTag: bbc6d41f-be5a-5f4a-a546-a03d2145f55d
+
+	/// As published.
+	measure 'Official total' = SUM('Official totals'[Official QAR])
+		formatString: """QAR ""#,0"
+		lineageTag: da350b4a-1202-52dc-8474-43785a4a1a82
+
+	/// The same days, added up from the open file.
+	measure 'Paid, from the file' = SUM('Official totals'[Paid QAR])
+		formatString: """QAR ""#,0"
+		lineageTag: bee26ce9-fee6-5149-9100-8278db1ca2fb
+
+	/// The same days, added up from the open file.
+	measure 'Whole value, from the file' = SUM('Official totals'[Whole value QAR])
+		formatString: """QAR ""#,0"
+		lineageTag: e089d4b3-816d-52c9-b4f9-9445dbc01966
+
+	column Release
+		dataType: string
+		lineageTag: d7d66bc3-cc52-56f5-bb21-25de3ea779f1
+		summarizeBy: none
+		sourceColumn: Release
+
+	column Period
+		dataType: string
+		lineageTag: b573091a-e04b-5705-9237-e63600b8b297
+		summarizeBy: none
+		sourceColumn: Period
+		sortByColumn: 'First day'
+
+	column 'First day'
+		dataType: dateTime
+		isHidden
+		formatString: d mmm yyyy
+		lineageTag: 2c4cad45-21af-5ac0-9f12-24f12888fc09
+		summarizeBy: none
+		sourceColumn: First day
+
+	column 'Official QAR'
+		dataType: int64
+		formatString: 0
+		lineageTag: 81a3d53d-17c5-5051-a199-5a4198ef6ac8
+		summarizeBy: none
+		sourceColumn: Official QAR
+
+	column 'Paid QAR'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8335aeb6-05db-5daf-91bb-ac4ced2290e0
+		summarizeBy: none
+		sourceColumn: Paid QAR
+
+	column 'Whole value QAR'
+		dataType: int64
+		formatString: 0
+		lineageTag: 82a59fec-8db0-55d3-bc41-0150d73756d1
+		summarizeBy: none
+		sourceColumn: Whole value QAR
+
+	partition 'Official totals' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Web.Contents(DataFolder, [RelativePath = "official_totals.parquet"]))
+				in
+				    Source

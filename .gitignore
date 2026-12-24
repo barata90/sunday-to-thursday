@@ -16,3 +16,5 @@ spark-warehouse/
 metastore_db/
 derby.log
 *.egg-info/
+bin/
+obj/

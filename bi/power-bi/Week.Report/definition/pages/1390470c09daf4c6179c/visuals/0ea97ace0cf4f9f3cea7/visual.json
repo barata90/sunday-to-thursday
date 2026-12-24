@@ -1,0 +1,252 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "0ea97ace0cf4f9f3cea7",
+  "position": {
+    "x": 12,
+    "y": 632,
+    "z": 6000,
+    "width": 1404,
+    "height": 660,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Call list"
+                    }
+                  },
+                  "Property": "Call no"
+                }
+              },
+              "queryRef": "Call list.Call no",
+              "nativeQueryRef": "Call no",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Call list"
+                    }
+                  },
+                  "Property": "Customer"
+                }
+              },
+              "queryRef": "Call list.Customer",
+              "nativeQueryRef": "Customer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Call list"
+                    }
+                  },
+                  "Property": "Country"
+                }
+              },
+              "queryRef": "Call list.Country",
+              "nativeQueryRef": "Country"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Call list"
+                    }
+                  },
+                  "Property": "Start with"
+                }
+              },
+              "queryRef": "Call list.Start with",
+              "nativeQueryRef": "Start with"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Call list"
+                    }
+                  },
+                  "Property": "Next 90 days"
+                }
+              },
+              "queryRef": "Call list.Next 90 days",
+              "nativeQueryRef": "Next 90 days"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Call list"
+                    }
+                  },
+                  "Property": "Orders every, days"
+                }
+              },
+              "queryRef": "Call list.Orders every, days",
+              "nativeQueryRef": "Orders every, days"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Call list"
+                    }
+                  },
+                  "Property": "Silent for, days"
+                }
+              },
+              "queryRef": "Call list.Silent for, days",
+              "nativeQueryRef": "Silent for, days"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Call list"
+                    }
+                  },
+                  "Property": "Usual 90-day sales"
+                }
+              },
+              "queryRef": "Call list.Usual 90-day sales",
+              "nativeQueryRef": "Usual 90-day sales"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Call list"
+                    }
+                  },
+                  "Property": "Chance to stop"
+                }
+              },
+              "queryRef": "Call list.Chance to stop",
+              "nativeQueryRef": "Chance to stop"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'The list for that Sunday'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#000000'"
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'The list for that Sunday'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

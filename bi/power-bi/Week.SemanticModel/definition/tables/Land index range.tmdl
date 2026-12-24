@@ -1,0 +1,40 @@
+table 'Land index range'
+	lineageTag: bd1f54ee-82a5-59a9-8962-913ea1616dd2
+
+	/// Bootstrap range, only for the whole country.
+	measure Lowest = IF(COUNTROWS('Land compared') = CALCULATE(COUNTROWS('Land compared'), ALL('Land compared'[Municipality]), ALL('Land compared'[District]), ALL(Municipality)), SUM('Land index range'[Lowest]), BLANK())
+		formatString: "#,0.0"
+		lineageTag: 11597e96-81ea-5634-bb3e-8825338f8626
+
+	/// Bootstrap range, only for the whole country.
+	measure Highest = IF(COUNTROWS('Land compared') = CALCULATE(COUNTROWS('Land compared'), ALL('Land compared'[Municipality]), ALL('Land compared'[District]), ALL(Municipality)), SUM('Land index range'[Highest]), BLANK())
+		formatString: "#,0.0"
+		lineageTag: 58987aa0-8e72-518b-9899-0546d156a3d4
+
+	column 'Quarter start'
+		dataType: dateTime
+		isHidden
+		formatString: d mmm yyyy
+		lineageTag: 86f61682-6c26-500d-8795-698fb9cebbdb
+		summarizeBy: none
+		sourceColumn: Quarter start
+
+	column Lowest
+		dataType: double
+		lineageTag: 00f55fa2-b1b0-57ed-b1ab-e381731aff48
+		summarizeBy: none
+		sourceColumn: Lowest
+
+	column Highest
+		dataType: double
+		lineageTag: 9861db93-1d35-5ae2-809e-45882644fded
+		summarizeBy: none
+		sourceColumn: Highest
+
+	partition 'Land index range' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Web.Contents(DataFolder, [RelativePath = "land_index_range.parquet"]))
+				in
+				    Source
