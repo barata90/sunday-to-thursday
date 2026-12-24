@@ -49,7 +49,7 @@ I want this to be clear, so that nobody is surprised in an interview.
 | Part | Where it has run |
 | --- | --- |
 | The analysis, the site, the live report, the notebooks, the workbook | For real, on real data |
-| The weekly update | On GitHub Actions. It fetches the new data on Saturday, runs the checks and opens a pull request for a person to read |
+| The weekly update | On GitHub Actions. It fetches the new data on Saturday, runs the checks, and asks a person with a pull request or an issue |
 | Snowflake | On an emulator, through the official connector. Not on a paid account |
 | AWS | The template was checked and the state machine ran in an emulator with the real functions. Not deployed |
 | BigQuery | On an emulator |

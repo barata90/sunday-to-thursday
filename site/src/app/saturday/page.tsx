@@ -11,7 +11,7 @@ export const metadata = about('saturday', 'A pipeline that repeats the whole wee
 
 const WHERE: Array<[part: string, where: string, open: string]> = [
   ['The five answers, this site and the live report', 'For real, on real data', 'Nothing'],
-  ['The Saturday update on GitHub', 'On GitHub’s own machines. It ends with a pull request, so a person still decides', 'Nothing'],
+  ['The Saturday update on GitHub', 'On GitHub’s own machines. It ends with a pull request or an issue, so a person still decides', 'Nothing'],
   ['Snowflake: models, 92 queries, call list', 'On an emulator, through the official connector', 'A run on a paid or trial account. The guide for it takes a quarter of an hour'],
   ['AWS: the state machine and its four functions', 'In an emulator, from the same template, with the real functions and the real files', 'A deployment. One command, about a dollar a month by my estimate'],
   ['PostgreSQL and Spark', 'On the real open-source engines', 'Redshift and Databricks themselves, which build on them'],
