@@ -20,6 +20,7 @@ from .paths import SQL
 
 DATABASE = "WEEK"
 SCHEMAS = ("RAW", "CLEAN", "MART")
+FROM_S3 = ("property_deals.csv.gz", "licences.csv.gz")
 
 
 class Warehouse:
@@ -52,10 +53,16 @@ class Warehouse:
         return self.run(query).fetchone()[0]
 
     def copy_in(self, table: str, file: Path, options: str = "") -> int:
-        """PUT a file on the stage and COPY it into a table that already exists. Returns the number of rows."""
-        self.run(f"PUT 'file://{file.as_posix()}' @RAW.LANDING AUTO_COMPRESS = FALSE OVERWRITE = TRUE")
+        """PUT a file on the stage and COPY it into a table that already exists. Returns the number of rows.
+
+        On AWS the weekly files are already in S3. Then WEEK_S3_STAGE names the external stage and Snowflake reads them from there.
+        """
+        landing = os.environ.get("WEEK_S3_STAGE") if file.name in FROM_S3 else None
+        if not landing:
+            landing = "@RAW.LANDING"
+            self.run(f"PUT 'file://{file.as_posix()}' {landing} AUTO_COMPRESS = FALSE OVERWRITE = TRUE")
         self.run(
-            f"COPY INTO {table} FROM @RAW.LANDING/{file.name} FILE_FORMAT = (TYPE = CSV SKIP_HEADER = 1 "
+            f"COPY INTO {table} FROM {landing}/{file.name} FILE_FORMAT = (TYPE = CSV SKIP_HEADER = 1 "
             f"FIELD_OPTIONALLY_ENCLOSED_BY = '\"' NULL_IF = ('') {options}) FORCE = TRUE"
         )
         return self.value(f"SELECT COUNT(*) FROM {table}")

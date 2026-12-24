@@ -24,7 +24,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.12", "nbclient>=0.10", "nbformat>=5.10", "ipykernel>=6", "matplotlib>=3.10", "cfn-lint>=1.40", "lkml>=1.3"]
-aws = ["aws-cdk-lib>=2.200", "constructs>=10", "boto3>=1.40", "moto[s3,sns,events,stepfunctions,secretsmanager,awslambda]>=5.1"]
+aws = ["aws-cdk-lib>=2.200", "constructs>=10", "boto3>=1.40", "moto[s3,sns,stepfunctions,secretsmanager,awslambda,server]>=5.1"]
 snowpark = ["snowflake-snowpark-python>=1.40"]
 
 [build-system]
@@ -44,4 +44,6 @@ ignore = ["E501"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = [".", "aws"]
+markers = ["slow: builds the whole week, about a minute"]
 filterwarnings = ["ignore::DeprecationWarning"]

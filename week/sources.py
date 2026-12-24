@@ -7,6 +7,7 @@ publishers when they are needed.
 import gzip
 import hashlib
 import json
+import os
 import time
 import urllib.request
 import zipfile
@@ -16,7 +17,8 @@ from pathlib import Path
 
 from .paths import RAW, SNAPSHOT
 
-PORTAL = "https://www.data.gov.qa/api/explore/v2.1/catalog/datasets"
+PORTAL = os.environ.get("WEEK_PORTAL", "https://www.data.gov.qa/api/explore/v2.1/catalog/datasets")
+PATIENCE = float(os.environ.get("WEEK_PATIENCE", 3))  # seconds between two tries
 CSV = "exports/csv?delimiter=%2C&timezone=Asia%2FQatar"
 
 
@@ -52,7 +54,7 @@ def download(url: str, tries: int = 4) -> bytes:
         except OSError:
             if attempt == tries:
                 raise
-            time.sleep(3 * attempt)
+            time.sleep(PATIENCE * attempt)
     raise AssertionError("unreachable")
 
 

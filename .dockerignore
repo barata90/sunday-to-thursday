@@ -1,0 +1,8 @@
+*
+!pyproject.toml
+!week
+!sql
+!data/snapshot
+!data/official_totals.csv
+!aws/functions
+**/__pycache__
