@@ -23,7 +23,8 @@ python -m nusabi.report   # the report
   written as such on the axis.
 * **Key figures** with a comparison in words, and a palette named Doha that passes the usual checks for colour blindness.
 * **A layout for phones.** One column, and fewer numbers inside dense charts.
-* **Patience with a bad connection.** A report page asks for 14 files instead of 32, a file that fails is asked for again three
-  times, and the button "Try again" now fetches it anew. Before, React remembered the first failure and the button did nothing.
+* **Patience with a bad connection.** A report page asks for 10 files instead of 31, and each one is asked for again when it
+  fails. Browsers differ here: Chrome 153 never asks again for a script that failed once, Chrome 159 does. So the app downloads
+  a script first and imports it only when it has arrived. A test refuses every file once, in both versions.
 
-The 894 unit tests and 57 browser tests of NusaBI pass with these additions.
+The 897 unit tests and 57 browser tests of NusaBI pass with these additions.

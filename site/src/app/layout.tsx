@@ -3,6 +3,7 @@ import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
 import { Proofs } from '@/components/proof';
 import { Tips } from '@/components/tips';
+import { reloadOnce } from '@/lib/reload-once';
 import './globals.css';
 
 // One family drawn for both scripts, so Arabic and English on the same leaf look like one hand.
@@ -26,6 +27,9 @@ export const viewport: Viewport = { themeColor: '#8a1538' };
 export default function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${readex.variable} ${readexArabic.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: reloadOnce }} />
+      </head>
       <body>
         <a className="skip" href="#main">
           Skip to the content

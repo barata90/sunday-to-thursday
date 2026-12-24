@@ -68,22 +68,25 @@ test('the live report shows the published key figures', async ({ page }) => {
   }
 });
 
-test('a file that fails to load once does not leave a hole in the page', async ({ page }) => {
-  const refused = new Map<string, number>();
-  const refuseOnce = async (route: Route) => {
+test('files that fail to load once do not leave a hole in the page', async ({ page }) => {
+  // Every script, style sheet and data file is refused the first time.
+  const asked = new Map<string, number>();
+  await page.route(/\.(js|css|json|wasm|arrow)(\.gz)?$/, async (route) => {
     const { pathname } = new URL(route.request().url());
-    refused.set(pathname, (refused.get(pathname) ?? 0) + 1);
-    await (refused.get(pathname) === 1 ? route.fulfill({ status: 403, body: 'refused' }) : route.fallback());
-  };
-  await page.route(/grafik-.*\.js|week\.nusabi\.json|publish\.json|duckdb-|\/data\/(calls|clean)/, refuseOnce);
+    asked.set(pathname, (asked.get(pathname) ?? 0) + 1);
+    await (asked.get(pathname) === 1 ? route.fulfill({ status: 403, body: 'refused' }) : route.fallback());
+  });
   await page.goto('/report');
   await expect(page.locator('canvas').first()).toBeVisible({ timeout: 60_000 });
   await expect(page.getByTestId('visual-boundary')).toHaveCount(0);
   await page.goto('/sunday');
-  await page.locator('button.n').first().click();
+  await expect(async () => {
+    await page.locator('button.n').first().click();
+    await expect(page.getByRole('dialog')).toBeVisible({ timeout: 1000 });
+  }).toPass();
   await page.getByRole('dialog').getByRole('button', { name: 'Run it in my browser' }).click();
   await expect(page.getByRole('dialog')).toContainText('Your browser worked out the same number', { timeout: 60_000 });
-  expect(refused.size).toBeGreaterThanOrEqual(6);
+  expect([...asked.values()].filter((times) => times > 1).length).toBeGreaterThan(15);
 });
 
 test('the pipeline refuses a broken file and says why', async ({ page }) => {
