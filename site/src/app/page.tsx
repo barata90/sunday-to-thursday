@@ -138,8 +138,8 @@ export default function Home() {
           <div className="stack">
             <h2>And on Saturday</h2>
             <p>
-              In the evening a pipeline on AWS and Snowflake fetches the new property deals, refuses files that look wrong, works everything out again, and compares every published number with its query. If one no longer matches, nothing is published
-              and somebody gets a message.
+              The repository holds the pipeline that repeats all of this without me: fetch the new property deals, refuse a file that looks wrong, work everything out again, and stop if one published number no longer matches its query. It is written for AWS
+              and Snowflake and was tested on emulators of both, not on paid accounts. A smaller version runs on GitHub every Saturday.
             </p>
             <p>
               <Link href="/saturday">How it runs, and what has been tested where</Link>

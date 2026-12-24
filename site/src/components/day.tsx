@@ -91,7 +91,7 @@ export interface BriefRows {
   outside: string;
 }
 
-/** What I would write down with a team before I open the data. */
+/** An example of what I would agree on with a team before opening the data. */
 export function Brief({ rows, link }: { rows: BriefRows; link: string }) {
   return (
     <div className="stack">
@@ -107,7 +107,7 @@ export function Brief({ rows, link }: { rows: BriefRows; link: string }) {
         <dd>{rows.outside}</dd>
       </dl>
       <p className="small soft">
-        The team is imagined, the data is real. <a href={file(link)}>The full brief</a> has the definitions.
+        An example of what I would agree on with a team first. Here the team is imagined, and I wrote the brief together with the analysis. <a href={file(link)}>The full brief</a> has the definitions.
       </p>
     </div>
   );

@@ -190,7 +190,7 @@ export default function Page() {
         <div className="stack">
           <h2>Two districts that deserve a phone call</h2>
           <p>
-            Every month I compare <N id="districts_watched" /> districts with the rest of the country. Land rose by {dec(thursday.national_change)}% over the last twelve months. Two districts moved differently, even after allowing for the fact that nineteen
+            The watch list compares <N id="districts_watched" /> districts with the rest of the country. Land rose by {dec(thursday.national_change)}% over the last twelve months. Two districts moved differently, even after allowing for the fact that nineteen
             were tested at once.
           </p>
           <p>
