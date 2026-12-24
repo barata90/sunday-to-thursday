@@ -112,7 +112,7 @@ def challenger(c: Comparables, settings: dict[str, Settings]) -> pd.DataFrame:
     p = c.prices[c.prices["registered_on"] >= "2022-01-01"].copy()
     p["base"] = [c.estimate(i, settings[c.kind[i]]) for i in p.index]
     p["log_price"], p["log_area"], p["day"] = c.price[p.index], c.area[p.index], c.day[p.index]
-    p = p.dropna(subset=["base"])
+    p = p.dropna(subset=["base"]).round({"base": 8, "log_price": 8, "log_area": 8})  # so that every processor grows the same trees
     names = ["base", "log_area", "day", "district", "municipality", "kind", "label"]
     for name in names[3:]:
         p[name] = p[name].astype("category")

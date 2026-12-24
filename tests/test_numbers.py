@@ -3,6 +3,9 @@
 import gzip
 import io
 import json
+import os
+import subprocess
+import sys
 from datetime import date
 
 import duckdb
@@ -10,7 +13,7 @@ import pyarrow as pa
 import pytest
 
 from week.claims import differences
-from week.paths import SITE_DATA, SITE_PUBLIC
+from week.paths import ROOT, SITE_DATA, SITE_PUBLIC
 
 CLAIMS = json.loads((SITE_DATA / "claims.json").read_text())
 
@@ -73,3 +76,13 @@ def test_the_open_file_agrees_with_the_ministry_to_the_riyal(warehouse):
     whole = months[months["file_deals"] == months["official_deals"]]
     assert len(whole) >= 2
     assert (whole["paid_qar"].round() == whole["official_qar"]).all()
+
+
+@pytest.mark.slow
+def test_another_processor_gives_the_same_numbers():
+    """Processors disagree about the last digit of a logarithm. Once that was enough to move a published number by a pound."""
+    code = "import sys; from week.claims import check; sys.exit(check('local'))"
+    other = {"NPY_DISABLE_CPU_FEATURES": "X86_V4 AVX512_SPR AVX512_ICL AVX512_CLX AVX512_SKX AVX512F AVX512CD", "OPENBLAS_CORETYPE": "Haswell"}
+    done = subprocess.run([sys.executable, "-W", "ignore", "-c", code], env=os.environ | other, capture_output=True, text=True, cwd=ROOT)
+    assert done.returncode == 0, done.stdout + done.stderr[-1500:]
+    assert f"All {len(CLAIMS)} published numbers match." in done.stdout

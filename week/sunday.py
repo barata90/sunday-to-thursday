@@ -39,6 +39,9 @@ def prepare(frame: pd.DataFrame, daily_sales: pd.Series) -> pd.DataFrame:
     # How busy the whole company was in the 90 days after each Sunday, and in the same 90 days a year before
     f["busy_then"] = f["sunday"].map({s: next_90(daily_sales, s) for s in f["sunday"].unique()})
     f["busy_last_year"] = f["sunday"].map({s: next_90(daily_sales, s - YEAR) for s in f["sunday"].unique()})
+    # Two processors can disagree about the sixteenth digit of a logarithm. Boosted trees turn that into other trees.
+    exact = [*INPUTS[:-1], "busy_then", "busy_last_year"]
+    f[exact] = f[exact].round(8)
     return f
 
 
