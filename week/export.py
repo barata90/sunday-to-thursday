@@ -10,6 +10,7 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from . import faults
 from .claims import publish
 from .paths import PARQUET, SITE_DATA, SITE_PUBLIC, SNAPSHOT
 from .warehouse import Warehouse
@@ -61,6 +62,14 @@ def tidy(frame: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+def steady(values: pd.Series) -> pd.Series:
+    """Ten significant digits. The ones after that depend on the order in which a computer adds up, and would change every week."""
+    x = values.to_numpy(float)
+    size = np.floor(np.log10(np.abs(np.where((x == 0) | ~np.isfinite(x), 1, x))))
+    scale = 10.0 ** (9 - size)
+    return pd.Series(np.where(np.isfinite(x), np.round(x * scale) / scale, x), index=values.index)
+
+
 def write_tables(warehouse: Warehouse) -> dict[str, dict]:
     """Each table twice: as Parquet for other warehouses and reports, and as gzipped Arrow for the browser.
 
@@ -72,6 +81,8 @@ def write_tables(warehouse: Warehouse) -> dict[str, dict]:
     for table in TABLES:
         name = table.lower()
         frame = tidy(warehouse.frame(f"SELECT * FROM {table}"))
+        for column in frame.select_dtypes("float"):
+            frame[column] = steady(frame[column])
         frame = frame.sort_values(list(frame.columns), ignore_index=True)  # the same rows always make the same file
         arrow = pa.Table.from_pandas(frame, preserve_index=False).replace_schema_metadata(None)
         pq.write_table(arrow, PARQUET / f"{name}.parquet", compression="zstd")
@@ -185,5 +196,6 @@ def export(warehouse: Warehouse, results: dict) -> None:
         write_json(SITE_DATA / f"{name}.json", rounded(content))
     write_json(SITE_DATA / "map.json", outlines())
     write_json(SITE_DATA / "tables.json", {"tables": tables, "ledger": results["ledger"], "rows": results["rows"]})
+    faults.write()
     size = sum(t["bytes"] for t in tables.values())
     print(f"published {len(published)} numbers and {len(tables)} tables ({size / 1e6:.1f} MB)")

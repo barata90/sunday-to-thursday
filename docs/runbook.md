@@ -1,6 +1,11 @@
 # Runbook for Saturday evening
 
-For the person who gets the message. It describes the pipeline in [`aws/`](../aws) as it is written and tested. It has not run on a paid AWS account yet.
+For the person who gets the message. The same steps exist twice:
+
+* **On GitHub**, where they run every Saturday ([`saturday.yml`](../.github/workflows/saturday.yml)). A good week ends with a pull request that lists every changed number, and a refused file ends with an issue. Nothing goes live until a person merges.
+* **On AWS** with Snowflake, as code in [`aws/`](../aws). It was tested in an emulator and has not run on a paid account yet. The rest of this page describes this version, and the table of messages is the same for both.
+
+A new repository does not let actions open pull requests. Allow it once under Settings, Actions, General, "Allow GitHub Actions to create and approve pull requests". Until then the job opens an issue that names the branch. GitHub also switches a schedule off when a public repository had no change for sixty days.
 
 ## A normal run
 

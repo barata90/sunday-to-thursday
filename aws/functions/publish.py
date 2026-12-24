@@ -4,23 +4,15 @@ import os
 
 import boto3
 
+from week.claims import changes
+
 from .common import bucket, get_json, put_json, s3
 
 
-def changes(old: dict, new: dict) -> list[str]:
-    """Only numbers whose published form changed. Nobody wants to read that the tenth decimal moved."""
-    lines = []
-    for name, claim in new.items():
-        before = old.get(name, {}).get("display")
-        if before != claim["display"]:
-            lines.append(f"{name}: {before or 'new'} is now {claim['display']}")
-    return lines
-
-
-def message(event: dict, moved: list[str]) -> str:
+def message(event: dict, moved: list[tuple[str, str, str]]) -> str:
     parts = [f"The week was worked out again on {event['run']}. {len(moved)} published numbers changed." if moved else "Nothing that we publish has changed."]
     if moved:
-        parts.append("\n".join(moved[:40]))
+        parts.append("\n".join(f"{label}: {before} is now {now}" for label, before, now in moved[:40]))
     if event["findings"]:
         parts.append("Please look at this:\n" + "\n".join(f["message"] for f in event["findings"]))
     return "\n\n".join(parts)

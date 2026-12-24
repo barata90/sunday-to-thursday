@@ -1,6 +1,6 @@
 # Notebooks
 
-One for each working day. Each starts with the question, looks at the raw data, tests the answer, and ends by comparing its numbers with the ones on the site.
+One for each working day. Each starts with the question, looks at the data, tests the answer, and ends by comparing its numbers with the ones on the site.
 
 | Notebook | Methods you can see in it |
 | --- | --- |

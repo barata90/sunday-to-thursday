@@ -6,7 +6,7 @@ The models are in [`sql/`](../sql), the Python that writes the rest is in [`week
 
 ## clean.customer_days
 
-What each customer of the wholesaler ordered and returned per day. 37,991 rows.
+What each customer of the wholesaler ordered and returned per day.
 
 | Column | Type | Meaning |
 | --- | --- | --- |
@@ -18,13 +18,13 @@ What each customer of the wholesaler ordered and returned per day. 37,991 rows.
 
 ## clean.deals
 
-One row for every property in the register of the Ministry of Justice. 30,564 rows.
+One row for every property in the register of the Ministry of Justice.
 
 | Column | Type | Meaning |
 | --- | --- | --- |
 | `contract_id` | text | Transaction number, encrypted by the ministry |
 | `plot_id` | text | Parcel number, encrypted by the ministry |
-| `registered_on` | date | Day of registration. Empty in 1,043 rows |
+| `registered_on` | date | Day of registration. Empty in some rows |
 | `municipality` | text | One of eight municipalities |
 | `district` | text | District in English |
 | `district_ar` | text | District in Arabic |
@@ -36,11 +36,12 @@ One row for every property in the register of the Ministry of Justice. 30,564 ro
 | `paid_qar` | whole number | Value of the shares that were sold, as the register gives it. One empty row with all shares counts as the whole value |
 | `qar_per_m2` | number | Whole value divided by size |
 | `is_part_sale` | yes or no | Only a share was sold |
+| `was_swapped` | yes or no | The shares and the value of the share stood in each other's column, and were put back |
 | `listing_no` | whole number | 1 for the first time the same plot appears at the same value, 2 and more when it is listed again |
 
 ## clean.email_cells
 
-The email test, counted in groups of shoppers who are alike. 464 rows.
+The email test, counted in groups of shoppers who are alike.
 
 | Column | Type | Meaning |
 | --- | --- | --- |
@@ -53,7 +54,7 @@ The email test, counted in groups of shoppers who are alike. 464 rows.
 
 ## clean.licence_days
 
-First driving licences per day, Ministry of Interior. 5,260 rows.
+First driving licences per day, Ministry of Interior.
 
 | Column | Type | Meaning |
 | --- | --- | --- |
@@ -68,7 +69,7 @@ First driving licences per day, Ministry of Interior. 5,260 rows.
 
 ## clean.prices
 
-The sales that can be compared: one row per contract and price level, so 49 plots sold together at one price are one price. 26,088 rows.
+The sales that can be compared: one row per contract and price level, so 49 plots sold together at one price are one price.
 
 | Column | Type | Meaning |
 | --- | --- | --- |
@@ -86,7 +87,7 @@ The sales that can be compared: one row per contract and price level, so 49 plot
 
 ## clean.register_weeks
 
-One row per working week, with or without sales. 334 rows.
+One row per working week, with or without sales.
 
 | Column | Type | Meaning |
 | --- | --- | --- |
@@ -100,7 +101,7 @@ One row per working week, with or without sales. 334 rows.
 
 ## clean.row_ledger
 
-Where every row of the two large sources went. 11 rows.
+Where every row of the two large sources went.
 
 | Column | Type | Meaning |
 | --- | --- | --- |
@@ -110,7 +111,7 @@ Where every row of the two large sources went. 11 rows.
 
 ## mart.email_effects
 
-Difference between each email and no email. 24 rows.
+Difference between each email and no email.
 
 | Column | Type | Meaning |
 | --- | --- | --- |
@@ -126,7 +127,7 @@ Difference between each email and no email. 24 rows.
 
 ## mart.email_groups
 
-Totals of the three groups in the test. 3 rows.
+Totals of the three groups in the test.
 
 | Column | Type | Meaning |
 | --- | --- | --- |
@@ -141,7 +142,7 @@ Totals of the three groups in the test. 3 rows.
 
 ## mart.email_plans
 
-What each plan would earn. 4 rows.
+What each plan would earn.
 
 | Column | Type | Meaning |
 | --- | --- | --- |
@@ -150,7 +151,7 @@ What each plan would earn. 4 rows.
 
 ## mart.false_alarms
 
-The simulation of looking every day. 1 rows.
+The simulation of looking every day.
 
 | Column | Type | Meaning |
 | --- | --- | --- |
@@ -161,7 +162,7 @@ The simulation of looking every day. 1 rows.
 
 ## mart.land_compared
 
-Every sale of land next to the usual price of its district. 11,191 rows.
+Every sale of land next to the usual price of its district.
 
 | Column | Type | Meaning |
 | --- | --- | --- |
@@ -177,7 +178,7 @@ Every sale of land next to the usual price of its district. 11,191 rows.
 
 ## mart.land_index
 
-The land index with its range. 26 rows.
+The land index with its range.
 
 | Column | Type | Meaning |
 | --- | --- | --- |
@@ -191,7 +192,7 @@ The land index with its range. 26 rows.
 
 ## mart.land_quarters
 
-Land by quarter, worked out in SQL alone. 26 rows.
+Land by quarter, worked out in SQL alone.
 
 | Column | Type | Meaning |
 | --- | --- | --- |
@@ -203,7 +204,7 @@ Land by quarter, worked out in SQL alone. 26 rows.
 
 ## mart.market_months
 
-The market by month. 77 rows.
+The market by month.
 
 | Column | Type | Meaning |
 | --- | --- | --- |
@@ -220,7 +221,7 @@ The market by month. 77 rows.
 
 ## mart.municipalities
 
-The last twelve months by municipality. 8 rows.
+The last twelve months by municipality.
 
 | Column | Type | Meaning |
 | --- | --- | --- |
@@ -231,7 +232,7 @@ The last twelve months by municipality. 8 rows.
 
 ## mart.price_test
 
-Every sale of the test year with the range it was given. 3,827 rows.
+Every sale of the test year with the range it was given.
 
 | Column | Type | Meaning |
 | --- | --- | --- |
@@ -250,7 +251,7 @@ Every sale of the test year with the range it was given. 3,827 rows.
 
 ## mart.ramadan_contest
 
-Three plans for 12 past Ramadans. 36 rows.
+Three plans for 12 past Ramadans.
 
 | Column | Type | Meaning |
 | --- | --- | --- |
@@ -260,7 +261,7 @@ Three plans for 12 past Ramadans. 36 rows.
 
 ## mart.ramadan_days
 
-Every open day around 18 Ramadans. 1,262 rows.
+Every open day around 18 Ramadans.
 
 | Column | Type | Meaning |
 | --- | --- | --- |
@@ -273,7 +274,7 @@ Every open day around 18 Ramadans. 1,262 rows.
 
 ## mart.ramadan_weeks
 
-The shape of the season, on the dates of 2027. 15 rows.
+The shape of the season, on the dates of 2027.
 
 | Column | Type | Meaning |
 | --- | --- | --- |
@@ -288,7 +289,7 @@ The shape of the season, on the dates of 2027. 15 rows.
 
 ## mart.reconciliation
 
-Official totals next to the same days in the open file. 25 rows.
+Official totals next to the same days in the open file.
 
 | Column | Type | Meaning |
 | --- | --- | --- |
@@ -305,7 +306,7 @@ Official totals next to the same days in the open file. 25 rows.
 
 ## mart.sunday_backtest
 
-Seven ways to choose 50 customers, on 40 Sundays. 280 rows.
+Seven ways to choose 50 customers, on 40 Sundays.
 
 | Column | Type | Meaning |
 | --- | --- | --- |
@@ -319,7 +320,7 @@ Seven ways to choose 50 customers, on 40 Sundays. 280 rows.
 
 ## mart.sunday_calls
 
-The call list of each Sunday, and what happened afterwards. 2,000 rows.
+The call list of each Sunday, and what happened afterwards.
 
 | Column | Type | Meaning |
 | --- | --- | --- |
@@ -341,7 +342,7 @@ The call list of each Sunday, and what happened afterwards. 2,000 rows.
 
 ## mart.sunday_segments
 
-Four groups of customers on an average Sunday. 4 rows.
+Four groups of customers on an average Sunday.
 
 | Column | Type | Meaning |
 | --- | --- | --- |
@@ -353,7 +354,7 @@ Four groups of customers on an average Sunday. 4 rows.
 
 ## mart.watch_list
 
-Districts with enough plots to compare two years. 19 rows.
+Districts with enough plots to compare two years.
 
 | Column | Type | Meaning |
 | --- | --- | --- |

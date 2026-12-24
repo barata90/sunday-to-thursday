@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "engine": "node scripts/engine.mjs",
     "predev": "npm run engine",
@@ -11,8 +13,10 @@
     "prebuild": "npm run engine",
     "build": "next build",
     "start": "next start",
+    "paper": "node scripts/paper.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "node --test --experimental-strip-types 'tests/*.test.ts'"
+    "test": "node --test --experimental-strip-types 'tests/*.test.ts'",
+    "live": "playwright test"
   },
   "dependencies": {
     "@duckdb/duckdb-wasm": "1.33.1-dev57.0",
@@ -26,6 +30,7 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.63.0",
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",

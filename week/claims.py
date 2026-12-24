@@ -11,7 +11,8 @@ from .paths import SITE_DATA, SQL
 from .warehouse import Warehouse, connect
 
 PUBLISHED = SITE_DATA / "claims.json"
-HEADER = re.compile(r"-- name: (\w+) \| (\w+)\n")
+HEADER = re.compile(r"-- name: (\w+) \| (\w+) \| ([^\n]+)\n")
+SECTION = re.compile(r"\n?-- == (.+?) ==\n")
 
 FORMATS = {
     "int": lambda v: f"{v:,.0f}",
@@ -34,6 +35,8 @@ FORMATS = {
 class Claim:
     name: str
     form: str
+    label: str
+    section: str
     sql: str
 
     @property
@@ -43,11 +46,12 @@ class Claim:
 
 
 def claims() -> list[Claim]:
-    text = (SQL / "claims.sql").read_text()
-    parts = HEADER.split(text)[1:]
+    parts = SECTION.split((SQL / "claims.sql").read_text())[1:]
     found = []
-    for name, form, body in zip(parts[::3], parts[1::3], parts[2::3], strict=True):
-        found.append(Claim(name, form, re.sub(r"\n-- ==.*", "", body).strip().rstrip(";")))
+    for section, body in zip(parts[::2], parts[1::2], strict=True):
+        pieces = HEADER.split(body)[1:]
+        for name, form, label, sql in zip(pieces[::4], pieces[1::4], pieces[2::4], pieces[3::4], strict=True):
+            found.append(Claim(name, form, label, section, sql.strip().rstrip(";")))
     if len({c.name for c in found}) != len(found):
         raise ValueError("Two claims share a name")
     return found
@@ -68,6 +72,8 @@ def publish(warehouse: Warehouse) -> dict:
             "display": FORMATS[claim.form](value),
             "value": value.isoformat() if isinstance(value, date) else value,
             "form": claim.form,
+            "label": claim.label,
+            "section": claim.section,
             "snowflake": claim.sql,
             "duckdb": claim.for_browser,
         }
@@ -84,6 +90,15 @@ def differences(warehouse: Warehouse, published: dict) -> list[str]:
         if shown != now:
             wrong.append(f"{claim.name}: published {shown}, worked out {now}")
     return wrong
+
+
+def changes(old: dict, new: dict) -> list[tuple[str, str, str]]:
+    """What a reader would notice: label, before, now. Nobody wants to read that the tenth decimal moved."""
+    return [
+        (claim["label"], old.get(name, {}).get("display", "new"), claim["display"])
+        for name, claim in new.items()
+        if old.get(name, {}).get("display") != claim["display"]
+    ]
 
 
 def check(target: str | None = None) -> int:

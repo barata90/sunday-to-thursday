@@ -100,6 +100,7 @@ export function Season({ weeks, compact = false }: { weeks: SeasonWeek[]; compac
   const h = compact ? 132 : 390;
   const pad = compact ? { l: 0, r: 0, t: 8, b: 22 } : { l: 44, r: 6, t: 26, b: 74 };
   const top = 1.2;
+  const highest = Math.max(...weeks.map((k) => k.load));
   const y = (v: number) => pad.t + (1 - v / top) * (h - pad.t - pad.b);
   const step = (w - pad.l - pad.r) / weeks.length;
   const bar = step - (compact ? 3 : 10);
@@ -123,7 +124,7 @@ export function Season({ weeks, compact = false }: { weeks: SeasonWeek[]; compac
             <path className={during(k.week)} opacity={eid ? 0.45 : 1} d={`M${x} ${y(0)}V${y(k.load) + 3}q0 -3 3 -3h${bar - 6}q3 0 3 3V${y(0)}Z`} />
             {!compact && (
               <>
-                <text x={x + bar / 2} y={y(k.load) - 8} textAnchor="middle" fontSize="15" fontWeight={k.week.startsWith('Ramadan') || k.load > 1.05 ? 600 : 400}>
+                <text x={x + bar / 2} y={y(k.load) + (k.load > 1 ? -8 : 21)} textAnchor="middle" fontSize="15" fontWeight="600" fill={k.load > 1 || during(k.week).endsWith('other') || eid ? '#000' : '#fff'}>
                   {pct(k.load)}
                 </text>
                 <text className="axis" x={x + bar / 2} y={h - pad.b + 20} textAnchor="middle">
@@ -137,6 +138,13 @@ export function Season({ weeks, compact = false }: { weeks: SeasonWeek[]; compac
       <line x1={pad.l} x2={w} y1={y(1)} y2={y(1)} stroke="#000" strokeWidth={compact ? 1 : 1.5} strokeDasharray={compact ? '3 3' : undefined} />
       {compact ? (
         <>
+          {weeks.map((k, i) =>
+            k.week === 'Ramadan week 1' || k.load === highest ? (
+              <text key={k.week} x={pad.l + (i + 0.5) * step} y={y(k.load) - 4} textAnchor="middle" fontSize="12.5" fontWeight="600" stroke="#fff" strokeWidth="4" paintOrder="stroke">
+                {pct(k.load)}
+              </text>
+            ) : null,
+          )}
           <text className="axis" x={step * 4} y={h - 5} fontSize="12">
             Ramadan
           </text>
@@ -216,7 +224,7 @@ const quarterName = (iso: string) => `${['January to March', 'April to June', 'J
 export function LandIndex({ index, compact = false }: { index: Quarter[]; compact?: boolean }) {
   const w = compact ? 300 : 1040;
   const h = compact ? 132 : 400;
-  const pad = compact ? { l: 0, r: 0, t: 10, b: 20 } : { l: 44, r: 150, t: 20, b: 36 };
+  const pad = compact ? { l: 0, r: 34, t: 10, b: 20 } : { l: 44, r: 150, t: 20, b: 36 };
   const base = index.filter((q) => q.quarter.startsWith('2024')).reduce((s, q) => s + q.average_price, 0) / 4;
   const plain = index.map((q) => (100 * q.average_price) / base);
   const min = 90;
@@ -246,6 +254,17 @@ export function LandIndex({ index, compact = false }: { index: Quarter[]; compac
             {q.quarter.slice(0, 4)}
           </text>
         ) : null,
+      )}
+      {compact && (
+        <>
+          <line className="grid-line" x1={0} x2={w - pad.r} y1={y(100)} y2={y(100)} />
+          <text className="axis" x={w - pad.r + 7} y={y(100) + 5} style={{ fontSize: 12 }}>
+            100
+          </text>
+          <text x={w - pad.r + 7} y={y(index[last]!.index) + 2} fontSize="13" fontWeight="600">
+            {dec(index[last]!.index, 0)}
+          </text>
+        </>
       )}
       <path d={line(plain)} fill="none" stroke="#9ba1a1" strokeWidth={compact ? 1.5 : 2} strokeLinejoin="round" />
       <path d={band} fill="var(--maroon-data)" opacity="0.16" />

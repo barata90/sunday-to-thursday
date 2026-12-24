@@ -104,7 +104,7 @@ export default function Page() {
         </Figure>
       </section>
 
-      <Section title="Two official totals, and both are right" wall>
+      <Section title="Two official totals, and both are right" id="totals" wall>
         <div className="split even">
           <div className="stack">
             <p>
@@ -112,7 +112,7 @@ export default function Page() {
             </p>
             <p>
               The file explains it. The weekly release counts the whole value of a property even when only a share is sold. The monthly bulletin counts what was paid. Once that is known, my totals match the ministry&rsquo;s: July and August 2026 to the
-              riyal, and <N id="weekly_equal" /> of <N id="weekly_checked" /> weekly releases as well.
+              riyal, and <N id="weekly_equal" /> of <N id="weekly_checked" /> weekly releases as well. The last one differs by <N id="weekly_gap" />, which is the value of a single sale whose columns are swapped in the file.
             </p>
             <p>A board that hears both numbers in one week should hear why in one sentence. That sentence is now in the report.</p>
           </div>
@@ -187,7 +187,7 @@ export default function Page() {
         >
           <MoneyMap rows={thursday.municipalities} />
         </Figure>
-        <div className="stack">
+        <div className="stack" id="watch">
           <h2>Two districts that deserve a phone call</h2>
           <p>
             The watch list compares <N id="districts_watched" /> districts with the rest of the country. Land rose by {dec(thursday.national_change)}% over the last twelve months. Two districts moved differently, even after allowing for the fact that nineteen

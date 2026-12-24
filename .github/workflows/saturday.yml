@@ -1,0 +1,80 @@
+name: Saturday
+
+# Eight in the evening in Doha, before the working week begins. GitHub may start a little later.
+on:
+  schedule:
+    - cron: "7 17 * * 6"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency: saturday
+
+jobs:
+  week:
+    name: Fetch, check, work out, and ask a person
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: pyproject.toml }
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm, cache-dependency-path: site/package-lock.json }
+      - uses: actions/cache@v6
+        with: { path: data/raw, key: raw-1 }
+      - run: pip install -e ".[dev,bi]"
+
+      - name: Fetch the files, hold them against the contract, work out the week
+        id: week
+        run: python -W ignore -m week saturday
+
+      - name: Reports, workbook and notebooks
+        if: steps.week.outputs.state == 'new'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libreoffice-calc
+          python -W ignore -m bi.build
+          python -W ignore -m excel.build
+          python notebooks/run.py
+
+      - name: Board paper
+        if: steps.week.outputs.state == 'new'
+        working-directory: site
+        run: |
+          npm ci && npm run build
+          npx playwright install --with-deps chromium
+          npm run paper
+
+      - name: Tests. A failed one goes into the message, because it names the sentence that has to change
+        if: steps.week.outputs.state == 'new'
+        run: |
+          python -W ignore -m pytest -q --ignore tests/test_aws.py 2>&1 | grep -E "^FAILED|passed|failed" > data/build/tests.txt || true
+          printf '\nWhat the tests say:\n\n```\n%s\n```\n' "$(cat data/build/tests.txt)" >> data/build/saturday.md
+
+      - name: Ask a person
+        if: steps.week.outputs.state != 'same'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATE: ${{ steps.week.outputs.state }}
+        run: |
+          title="$(head -1 data/build/saturday.md)"
+          tail -n +2 data/build/saturday.md > /tmp/message.md
+          if [ "$STATE" = stopped ]; then
+            gh issue create --title "$title" --body-file /tmp/message.md
+            exit 0
+          fi
+          branch="saturday/$(date +%F)"
+          git config user.name "Saturday run"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add -A
+          git commit -q -m "$title"
+          git push -q --force origin "$branch"
+          # A new repository does not let actions open pull requests until its owner allows it in the settings.
+          gh pr create --title "$title" --body-file /tmp/message.md --base main --head "$branch" || {
+            printf '\nThe changes are on the branch `%s`.\n' "$branch" >> /tmp/message.md
+            gh issue create --title "$title" --body-file /tmp/message.md
+          }

@@ -1,0 +1,36 @@
+name: Five warehouses
+
+# Runs when a query or the translation changes, and on request.
+on:
+  push:
+    branches: [main]
+    paths: ["sql/**", "warehouses/**", ".github/workflows/warehouses.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    name: The same 92 answers everywhere
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_HOST_AUTH_METHOD: trust }
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: pyproject.toml }
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21 }
+      - uses: actions/cache@v6
+        with: { path: data/raw, key: raw-1 }
+      - run: pip install -e ".[engines]"
+      - name: Start the BigQuery emulator
+        run: docker run -d -p 9050:9050 ghcr.io/goccy/bigquery-emulator@sha256:f4e428d265a93dc5ce36c294e1c584c7c9b384117d47ab8ddbb63d8d50b7f393 --project=week
+      - run: python -W ignore -m week build
+      - run: python -W ignore -m warehouses.everywhere duckdb postgres spark bigquery

@@ -84,6 +84,16 @@ def same_units(new: pd.DataFrame, old: pd.DataFrame) -> str | None:
     return f"The middle price per square metre of the new sales is {factor:.1f} times that of last year. Check the units." if not 0.5 < factor < 2 else None
 
 
+@rule("columns in their places", "tell")
+def columns_in_their_places(new: pd.DataFrame, old: pd.DataFrame) -> str | None:
+    """In March 2026 the price per square metre stood in the column for the shares, and the shares in the one for their value."""
+    part = added(new, old)
+    swapped = part["price_per_square_meter"].isna() & part["share_value"].between(1, 2400)
+    if not swapped.any():
+        return None
+    return f"In {swapped.sum():,} of {len(part):,} new sales two columns have changed places. The load puts them back. Tell the publisher."
+
+
 @rule("something is new", "tell")
 def something_is_new(new: pd.DataFrame, old: pd.DataFrame) -> str | None:
     return f"No sale is newer than {old['registration_date'].max():%-d %B %Y}." if added(new, old).empty else None

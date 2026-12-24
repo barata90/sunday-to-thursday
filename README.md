@@ -14,7 +14,7 @@
 | Wednesday | Operations | How many people do we need in Ramadan? | Not fewer. Visitors fall to 82%, but the doors are open for five hours instead of seven. The peak, 109%, comes a month after Eid | `ramadan_start_load` `ramadan_peak_load` |
 | Thursday | Leadership | Is the market up or down? | Up. Land costs 6.5% more than in 2024 when like is compared with like | `land_2026_on_2024` |
 
-The names in the last column are queries in [`sql/claims.sql`](sql/claims.sql). Every number on the site is one of 92 such queries. Press it, read the SQL, and run it again in your own browser.
+The names in the last column are queries in [`sql/claims.sql`](sql/claims.sql). Every underlined number on the site is one of 92 such queries. Press it, read the SQL, and run it again in your own browser.
 
 ## Where to look
 
@@ -23,7 +23,7 @@ The names in the last column are queries in [`sql/claims.sql`](sql/claims.sql). 
 | SQL | [`sql/`](sql), about 700 lines in Snowflake's dialect: window functions, gaps, cohorts of Sundays, reconciliation |
 | Python and statistics | [`week/`](week) and the five [notebooks](notebooks), one for each day |
 | Business intelligence | [One catalogue of 17 key figures](bi), written out for NusaBI, Power BI, Tableau and Looker |
-| Excel | [`excel/week.xlsx`](excel), 13,700 live formulas and no macros |
+| Excel | [`excel/week.xlsx`](excel), 13,791 live formulas and no macros |
 | Snowflake, AWS and other warehouses | [`snowflake/`](snowflake), [`aws/`](aws), [`warehouses/`](warehouses) |
 | How I would work with a team | [Example briefs](docs/briefs), [method cards](docs/methods), [the first month](docs/working-with-teams.md), [what could run better](docs/better-processes.md) |
 | What could be wrong | [Assumptions](docs/assumptions.md), [decisions](docs/decisions.md), and "How sure I am" on each page |

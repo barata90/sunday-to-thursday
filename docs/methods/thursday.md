@@ -8,7 +8,7 @@
 
 ## Steps
 
-1. Tell what was paid from the value of the whole property. The register gives both, in two columns that are easy to confuse.
+1. Tell what was paid from the value of the whole property. The register gives both, in two columns that are easy to confuse. In 53 sales of 2026 the columns have changed places, and the load puts them back.
 2. Mark every week without a sale as closed for Eid or as missing from the file.
 3. Compare each plot with the usual price of its own district and size band, in logs.
 4. The index is the median of these distances per quarter, with 2024 as 100. One thousand bootstrap draws give the band.
@@ -17,7 +17,7 @@
 
 ## How it was tested
 
-Two monthly totals and ten of eleven weekly totals match the ministry's to the riyal. The central bank's own property price index points the same way.
+Two monthly totals and ten of eleven weekly totals match the ministry's to the riyal. The eleventh differs by QAR 4.2 million, which is the value of one sale with swapped columns. The central bank's own property price index points the same way.
 
 ## What it assumes
 

@@ -1,7 +1,15 @@
 -- The register of the Ministry of Justice, typed and labelled. No row is dropped here.
 
 CREATE OR REPLACE TABLE CLEAN.DEALS AS
-WITH TYPED AS (
+WITH MARKED AS (
+    SELECT
+        *,
+        -- On a few days in March and May 2026 two columns changed places. The price per square metre stands in the column for
+        -- the shares, and the shares stand in the column for the value of the share.
+        PRICE_PER_SQUARE_METER IS NULL AND COALESCE(SHARE_VALUE, 0) BETWEEN 1 AND 2400 AS WAS_SWAPPED
+    FROM RAW.PROPERTY_DEALS
+),
+TYPED AS (
     SELECT
         ENCRYPTED_TRANSACTION_NUMBER AS CONTRACT_ID,
         ENCRYPTED_PARCEL_NUMBER AS PLOT_ID,
@@ -20,11 +28,17 @@ WITH TYPED AS (
             ELSE 'Building'
         END AS KIND,
         AREA_SQUARE_METERS AS AREA_M2,
-        NUMBER_OF_SHARES_2400 AS SHARES,
+        IFF(WAS_SWAPPED, SHARE_VALUE, NUMBER_OF_SHARES_2400) AS SHARES,
         PROPERTY_VALUE AS WHOLE_QAR,
-        -- One row has no amount paid but carries all 2,400 shares, so the whole value was paid.
-        COALESCE(SHARE_VALUE, IFF(NUMBER_OF_SHARES_2400 = 2400, PROPERTY_VALUE, NULL)) AS PAID_QAR
-    FROM RAW.PROPERTY_DEALS
+        CASE
+            WHEN WAS_SWAPPED THEN PROPERTY_VALUE * SHARE_VALUE / 2400
+            -- One row has no amount paid but carries all 2,400 shares, so the whole value was paid.
+            WHEN SHARE_VALUE IS NULL THEN IFF(NUMBER_OF_SHARES_2400 = 2400, PROPERTY_VALUE, NULL)
+            -- Nobody pays more for a share than the whole is worth.
+            ELSE LEAST(SHARE_VALUE, PROPERTY_VALUE)
+        END AS PAID_QAR,
+        WAS_SWAPPED
+    FROM MARKED
 )
 SELECT
     CONTRACT_ID,
@@ -41,6 +55,7 @@ SELECT
     PAID_QAR,
     WHOLE_QAR / NULLIF(AREA_M2, 0) AS QAR_PER_M2,
     PAID_QAR < WHOLE_QAR * 0.999 AS IS_PART_SALE,
+    WAS_SWAPPED,
     -- The same plot at the same price can appear again months later. It counts once as a price.
     ROW_NUMBER() OVER (PARTITION BY PLOT_ID, WHOLE_QAR ORDER BY REGISTERED_ON NULLS LAST, CONTRACT_ID) AS LISTING_NO
 FROM TYPED;

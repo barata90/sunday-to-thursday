@@ -52,7 +52,11 @@ export default function Page() {
           note="Share of land and house sales inside the range, December 2025 to November 2026. The grey band is where a true 80% would land by chance in 95 of 100 months. A dot outside the band is the signal to refit."
           table={{ head: ['Month', 'Sales', 'Inside the range'], rows: months.map((m) => [date(m.month, 'month'), int(m.deals), pct(m.inside, 1)]) }}
         >
-          <Promised months={months} promise={tuesday.promise} />
+          <div className="scroll">
+            <div style={{ minWidth: '40rem' }}>
+              <Promised months={months} promise={tuesday.promise} />
+            </div>
+          </div>
         </Figure>
       </section>
 

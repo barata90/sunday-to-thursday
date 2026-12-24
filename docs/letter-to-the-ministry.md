@@ -21,11 +21,12 @@ The missing weeks begin on these Sundays:
 * 2025: 19 January, 5 October, 12 October, 19 October, 26 October, 9 November, 16 November
 * 2026: 4 January, 11 January, 18 January, 1 February, 8 February, 21 June, 13 September, 25 October, 1 November
 
-Three smaller points could help other users of the file:
+Four smaller points could help other users of the file:
 
-1. **Shares.** When only a share of a property is sold, the value column shows the whole property. A short note in the description would prevent wrong totals. Your weekly release counts the whole value and your monthly bulletin counts what was paid, so the two cannot be added up in the same way.
-2. **Labels.** Since the middle of 2025 most villas are filed under "House". A note about the change would help people who follow one label over time.
-3. **Dates.** 1,043 rows have no registration date.
+1. **Two columns.** In 53 sales, nearly all of them registered from 9 to 12 March 2026, two columns have changed places. The price per square metre stands under "number of shares", and the number of shares (2,400) stands under "share value".
+2. **Shares.** When only a share of a property is sold, the column "property value" shows the whole property and "share value" shows what was paid. A short note in the description would prevent wrong totals. Your weekly release counts the whole value and your monthly bulletin counts what was paid, so the two cannot be added up in the same way.
+3. **Labels.** Since the middle of 2025 most villas are filed under "House". A note about the change would help people who follow one label over time.
+4. **Dates.** 1,043 rows have no registration date.
 
 I would be glad to send the queries behind these findings, and to check the file again after an update.
 

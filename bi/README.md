@@ -15,5 +15,5 @@ All of them have to give the number that the site publishes. `tests/test_bi.py` 
 I have not opened the files in Power BI Desktop, Tableau or Looker themselves, because none of the three runs on the machine
 where this was built. The checks above are the closest you can get without them.
 
-The comparison has already paid for itself. The first version of the report left out 1,043 sales that have no date, and showed
-QAR 17.6 billion where the site says 18.0. The test found it before a reader could.
+The comparison has already paid for itself. The first version of the report left out 1,043 sales that have no date, and its total
+of money that was never paid was too low by QAR 0.4 billion. The test found it before a reader could.

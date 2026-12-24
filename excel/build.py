@@ -1,6 +1,6 @@
 """Writes excel/week.xlsx: the five answers for people who work in Excel. Every result in it is a live formula.
 
-python -m excel.build        then open the file once in Excel or LibreOffice, which fills in the results
+python -m excel.build        needs LibreOffice, which works out the results that a preview shows
 """
 
 import json
@@ -21,6 +21,8 @@ from week.monday import customers, sample_size
 from week.paths import SITE_DATA, SITE_PUBLIC
 from week.tuesday import Comparables, Settings
 from week.warehouse import Warehouse, connect
+
+from .results import fill
 
 OUT = Path(__file__).with_name("week.xlsx")
 MAROON, YELLOW, BAND, LINE = "8A1538", "FFFF00", "F6EDF0", "D9D9D9"
@@ -640,7 +642,7 @@ def main() -> None:
     with connect("local") as warehouse:
         book = build(warehouse, analyse(warehouse, say=lambda _: None))
     book.save(OUT)
-    print(f"{OUT.name}: {len(book.sheetnames)} sheets")
+    print(f"{OUT.name}: {len(book.sheetnames)} sheets, {fill(OUT):,} formulas")
 
 
 if __name__ == "__main__":

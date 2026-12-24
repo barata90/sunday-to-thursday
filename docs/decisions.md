@@ -12,7 +12,7 @@ The choices that shaped the answers, why I made them, and what would make me cha
 | "House" and "Villa" are one kind | The ministry moved villas to the label House in 2025. Apart, both series are wrong | Two labels with a stable definition |
 | Licences stand in for visitors | It is the only daily count of people at a public counter in Qatar that I found | One Ramadan of tickets from the centre itself |
 | Weeks count from Ramadan, not from the calendar | It beat last year's roster in 12 of 12 past Ramadans | Nothing I can think of |
-| Totals mean money paid | The monthly bulletin of the ministry counts this way, and nobody ever paid the other QAR 18.0 billion | A board that asks for the value of what changed hands |
+| Totals mean money paid | The monthly bulletin of the ministry counts this way, and nobody ever paid the other QAR 17.9 billion | A board that asks for the value of what changed hands |
 | No forecast of prices | 26 quarters are too few to test one honestly | Ten more years, or monthly prices from before 2020 |
 | No number of sales since October 2025 | 15 weeks are missing from the open file since then | A complete file |
-| Every number on the site is a query | A reader should be able to check a number without asking me | Nothing I can think of |
+| Every underlined number on the site is a query | A reader should be able to check a number without asking me | Nothing I can think of |

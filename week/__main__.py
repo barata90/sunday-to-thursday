@@ -1,4 +1,4 @@
-"""Command line: python -m week build | fetch | check"""
+"""Command line: python -m week build | fetch | check | saturday"""
 
 import argparse
 import sys
@@ -14,6 +14,7 @@ def main() -> int:
     get = commands.add_parser("fetch", help="download the source files")
     get.add_argument("--refresh", action="store_true", help="replace the Qatar snapshots with what the portal holds today")
     commands.add_parser("check", help="work out every number on the site again and compare")
+    commands.add_parser("saturday", help="fetch the new files, hold them against the contract, and build when they pass")
     options = parser.parse_args()
 
     if options.command == "fetch":
@@ -24,6 +25,10 @@ def main() -> int:
         from .build import build
 
         build(options.target)
+    elif options.command == "saturday":
+        from .saturday import run
+
+        run()
     else:
         from .claims import check
 

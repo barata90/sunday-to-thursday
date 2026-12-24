@@ -46,7 +46,7 @@ export default function Page() {
         <h2>Why the biggest are the wrong ones to call</h2>
         <div className="stack">
           <p>
-            Most teams call their largest customers. Those rarely leave. The money is lost further down, with customers who used to order every two weeks and have been silent for two months.
+            It feels natural to call the largest customers first. Those rarely leave. The money is lost further down, with customers who used to order every two weeks and have been silent for two months.
           </p>
           <p>
             So the list looks at each customer&rsquo;s own rhythm. Twenty days of silence means nothing for somebody who orders four times a year. For a weekly customer it is a warning. Everyone who is late gets a chance of stopping, and that chance times
@@ -89,7 +89,7 @@ export default function Page() {
         </Figure>
       </section>
 
-      <Section title="Four groups, four different things to do">
+      <Section title="Four groups, four different things to do" id="groups">
         <p className="read">
           Two questions make the groups. Is the customer among the biggest fifth? Has the silence lasted one and a half times as long as usual? The numbers are an average Sunday with <N id="customers_per_sunday" /> regular customers.
         </p>

@@ -178,7 +178,7 @@ export default function Home() {
           </div>
           <div className="stack">
             <h2>The job ad, line by line</h2>
-            <p>The advert lists 16 responsibilities, 12 requirements and 11 things that would be nice to have. Each of them has a link to the place on this site or in the code where you can see it done.</p>
+            <p>The advert lists 16 responsibilities, 12 requirements and 11 things that would be nice to have. Each of them gets an answer, and most answers lead to the place where you can see it done.</p>
             <p>
               <Link className="button" href="/job-ad">
                 Go through the job ad

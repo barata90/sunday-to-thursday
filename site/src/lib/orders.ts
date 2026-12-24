@@ -30,7 +30,7 @@ export function lateList(source: string, weights: Weight[], season: number, toda
   const terms = ['lateness', 'log_orders', 'log_gap', 'log_silence', 'pace', 'unevenness'].map((name) => `${w[name]} * ${name}`).join(' + ');
   return `
 WITH source AS (${source}),
-clock AS (SELECT ${today ? `CAST(${text(today)} AS DATE)` : 'MAX(day) + 1'} AS today FROM source),
+clock AS (${today ? `SELECT CAST(${text(today)} AS DATE) AS today` : 'SELECT MAX(day) + 1 AS today FROM source'}),
 days AS (
     SELECT customer, day, ROUND(SUM(amount), 2) AS sales FROM source, clock
     WHERE day < today AND day >= today - 365 GROUP BY customer, day

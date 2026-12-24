@@ -11,4 +11,4 @@
 | Market | Compare months, the price index, and the official totals with the open file |
 | Checks | Twelve results of these formulas next to the numbers from the pipeline |
 
-`python -m excel.build` writes the workbook from the warehouse. It contains about 13,700 formulas. The first call list, the fair price and the test results come out the same as in Python and SQL, and `tests/test_excel.py` keeps it that way.
+`python -m excel.build` writes the workbook from the warehouse and lets LibreOffice work out its 13,791 formulas, so that a preview shows results as well. The first call list, the fair price and the test results come out the same as in Python and SQL, and `tests/test_excel.py` keeps it that way.
