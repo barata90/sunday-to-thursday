@@ -1,0 +1,1 @@
+import{li as e,ni as t,rr as n}from"./EChart-3pHQAdbt.js";function r(r,i,a){var o=r.get(`borderRadius`);if(o==null)return a?{cornerRadius:0}:null;t(o)||(o=[o,o,o,o]);var s=Math.abs(i.r||0-i.r0||0);return{cornerRadius:e(o,function(e){return n(e,s)})}}export{r as t};

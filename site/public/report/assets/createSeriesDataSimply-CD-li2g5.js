@@ -1,0 +1,1 @@
+import{Qr as e,i as t,ni as n,s as r}from"./EChart-3pHQAdbt.js";function i(i,a,o){a=n(a)&&{coordDimensions:a}||e({encodeDefine:i.getEncode()},a);var s=i.getSource(),c=r(s,a).dimensions,l=new t(c,i);return l.initData(s,o),l}export{i as t};

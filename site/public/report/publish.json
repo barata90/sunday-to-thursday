@@ -1,0 +1,9 @@
+{
+  "report": "data/week.nusabi.json",
+  "title": "Sunday to Thursday, the live report",
+  "lang": "en",
+  "home": {
+    "label": "Back to the site",
+    "href": "/"
+  }
+}
